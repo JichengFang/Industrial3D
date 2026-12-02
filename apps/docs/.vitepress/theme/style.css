@@ -1,0 +1,19 @@
+.model-lab-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.model-lab-link:hover,
+.model-lab-link:focus-visible {
+  color: var(--vp-c-brand-1);
+}
+
+@media (max-width: 767px) {
+  .VPNavBar .model-lab-link {
+    display: none;
+  }
+}

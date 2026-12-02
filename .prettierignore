@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+licenses/
+**/dist/
+**/.vitepress/cache/
+**/.cache/
+test-results/
+playwright-report/

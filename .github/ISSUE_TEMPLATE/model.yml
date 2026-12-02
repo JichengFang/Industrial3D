@@ -1,0 +1,9 @@
+name: Model request
+description: Propose a procedural industrial model.
+body:
+  - type: textarea
+    attributes:
+      label: Use case and model parameters
+      description: Describe scale, anchor, visual reference and expected instance counts.
+    validations:
+      required: true

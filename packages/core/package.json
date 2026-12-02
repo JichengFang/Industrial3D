@@ -1,0 +1,31 @@
+{
+  "name": "@industrial3d/core",
+  "version": "0.1.0",
+  "description": "Procedural industrial models for Three.js",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "prepack": "pnpm build"
+  },
+  "peerDependencies": {
+    "three": ">=0.187.0 <0.188.0"
+  },
+  "devDependencies": {
+    "three": "0.187.0",
+    "@types/three": "0.187.0"
+  }
+}

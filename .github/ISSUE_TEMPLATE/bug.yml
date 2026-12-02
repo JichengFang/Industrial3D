@@ -1,0 +1,14 @@
+name: Bug report
+description: Report an SDK, rendering or Model Lab issue.
+body:
+  - type: textarea
+    attributes:
+      label: Reproduction
+      description: Include model JSON, browser, GPU, OS and package versions where applicable.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true

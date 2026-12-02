@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.cache/
+.vite/
+**/.vitepress/cache/
+**/.vitepress/dist/
+playwright-report/
+test-results/
+*.tgz
+*.tsbuildinfo
