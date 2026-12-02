@@ -5,6 +5,7 @@ import {
   MeshPhysicalMaterial,
   MeshStandardMaterial,
   RGBAFormat,
+  RepeatWrapping,
   SRGBColorSpace,
   type ColorRepresentation,
 } from 'three'
@@ -20,6 +21,11 @@ export const industrialFinishes = {
   asphalt: { color: '#53585b', metalness: 0, roughness: 0.94 },
   polymer: { color: '#242c32', metalness: 0, roughness: 0.85 },
   paintedMetal: { color: '#596671', metalness: 0.21, roughness: 0.64 },
+  fiberCement: { color: '#b9ae99', metalness: 0, roughness: 0.84 },
+  galvanizedSteel: { color: '#899592', metalness: 0.48, roughness: 0.57 },
+  roadMarking: { color: '#ded9c7', metalness: 0, roughness: 0.87 },
+  bark: { color: '#777064', metalness: 0, roughness: 0.97 },
+  foliage: { color: '#72806b', metalness: 0, roughness: 0.92 },
 } as const
 
 export type IndustrialFinish = keyof typeof industrialFinishes
@@ -79,4 +85,31 @@ export function createPhotovoltaicGlass(resources: ModelResources, columns: numb
       envMapIntensity: 0.65,
     }),
   )
+}
+
+/** Lease a seamless aggregate map; road geometry sets the repeat in meters with its UVs. */
+export function createAsphaltMaterial(resources: ModelResources, color?: ColorRepresentation) {
+  const map = resources.texture('asphalt:aggregate', () => {
+    const size = 128
+    const pixels = new Uint8Array(size * size * 4)
+    let state = 1297
+    for (let offset = 0; offset < pixels.length; offset += 4) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0
+      const grain = state >>> 24
+      const tone = grain < 15 ? 125 + grain * 3 : grain > 237 ? 245 : 182 + (grain % 34)
+      pixels[offset] = pixels[offset + 1] = pixels[offset + 2] = tone
+      pixels[offset + 3] = 255
+    }
+    const texture = new DataTexture(pixels, size, size, RGBAFormat)
+    texture.colorSpace = SRGBColorSpace
+    texture.wrapS = texture.wrapT = RepeatWrapping
+    texture.magFilter = LinearFilter
+    texture.minFilter = LinearMipmapLinearFilter
+    texture.generateMipmaps = true
+    texture.needsUpdate = true
+    return texture
+  })
+  const material = resources.own(createIndustrialMaterial('asphalt', color))
+  material.map = map
+  return material
 }

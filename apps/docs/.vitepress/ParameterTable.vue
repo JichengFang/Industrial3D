@@ -2,6 +2,11 @@
 import { computed } from 'vue'
 import {
   factoryParameters,
+  fenceParameters,
+  officeParameters,
+  roadParameters,
+  treeParameters,
+  warehouseParameters,
   solarArrayParameters,
   solarPanelParameters,
   type Parameter,
@@ -9,6 +14,11 @@ import {
 
 const schemas = {
   factory: factoryParameters,
+  office: officeParameters,
+  warehouse: warehouseParameters,
+  road: roadParameters,
+  fence: fenceParameters,
+  tree: treeParameters,
   'solar-panel': solarPanelParameters,
   'solar-array': solarArrayParameters,
 }

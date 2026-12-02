@@ -13,12 +13,17 @@ import {
   Focus,
   Languages,
   Layers3,
+  Fence,
   Maximize,
   Mouse,
   Move,
   RotateCcw,
   Scaling,
+  Search,
   Sun,
+  TreeDeciduous,
+  Warehouse,
+  Route,
   X,
 } from '@lucide/vue'
 import {
@@ -32,7 +37,8 @@ import {
   type ParameterValues,
   type SolarArrayModel,
 } from '@industrial3d/core'
-import { industrialParkGenerator } from '@industrial3d/examples'
+import { industrialParkGenerator, logisticsCampusGenerator } from '@industrial3d/examples'
+import { version } from '../../../packages/core/package.json'
 import type { Intersection } from 'three'
 import { catalog } from './catalog'
 import {
@@ -61,7 +67,9 @@ import {
 const search = new URLSearchParams(window.location.search)
 const fixed = search.has('capture')
 const captureOnly = search.get('capture') === 'visual'
-const registry = createModelRegistry().register(industrialParkGenerator)
+const registry = createModelRegistry()
+  .register(industrialParkGenerator)
+  .register(logisticsCampusGenerator)
 const host = ref<HTMLElement>()
 const dialog = ref<HTMLDialogElement>()
 const fileInput = ref<HTMLInputElement>()
@@ -70,6 +78,20 @@ const t = computed(() => messages[language.value])
 const isChinese = computed(() => language.value === 'zh-CN')
 type LocalizedError = (language: Language) => string
 const entry = shallowRef(catalog.find((item) => item.type === search.get('model')) ?? catalog[0])
+const catalogQuery = ref('')
+const visibleCatalog = computed(() => {
+  const query = catalogQuery.value.trim().toLowerCase()
+  if (!query) return catalog
+  return catalog.filter((item) =>
+    [
+      item.name,
+      item.type,
+      item.category,
+      modelNamesZh[item.type]?.name,
+      groupsZh[item.category],
+    ].some((value) => value?.toLowerCase().includes(query)),
+  )
+})
 const activeExample = ref('')
 const draft = ref<ParameterValues>({})
 const current = shallowRef<Model>()
@@ -98,9 +120,15 @@ const docsUrl =
   import.meta.env.VITE_DOCS_URL || (import.meta.env.DEV ? 'http://127.0.0.1:5174/docs/' : './docs/')
 const icons = {
   factory: Building2,
+  office: Building2,
+  warehouse: Warehouse,
+  road: Route,
+  fence: Fence,
+  tree: TreeDeciduous,
   'solar-panel': Sun,
   'solar-array': Layers3,
   'industrial-park': Box,
+  'logistics-campus': Box,
 }
 const modelIcons: Record<string, (typeof icons)[keyof typeof icons]> = icons
 const modes = [
@@ -138,24 +166,19 @@ const serialized = computed(() => JSON.stringify(current.value?.config, null, 2)
 const useCode = computed(() => {
   const config = current.value?.config
   if (!config) return ''
-  const names: Record<string, string> = {
-    factory: 'createFactory',
-    'solar-panel': 'createSolarPanel',
-    'solar-array': 'createSolarArray',
-    'industrial-park': 'createIndustrialPark',
-  }
-  const generator = names[config.type]
-  const source = config.type === 'industrial-park' ? './industrial-park.js' : '@industrial3d/core'
+  const model = catalog.find((item) => item.type === config.type)
+  if (!model) return ''
+  const source = model.exampleSource ?? '@industrial3d/core'
   return [
-    ...(config.type === 'industrial-park'
-      ? ['// Use the industrial park example from the Industrial3D repository.']
+    ...(model.exampleSource
+      ? ['// Copy the example source from the Industrial3D repository.']
       : []),
     "import { Scene } from 'three'",
-    'import { ' + generator + " } from '" + source + "'",
+    'import { ' + model.generator + " } from '" + source + "'",
     '',
     'const scene = new Scene()',
     'const model = ' +
-      generator +
+      model.generator +
       '(' +
       JSON.stringify(config.parameters, null, 2) +
       ", '" +
@@ -242,7 +265,9 @@ function isDisabled(key: string) {
   return (
     (key === 'roofSlope' && draft.value.roofType === 'flat') ||
     (key.startsWith('window') && key !== 'windows' && draft.value.windows === false) ||
-    (key === 'clearance' && draft.value.stand === false)
+    (key === 'clearance' && draft.value.stand === false) ||
+    (key === 'sidewalkWidth' && draft.value.sidewalk === false) ||
+    (key === 'gateWidth' && draft.value.gate === false)
   )
 }
 function selectPreset(value: string) {
@@ -422,10 +447,20 @@ onBeforeUnmount(() => {
     <div class="workbench">
       <nav class="catalog" :aria-label="t.library">
         <h2 class="panel-heading"><Layers3 :size="15" /> {{ t.library }}</h2>
+        <label class="catalog-search">
+          <Search :size="14" aria-hidden="true" />
+          <input
+            v-model="catalogQuery"
+            type="search"
+            :aria-label="t.searchModels"
+            :placeholder="t.searchModels"
+          />
+        </label>
         <div class="catalog-list">
-          <template v-for="(item, index) in catalog" :key="item.type">
+          <p v-if="!visibleCatalog.length" class="catalog-empty" role="status">{{ t.noModels }}</p>
+          <template v-for="(item, index) in visibleCatalog" :key="item.type">
             <p
-              v-if="index === 0 || item.category !== catalog[index - 1].category"
+              v-if="index === 0 || item.category !== visibleCatalog[index - 1].category"
               class="catalog-category"
             >
               {{ isChinese ? (groupsZh[item.category] ?? item.category) : item.category }}
@@ -445,7 +480,7 @@ onBeforeUnmount(() => {
         </div>
         <div class="catalog-footer">
           <span>{{ t.tagline }}</span>
-          <span class="release">v0.1.0</span>
+          <span class="release">v{{ version }}</span>
         </div>
       </nav>
 

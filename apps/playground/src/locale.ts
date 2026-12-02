@@ -1,6 +1,11 @@
 import {
   ModelConfigError,
   type factoryParameters,
+  type fenceParameters,
+  type officeParameters,
+  type roadParameters,
+  type treeParameters,
+  type warehouseParameters,
   type solarArrayParameters,
   type solarPanelParameters,
   type Parameter,
@@ -18,6 +23,8 @@ const en = {
   import: 'Import',
   export: 'Export',
   library: 'Model library',
+  searchModels: 'Search models',
+  noModels: 'No matching models.',
   tagline: 'Industrial Models as Code',
   camera: 'Camera view',
   perspective: 'Perspective',
@@ -89,6 +96,8 @@ export const messages: Record<Language, typeof en> = {
     import: '导入',
     export: '导出',
     library: '模型库',
+    searchModels: '搜索模型',
+    noModels: '没有匹配的模型。',
     tagline: '工业模型即代码',
     camera: '相机视角',
     perspective: '透视',
@@ -155,6 +164,18 @@ export type MessageKey = keyof typeof en
 
 export const modelNamesZh: Record<string, { name: string; description: string }> = {
   factory: { name: '工业厂房', description: '彩钢板围护、内嵌门窗与立边咬合金属屋面。' },
+  office: { name: '办公楼', description: '带入口雨棚、分跨玻璃幕墙和屋顶机房的多层办公楼。' },
+  warehouse: {
+    name: '装卸仓库',
+    description: '设有内嵌分节门、月台护垫和连续装卸雨棚的物流库房。',
+  },
+  road: { name: '园区道路', description: '带程序化沥青、车道标线、路缘石和可选人行横道的直路。' },
+  fence: { name: '围栏与围墙', description: '支持钢栅栏、预制混凝土围墙和可配置的双扇大门。' },
+  tree: { name: '景观树', description: '基于种子生成阔叶树或针叶树，树冠采用实例化渲染。' },
+  'logistics-campus': {
+    name: '物流园区',
+    description: '组合装卸仓库、办公楼、标线道路和周界绿化的虚构物流场景。',
+  },
   'solar-panel': {
     name: '光伏组件',
     description: '带边框和可调支架的光伏组件，采用程序化电池片纹理。',
@@ -178,6 +199,18 @@ export const exampleNamesZh: Record<string, string> = {
   'large-array': '万块组件阵列',
   'commissioned-site': '带屋顶光伏的园区',
   'bare-site': '未安装光伏的园区',
+  'campus-office': '园区办公楼',
+  'branch-office': '小型办公楼',
+  'distribution-hall': '配送中心仓库',
+  'local-warehouse': '小型仓库',
+  'campus-avenue': '园区主路',
+  'service-road': '支路',
+  'steel-picket': '钢栅栏',
+  'precast-wall': '预制混凝土围墙',
+  'verge-tree': '阔叶行道树',
+  'evergreen-screen': '常绿针叶树',
+  'landscaped-campus': '带绿化的物流园区',
+  'open-campus': '开放式物流园区',
 }
 
 export const groupsZh: Record<string, string> = {
@@ -193,6 +226,12 @@ export const groupsZh: Record<string, string> = {
   Cells: '电池片',
   Mounting: '安装',
   Site: '园区',
+  Infrastructure: '基础设施',
+  Landscape: '景观',
+  Facade: '外立面',
+  Loading: '装卸月台',
+  Roadside: '道路附属设施',
+  Markings: '标线',
 }
 
 export const optionsZh: Record<string, string> = {
@@ -200,6 +239,10 @@ export const optionsZh: Record<string, string> = {
   gable: '双坡屋顶',
   portrait: '竖向',
   landscape: '横向',
+  picket: '钢栅栏',
+  solid: '混凝土围墙',
+  deciduous: '阔叶树',
+  conifer: '针叶树',
 }
 
 export const presetsZh = { light: '浅色工业风', dark: '深色工业风', natural: '自然工业风' }
@@ -247,8 +290,68 @@ const arrayFields = {
   mountingHeight: ['低边离地高度', '从安装面到每块组件最低点的竖直距离。'],
 } satisfies Record<keyof typeof solarArrayParameters, FieldCopy>
 
+const officeFields = {
+  length: ['长度', '建筑沿 X 轴的长度。'],
+  width: ['宽度', '建筑沿 Z 轴的进深。'],
+  floors: ['层数', '包含首层门厅的总层数。'],
+  floorHeight: ['层高', '相邻楼层完成面之间的距离。'],
+  bayWidth: ['目标开间宽度', '每面幕墙根据目标宽度均匀分跨。'],
+  wallColor: ['外墙颜色', '外墙面板和立柱的颜色。'],
+  glassColor: ['幕墙玻璃颜色', '办公楼玻璃幕墙的色调。'],
+  rooftopEquipment: ['屋顶设备', '添加带百叶遮挡的屋顶机房与通风口。'],
+} satisfies Record<keyof typeof officeParameters, FieldCopy>
+
+const warehouseFields = {
+  length: ['长度', '装卸立面沿 X 轴的长度。'],
+  width: ['宽度', '仓库沿 Z 轴的进深。'],
+  height: ['檐口高度', '从地面到屋面板的高度。'],
+  docks: ['装卸月台数', '+Z 立面上的装卸门数量。'],
+  dockWidth: ['装卸门净宽', '每樘装卸门的开口宽度。'],
+  canopy: ['装卸雨棚', '在月台上方添加连续雨棚及其斜撑。'],
+  wallColor: ['墙板颜色', '仓库墙板的涂层颜色。'],
+  roofColor: ['屋面颜色', '立边咬合金属屋面的颜色。'],
+} satisfies Record<keyof typeof warehouseParameters, FieldCopy>
+
+const roadFields = {
+  length: ['道路长度', '沿 X 轴的直路长度。'],
+  lanes: ['车道数', '沿 Z 轴分布的行车道数量。'],
+  laneWidth: ['车道宽度', '每条行车道的宽度。'],
+  shoulderWidth: ['路肩宽度', '道路每侧铺装路肩的宽度。'],
+  sidewalk: ['人行道', '在道路两侧添加人行道及抬高的路缘石。'],
+  sidewalkWidth: ['人行道宽度', '从车行路面边缘量起的每侧人行道宽度。'],
+  crossing: ['人行横道', '在距离 +X 端点 4.5 m 处添加人行横道。'],
+  surfaceColor: ['沥青颜色', '程序化沥青路面的基础颜色。'],
+} satisfies Record<keyof typeof roadParameters, FieldCopy>
+
+const fenceFields = {
+  length: ['围栏长度', '两端立柱中心沿 X 轴的距离。'],
+  height: ['围栏高度', '从地面至立柱顶部的高度。'],
+  postSpacing: ['最大柱间距', '较长区段均分，每跨宽度不超过此值。'],
+  style: ['围栏形式', '钢栅栏或预制混凝土围墙。'],
+  gate: ['居中大门', '添加闭合的双扇钢制大门。'],
+  gateWidth: ['大门净宽', '两根门柱内侧之间的净距。'],
+  finishColor: ['面板颜色', '钢栅栏或墙板的表面颜色。'],
+} satisfies Record<keyof typeof fenceParameters, FieldCopy>
+
+const treeFields = {
+  height: ['树高', '从树干根部到树冠顶部的高度。'],
+  crownWidth: ['目标冠幅', '树冠在 XZ 平面上的目标最大展幅。'],
+  habit: ['树形', '圆冠阔叶树或直立针叶树。'],
+  leafColor: ['树叶颜色', '树叶的基色，模型会生成可复现的深浅变化。'],
+  trunkColor: ['树皮颜色', '树干表面的基础颜色。'],
+  seed: ['随机种子', '用于生成可复现的树冠位置与色差。'],
+} satisfies Record<keyof typeof treeParameters, FieldCopy>
 const fieldsZh: Record<string, Readonly<Partial<Record<string, FieldCopy>>>> = {
   factory: factoryFields,
+  office: officeFields,
+  warehouse: warehouseFields,
+  road: roadFields,
+  fence: fenceFields,
+  tree: treeFields,
+  'logistics-campus': {
+    perimeter: ['周界围栏', '显示南侧和西侧带门的周界围栏。'],
+    landscaping: ['园区绿化', '在路边布置阔叶树和针叶树。'],
+  },
   'solar-panel': panelFields,
   'solar-array': arrayFields,
   'industrial-park': {
@@ -278,6 +381,10 @@ const errorDetailsZh: Record<string, string> = {
   'Leave at least 1.65 m for the side jambs and corner trim': '请为门边柱和包角预留至少 1.65 m。',
   'Leave at least 0.4 m above the door': '门洞上方须预留至少 0.4 m。',
   'Module length must be at least its width': '组件长度须大于或等于宽度。',
+  'Loading docks require 1.05 m between doors and 2 m at each end':
+    '装卸门间须预留 1.05 m，装卸立面两端各留 2 m。',
+  'Leave at least 0.75 m of fence on either side of the gate':
+    '大门两侧须各预留至少 0.75 m 的围栏。',
 }
 
 const configFieldsZh: Record<string, string> = {

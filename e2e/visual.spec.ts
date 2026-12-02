@@ -6,6 +6,14 @@ const shots = [
   { name: 'solar-panel', model: 'solar-panel' },
   { name: 'solar-array', model: 'solar-array' },
   { name: 'industrial-park', model: 'industrial-park' },
+  { name: 'office', model: 'office' },
+  { name: 'warehouse', model: 'warehouse' },
+  { name: 'road', model: 'road' },
+  { name: 'fence', model: 'fence' },
+  { name: 'fence-wall', model: 'fence', shot: '&example=precast-wall' },
+  { name: 'tree', model: 'tree' },
+  { name: 'tree-conifer', model: 'tree', shot: '&example=evergreen-screen' },
+  { name: 'logistics-campus', model: 'logistics-campus' },
 ]
 
 for (const capture of shots) {

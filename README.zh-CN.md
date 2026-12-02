@@ -1,6 +1,6 @@
 # Industrial3D
 
-**工业模型即代码（Industrial Models as Code）**。Industrial3D 是一个基于 TypeScript 和 Three.js 的程序化工业模型 SDK。通过参数或 JSON 生成厂房、光伏组件和规则阵列，再把原生 Three.js 对象加入自己的场景。核心模型的几何和纹理均由代码生成。
+**工业模型即代码（Industrial Models as Code）**。Industrial3D 是一个基于 TypeScript 和 Three.js 的程序化工业模型 SDK。通过参数或 JSON 生成工业建筑、光伏设备和场地设施，再把原生 Three.js 对象加入自己的场景。核心模型的几何和纹理均由代码生成。
 
 [English](README.md) · [模型文档](apps/docs/models/factory.md) · [贡献指南](CONTRIBUTING.md) · [版本路线](docs/roadmap.md)
 
@@ -15,7 +15,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开[模型实验室](http://127.0.0.1:5173/)。首次打开时显示简体中文，顶部语言选择器可切换到 English，浏览器会记住选择。选择模型和示例，实时调整参数，在视口旋转、缩放、平移、拾取阵列组件并着色。通过顶部操作导入或导出 JSON，或从参数面板查看 TypeScript 用法。运行 `pnpm dev:docs` 可打开[本地文档站](http://127.0.0.1:5174/docs/)。
+打开[模型实验室](http://127.0.0.1:5173/)。首次打开时显示简体中文，顶部语言选择器可切换到 English，浏览器会记住选择。可通过中英文搜索模型和选择示例，实时调整参数，在视口旋转、缩放、平移、拾取阵列组件并着色。通过顶部操作导入或导出 JSON，或从参数面板查看 TypeScript 用法。运行 `pnpm dev:docs` 可打开[本地文档站](http://127.0.0.1:5174/docs/)。
 
 运行 `pnpm build` 后，将 `apps/playground/dist` 作为网站根目录即可同时提供实验室和 `/docs/` 文档。当前尚无公开演示地址。
 
@@ -28,7 +28,7 @@ pnpm dev
 pnpm --filter @industrial3d/core pack
 
 # 在你的应用目录中运行
-pnpm add /path/to/industrial3d-core-0.1.0.tgz three@0.187.0
+pnpm add /path/to/industrial3d-core-0.2.0.tgz three@0.187.0
 pnpm add -D @types/three@0.187.0
 ```
 
@@ -53,12 +53,17 @@ factory.dispose()
 
 ## 已有模型
 
-| 模型         | 支持项                                             | 实际渲染                                                                                             |
-| ------------ | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 工业厂房     | 平屋顶、双坡屋顶、彩钢板、窗框、装卸门及屋面收边   | [整体](apps/docs/public/models/factory.png) · [立面近景](apps/docs/public/models/factory-detail.png) |
-| 光伏组件     | 铝合金边框、程序化电池片、横竖布置、倾角和选装支架 | [组件近景](apps/docs/public/models/solar-panel.png)                                                  |
-| 光伏阵列     | 规则实例化布置、稳定组件 ID、拾取及着色            | [阵列](apps/docs/public/models/solar-array.png)                                                      |
-| 工业光伏园区 | 三栋厂房、屋顶阵列、园区道路和程序化植被的组合示例 | [园区](apps/docs/public/models/industrial-park.png)                                                  |
+| 模型                 | 支持项                                             | 实际渲染                                                                                             |
+| -------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 工业厂房             | 平屋顶、双坡屋顶、彩钢板、窗框、装卸门及屋面收边   | [整体](apps/docs/public/models/factory.png) · [立面近景](apps/docs/public/models/factory-detail.png) |
+| 光伏组件             | 铝合金边框、程序化电池片、横竖布置、倾角和选装支架 | [组件近景](apps/docs/public/models/solar-panel.png)                                                  |
+| 光伏阵列             | 规则实例化布置、稳定组件 ID、拾取及着色            | [阵列](apps/docs/public/models/solar-array.png)                                                      |
+| 工业光伏园区         | 三栋厂房、屋顶阵列、园区道路和程序化植被的组合示例 | [园区](apps/docs/public/models/industrial-park.png)                                                  |
+| 办公楼               | 分跨玻璃幕墙、门厅雨棚和屋顶设备                   | [办公楼](apps/docs/public/models/office.png)                                                         |
+| 装卸仓库             | 多月台、装卸门及雨棚，可按月台 ID 定位             | [仓库](apps/docs/public/models/warehouse.png)                                                        |
+| 园区道路、围栏与围墙 | 沥青、标线、人行道、钢栅栏、混凝土墙与大门         | [道路](apps/docs/public/models/road.png) · [围栏](apps/docs/public/models/fence.png)                 |
+| 景观树               | 基于种子的阔叶树和针叶树                           | [树木](apps/docs/public/models/tree.png)                                                             |
+| 物流园区             | 组合 v0.2 的五种新模型                             | [园区](apps/docs/public/models/logistics-campus.png)                                                 |
 
 每个模型提供 `object3D`、`config`、局部 `bounds`、`anchors` 和 `dispose()`。公开参数的长度以米计，角度以度计。平屋顶挂载时检查可用矩形范围和预留边距。更多用法见[坐标与生命周期](apps/docs/guide/conventions.md)和[自定义模型示例](examples/src/custom-model.ts)。
 
@@ -77,3 +82,5 @@ pnpm test:performance
 ```
 
 项目维护信息见[架构](docs/architecture.md)、[依赖调研](docs/dependency-research.md)、[视觉与性能验证](docs/verification.md)、[贡献指南](CONTRIBUTING.md)及[路线图](docs/roadmap.md)。项目暂用 [MIT 许可证](LICENSE)，首次公开发布前由维护者确认。第三方授权记录见[版权声明](THIRD_PARTY_NOTICES.md)。
+
+本地候选的正式验收状态以[版本准入](docs/release-gates.md)和[实际验收报告](docs/releases/README.md)为准。

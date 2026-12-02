@@ -7,7 +7,7 @@ The SDK returns native Three.js groups, local bounds, semantic anchors and versi
 pnpm install --frozen-lockfile
 pnpm --filter @industrial3d/core pack
 # In a consuming project, point to the resulting tarball
-pnpm add /path/to/industrial3d-core-0.1.0.tgz three@0.187.0
+pnpm add /path/to/industrial3d-core-0.2.0.tgz three@0.187.0
 pnpm add -D @types/three@0.187.0
 ```
 

@@ -5,6 +5,7 @@
     "playwright.config.ts",
     "vitest.config.ts",
     "e2e",
+    "apps/playground/qa",
     "apps/docs/.vitepress/config.ts",
     "apps/docs/.vitepress/theme/index.ts"
   ]

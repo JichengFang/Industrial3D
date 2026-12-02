@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Industrial3D
   text: Industrial Models as Code
-  tagline: Generate factories, solar modules and rooftop arrays from parameters in Three.js.
+  tagline: Generate buildings, solar equipment and site elements from parameters in Three.js.
   actions:
     - theme: brand
       text: Read the guide

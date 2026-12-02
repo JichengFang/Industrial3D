@@ -150,3 +150,26 @@ test('defaults to Chinese, switches live without losing edits and remembers the 
   await page.getByRole('button', { name: '加载配置' }).click()
   await expect(page.getByRole('alert')).toContainText('JSON 格式无效')
 })
+
+test('finds new models by bilingual name and edits the warehouse configuration', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await expect(page.getByTestId('viewport')).toHaveAttribute('data-ready', 'true')
+  const search = page.getByRole('searchbox', { name: '搜索模型' })
+  await search.fill('does-not-exist')
+  await expect(page.getByText('没有匹配的模型。')).toBeVisible()
+  await search.fill('warehouse')
+  const library = page.getByRole('navigation', { name: '模型库' })
+  await expect(library.getByRole('button')).toHaveCount(1)
+  await library.getByRole('button', { name: '装卸仓库' }).click()
+  await expect(page.getByRole('heading', { name: '装卸仓库', exact: true })).toBeVisible()
+  const docks = page.getByLabel('装卸月台数')
+  await docks.fill('20')
+  await expect(page.getByRole('alert')).toContainText('装卸门间须预留')
+  await docks.fill('7')
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  await page.getByRole('button', { name: '查看用法代码' }).click()
+  await expect(page.getByRole('dialog')).toContainText('createWarehouse(')
+  await expect(page.getByRole('dialog')).toContainText('"docks": 7')
+})

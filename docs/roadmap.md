@@ -1,12 +1,20 @@
-# Roadmap
+# Industrial3D 版本路线图
 
-This reconstruction contains the v0.1 foundation. Later stages are listed for context.
+路线图描述每个阶段要解决的问题。详细准入、退出条件和验收所需证据见[版本准入](release-gates.md)。当前实际进度以[版本验收报告](releases/README.md)为准。
 
-| Version | Focus                                                                                     |
-| ------- | ----------------------------------------------------------------------------------------- |
-| v0.1    | Core SDK, factory, photovoltaic modules and arrays, Model Lab and reference documentation |
-| v0.2    | Additional industrial buildings, roads, barriers and landscaping                          |
-| v0.3    | Scene configuration, composition and serialization                                        |
-| v0.4    | Energy equipment and industry examples                                                    |
-| v0.5    | Viewer SDK and business data binding                                                      |
-| v0.6    | Scene editing tools                                                                       |
+| 版本      | 阶段       | 范围                                                                                                          |
+| --------- | ---------- | ------------------------------------------------------------------------------------------------------------- |
+| v0.1      | 模型可用   | 核心 SDK、厂房、光伏组件及阵列、材质、Model Lab、基础文档。先验证无资产生成、实例化和资源释放。               |
+| v0.2      | 模型丰富   | 至少 10 类成熟的独立工业模型，共用生成器接口和维护规范，验证第三方扩展。                                      |
+| v0.3      | 场景可用   | 统一场景 JSON、模型组合、空间挂载与约束、场景保存和加载、批量渲染。                                           |
+| v0.4      | 行业可用   | 增加至少 6 类工业能源设备。使用公共 SDK 构建光伏、储能、充电站三个完整示例。                                  |
+| v0.5      | 业务可用   | Viewer SDK、设备拾取和定位、业务数据绑定、状态着色、热力分析和事件接口。验证实例规模、更新频率和真实接入。    |
+| v0.6      | 工具可用   | 独立场景编辑器，支持添加、编辑、变换、复制、删除、撤销重做、底图导入以及场景保存和导出。                      |
+| v0.7–v0.9 | 稳定化     | 根据真实使用反馈改进性能、稳定性、生态、文档、兼容性和公共 API。维护者可按成熟度调整或合并阶段。              |
+| v1.0      | 正式稳定版 | 建立可执行的公共 API、配置协议和兼容性政策。建议具备至少 20 类成熟模型、5 个行业示例和 2 个独立业务项目验证。 |
+
+版本可拆成内部里程碑，以及 alpha、beta、rc 候选。上一个阶段正式验收前，后续范围仅可做必要调研或不影响交付的独立实验。
+
+## 当前验收焦点
+
+先补齐 v0.1 基础验收证据。工作区已有标注 v0.2.0 的实现与安装包，按 v0.2 准入标准单独复核。两个版本的签核状态见[验收索引](releases/README.md)。

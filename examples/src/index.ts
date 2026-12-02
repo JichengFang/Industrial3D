@@ -261,3 +261,5 @@ export const industrialParkGenerator: ModelGenerator = {
   parameters: parkParameters,
   create: createIndustrialPark,
 }
+
+export { createLogisticsCampus, logisticsCampusGenerator } from './logistics-campus.js'

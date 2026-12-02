@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { cpus, platform, release } from 'node:os'
+import { env } from 'node:process'
+
+const hardware = env.INDUSTRIAL3D_GPU === '1'
 
 for (const model of [
   { name: '50 modules', query: 'model=solar-array', count: 50, maxCalls: 15 },
@@ -10,6 +13,7 @@ for (const model of [
     maxCalls: 15,
   },
   { name: 'Industrial solar park', query: 'model=industrial-park', count: 427, maxCalls: 125 },
+  { name: 'Logistics campus', query: 'model=logistics-campus', count: 0, maxCalls: 100 },
 ]) {
   test('measure ' + model.name, async ({ page, browser }) => {
     await page.goto('/?capture=visual&' + model.query)
@@ -29,7 +33,7 @@ for (const model of [
         if (!harness) throw new Error('Benchmark harness did not load')
         return harness.benchmark(frames)
       },
-      model.count === 10_000 ? 12 : 45,
+      hardware ? 60 : model.count === 10_000 ? 12 : 45,
     )
     console.log(
       JSON.stringify({
@@ -43,5 +47,6 @@ for (const model of [
     )
     expect(result.fps).toBeGreaterThan(0)
     expect(result.calls).toBeLessThan(model.maxCalls)
+    if (hardware) expect(result.renderer).not.toMatch(/swiftshader|llvmpipe|basic render|software/i)
   })
 }

@@ -6,6 +6,7 @@ import {
   GridHelper,
   Group,
   HemisphereLight,
+  Matrix4,
   Mesh,
   MeshStandardMaterial,
   PCFShadowMap,
@@ -57,6 +58,39 @@ export const presets = {
     shadows: true,
   },
 } as const
+
+function isSite(type: string) {
+  return type === 'industrial-park' || type === 'logistics-campus'
+}
+
+const fitByBounds = new Set(['office', 'warehouse', 'road', 'fence', 'tree'])
+
+// Fit every corner in camera space instead of estimating from the longest axis.
+// This keeps tall trees and narrow fence runs visible across viewport sizes.
+function boundsDistance(
+  bounds: Box3,
+  center: Vector3,
+  direction: Vector3,
+  camera: PerspectiveCamera,
+) {
+  const toCamera = new Matrix4().lookAt(direction, new Vector3(), camera.up).transpose()
+  const vertical = Math.tan((camera.fov * Math.PI) / 360) * 0.78
+  const horizontal = vertical * camera.aspect
+  const point = new Vector3()
+  let distance = 0
+  for (const x of [bounds.min.x, bounds.max.x]) {
+    for (const y of [bounds.min.y, bounds.max.y]) {
+      for (const z of [bounds.min.z, bounds.max.z]) {
+        point.set(x, y, z).sub(center).applyMatrix4(toCamera)
+        distance = Math.max(
+          distance,
+          point.z + Math.max(Math.abs(point.x) / horizontal, Math.abs(point.y) / vertical),
+        )
+      }
+    }
+  }
+  return distance
+}
 
 export type Preset = keyof typeof presets
 export type Appearance = {
@@ -221,6 +255,7 @@ export function createViewer(
     const center = bounds.getCenter(new Vector3())
     const size = bounds.getSize(new Vector3())
     const length = Math.max(size.x, size.y, size.z, 0.18)
+    const useBoundsFit = fitByBounds.has(model.config.type)
     const direction =
       next === 'top'
         ? new Vector3(0, 1, 0.001)
@@ -230,7 +265,7 @@ export function createViewer(
             ? new Vector3(1, 1.52, 1.24)
             : new Vector3(
                 1.45,
-                model.config.type === 'industrial-park'
+                isSite(model.config.type)
                   ? 1.48
                   : model.config.type === 'solar-array'
                     ? 1.45
@@ -242,7 +277,7 @@ export function createViewer(
       const p = model.config.parameters
       center.set(Number(p.length) * 0.08, Number(p.height) * 0.43, Number(p.width) * 0.5)
       direction.set(0.55, 0.26, 1)
-    } else {
+    } else if (!useBoundsFit) {
       center.y -= size.y * 0.14
     }
     direction.normalize()
@@ -253,13 +288,15 @@ export function createViewer(
         : model.config.type === 'solar-array' || model.config.type === 'solar-panel'
           ? 0.6
           : 0.57
-    const distance =
-      next === 'detail' ? (length * 0.29) / Math.min(1, camera.aspect) : (length * fit) / screenFov
+    let distance = (length * fit) / screenFov
+    if (next === 'detail') distance = (length * 0.29) / Math.min(1, camera.aspect)
+    else if (useBoundsFit) distance = boundsDistance(bounds, center, direction, camera)
     orbit.target.copy(center)
     camera.position.copy(center).addScaledVector(direction, distance)
     const { clientWidth, clientHeight } = host
     if (clientWidth && clientHeight) {
-      const framing = next === 'perspective' ? (camera.aspect < 1 ? 0.023 : 0.064) : 0
+      const framing =
+        next === 'perspective' && !useBoundsFit ? (camera.aspect < 1 ? 0.023 : 0.064) : 0
       camera.setViewOffset(
         clientWidth,
         clientHeight,
@@ -287,7 +324,7 @@ export function createViewer(
     const span = Math.max(size.x, size.y, size.z, 0.5)
     const minY = Math.min(next.bounds.min.y, 0)
     const center = next.bounds.getCenter(new Vector3())
-    ground.visible = grid.visible = next.config.type !== 'industrial-park'
+    ground.visible = grid.visible = !isSite(next.config.type)
     ground.position.y = minY - span * 0.002
     grid.position.y = ground.position.y + span * 0.0005
     ground.scale.setScalar(span * 32)
@@ -344,6 +381,8 @@ export function createViewer(
       let latest = render(false)
       gl.finish()
       const first = performance.now()
+      let previous = first
+      const frameTimes = []
       for (let i = 0; i < count; i++) {
         await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
         orbit.rotateLeft(0.002)
@@ -352,13 +391,22 @@ export function createViewer(
         frame = 0
         latest = render(false)
         gl.finish()
+        const now = performance.now()
+        frameTimes.push(now - previous)
+        previous = now
       }
+      frameTimes.sort((a, b) => a - b)
       const debug = gl.getExtension('WEBGL_debug_renderer_info')
       const driver = gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER) as string
       return {
         ...latest,
         frames: count,
-        fps: (1000 * count) / (performance.now() - first),
+        fps: (1000 * count) / (previous - first),
+        frameTimeMs: {
+          mean: (previous - first) / count,
+          p95: frameTimes[Math.ceil(count * 0.95) - 1],
+          max: frameTimes[count - 1],
+        },
         renderer: driver,
       }
     },
