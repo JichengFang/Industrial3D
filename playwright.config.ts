@@ -1,5 +1,15 @@
 import { defineConfig } from '@playwright/test'
-import { env } from 'node:process'
+import { env, platform } from 'node:process'
+
+const hardwarePerformance = env.INDUSTRIAL3D_GPU === '1'
+const hardwareOptions = hardwarePerformance
+  ? {
+      channel: 'chromium',
+      launchOptions: {
+        args: platform === 'win32' ? ['--enable-gpu', '--use-angle=d3d11'] : ['--enable-gpu'],
+      },
+    }
+  : {}
 
 export default defineConfig({
   testDir: './e2e',
@@ -33,7 +43,13 @@ export default defineConfig({
       testMatch: 'performance.spec.ts',
       use: {
         viewport: { width: 1100, height: 720 },
+        ...hardwareOptions,
       },
+    },
+    {
+      name: 'release-audit',
+      testMatch: 'release-audit.spec.ts',
+      use: { viewport: { width: 1920, height: 1080 }, ...hardwareOptions },
     },
   ],
 })

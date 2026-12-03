@@ -242,7 +242,7 @@ const arrayFields = {
   ...moduleFields,
   rows: ['阵列行数', '沿 +Z 方向排列，自 0 编号。'],
   columns: ['阵列列数', '沿 +X 方向排列，自 0 编号。'],
-  rowGap: ['行间净距', '组件投影在 Z 方向上的净距。'],
+  rowGap: ['行间净距', '组件投影在 Z 方向上的最小净距。脚座需要更多空间时，行距会自动增大。'],
   columnGap: ['列间净距', '组件边框在 X 方向上的净距。'],
   mountingHeight: ['低边离地高度', '从安装面到每块组件最低点的竖直距离。'],
 } satisfies Record<keyof typeof solarArrayParameters, FieldCopy>

@@ -23,3 +23,7 @@ Reviewed on 2026-12-02. Versions, license identifiers and dependencies are from 
 ## Security and compliance
 
 Only the adopted packages appear in the lockfile. Unadopted candidates were screened through public manifests and integration boundaries, with no claim of a runtime security audit or perf test. The browser preview loads local bundles and does not fetch candidate code, GLBs or external textures. Package installation uses the frozen pnpm graph, and the only explicit install-build authorization is esbuild. See [third-party notices](../THIRD_PARTY_NOTICES.md) and [verification](verification.md).
+
+## Release quality tooling
+
+Vitest's official MIT-licensed V8 coverage provider is pinned to 5.1.2 to match the test runner. It is a development dependency for measuring mapped TypeScript coverage and producing reports. Its upstream license is retained in the third-party notices. [Vitest coverage](https://vitest.dev/guide/coverage.html) · [Coverage provider manifest](https://registry.npmjs.org/@vitest%2Fcoverage-v8/5.1.2)

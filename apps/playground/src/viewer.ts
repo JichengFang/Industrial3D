@@ -68,7 +68,7 @@ export type Appearance = {
   exposure: number
   shadows: boolean
 }
-export type View = 'perspective' | 'front' | 'top' | 'detail'
+export type View = 'perspective' | 'front' | 'top' | 'detail' | 'overview'
 export type Mode = 'orbit' | 'translate' | 'rotate' | 'scale'
 export interface RenderStats {
   calls: number
@@ -255,8 +255,9 @@ export function createViewer(
           : 0.57
     const distance =
       next === 'detail' ? (length * 0.29) / Math.min(1, camera.aspect) : (length * fit) / screenFov
+    const cameraDistance = next === 'overview' ? distance * 1.6 : distance
     orbit.target.copy(center)
-    camera.position.copy(center).addScaledVector(direction, distance)
+    camera.position.copy(center).addScaledVector(direction, cameraDistance)
     const { clientWidth, clientHeight } = host
     if (clientWidth && clientHeight) {
       const framing = next === 'perspective' ? (camera.aspect < 1 ? 0.023 : 0.064) : 0
@@ -344,6 +345,8 @@ export function createViewer(
       let latest = render(false)
       gl.finish()
       const first = performance.now()
+      let previous = first
+      const frameTimes = []
       for (let i = 0; i < count; i++) {
         await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
         orbit.rotateLeft(0.002)
@@ -352,13 +355,22 @@ export function createViewer(
         frame = 0
         latest = render(false)
         gl.finish()
+        const now = performance.now()
+        frameTimes.push(now - previous)
+        previous = now
       }
+      frameTimes.sort((a, b) => a - b)
       const debug = gl.getExtension('WEBGL_debug_renderer_info')
       const driver = gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER) as string
       return {
         ...latest,
         frames: count,
-        fps: (1000 * count) / (performance.now() - first),
+        fps: (1000 * count) / (previous - first),
+        frameTimeMs: {
+          mean: (previous - first) / count,
+          p95: frameTimes[Math.ceil(count * 0.95) - 1],
+          max: frameTimes[count - 1],
+        },
         renderer: driver,
       }
     },

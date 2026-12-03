@@ -76,7 +76,14 @@ const current = shallowRef<Model>()
 const validation = shallowRef<LocalizedError>()
 const viewportError = ref<string>()
 const status = ref<MessageKey>()
-const view = ref<View>(search.get('shot') === 'detail' ? 'detail' : 'perspective')
+const requestedShot = search.get('shot')
+const view = ref<View>(
+  requestedShot === 'detail'
+    ? 'detail'
+    : captureOnly && requestedShot === 'overview'
+      ? 'overview'
+      : 'perspective',
+)
 const mode = ref<Mode>('orbit')
 const tab = ref<'parameters' | 'lighting'>('parameters')
 const preset = ref<Preset>('light')
@@ -375,7 +382,10 @@ onMounted(async () => {
   if (fixed) {
     const testingViewer = viewer
     Object.assign(window, {
-      industrial3dCapture: { benchmark: (frames: number) => testingViewer.benchmark(frames) },
+      industrial3dCapture: {
+        benchmark: (frames: number) => testingViewer.benchmark(frames),
+        modelConfig: () => current.value?.config,
+      },
     })
   }
 })

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-rc.1
+
+- Fixed overlapping photovoltaic array support feet for steep, narrow modules and included their mounts in the reported footprint.
+- Added six browser references to the v0.1 visual review, core test coverage, and a hardware release audit for 1,000 modules and 100 model lifecycles.
+
 ## 0.1.0 reconstructed baseline
 
 - Added the bilingual Model Lab and persistent language selection.
