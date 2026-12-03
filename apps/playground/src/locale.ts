@@ -163,6 +163,10 @@ export const messages: Record<Language, typeof en> = {
 export type MessageKey = keyof typeof en
 
 export const modelNamesZh: Record<string, { name: string; description: string }> = {
+  'rooftop-heatmap': {
+    name: '屋顶光伏热力图',
+    description: '平屋顶上的六块光伏板，使用模拟功率。',
+  },
   factory: { name: '工业厂房', description: '彩钢板围护、内嵌门窗与立边咬合金属屋面。' },
   office: { name: '办公楼', description: '带入口雨棚、分跨玻璃幕墙和屋顶机房的多层办公楼。' },
   warehouse: {

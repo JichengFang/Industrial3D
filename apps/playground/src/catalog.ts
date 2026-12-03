@@ -14,6 +14,7 @@ import {
   factoryExamples,
   industrialParkGenerator,
   logisticsCampusGenerator,
+  rooftopHeatmapGenerator,
 } from '@industrial3d/examples'
 
 interface Example {
@@ -200,6 +201,16 @@ export const catalog: readonly Entry[] = [
       { label: 'Commissioned site', id: 'commissioned-site', parameters: {} },
       { label: 'Bare site', id: 'bare-site', parameters: { rooftopSolar: false } },
     ],
+  },
+  {
+    type: 'rooftop-heatmap',
+    generator: 'createRooftopHeatmap',
+    exampleSource: './rooftop-heatmap.js',
+    name: 'Rooftop power heatmap',
+    category: 'Examples',
+    description: 'A flat-roof factory with a six-panel solar array and simulated power readings.',
+    schema: rooftopHeatmapGenerator.parameters,
+    examples: [{ label: 'Six-panel demonstration', id: 'six-panel-rooftop', parameters: {} }],
   },
   {
     type: 'logistics-campus',

@@ -173,3 +173,32 @@ test('finds new models by bilingual name and edits the warehouse configuration',
   await expect(page.getByRole('dialog')).toContainText('createWarehouse(')
   await expect(page.getByRole('dialog')).toContainText('"docks": 7')
 })
+
+test('flat rooftop example toggles heatmap and distinguishes zero watts from missing telemetry', async ({
+  page,
+}) => {
+  const errors: Error[] = []
+  page.on('pageerror', (error) => errors.push(error))
+  await openEnglishLab(page, '/?model=rooftop-heatmap')
+  const viewport = page.getByTestId('viewport')
+  await expect(viewport).toHaveAttribute('data-ready', 'true')
+  await expect(page.getByRole('heading', { name: 'Rooftop power heatmap' })).toBeVisible()
+  const toggle = page.getByRole('button', { name: 'Power heatmap', exact: true })
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  const canvas = viewport.locator('canvas')
+  const normal = await canvas.screenshot()
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByText('Gray means no reading')).toBeVisible()
+  await expect.poll(async () => (await canvas.screenshot()).equals(normal)).toBe(false)
+  const panel = page.getByLabel('Select solar module')
+  const power = page.getByTestId('rooftop-power')
+  await panel.selectOption('r0c2')
+  await expect(power).toHaveText('r0c2 · 0 W')
+  await panel.selectOption('r1c2')
+  await expect(power).toHaveText('r1c2 · No reading')
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.getByText('Gray means no reading')).toHaveCount(0)
+  expect(errors).toEqual([])
+})

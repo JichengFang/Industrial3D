@@ -37,7 +37,15 @@ import {
   type ParameterValues,
   type SolarArrayModel,
 } from '@industrial3d/core'
-import { industrialParkGenerator, logisticsCampusGenerator } from '@industrial3d/examples'
+import {
+  industrialParkGenerator,
+  logisticsCampusGenerator,
+  rooftopHeatmapGenerator,
+  rooftopPanelIds,
+  rooftopPowerLimit,
+  rooftopPowerPalette,
+  type RooftopHeatmapModel,
+} from '@industrial3d/examples'
 import { version } from '../../../packages/core/package.json'
 import type { Intersection } from 'three'
 import { catalog } from './catalog'
@@ -70,6 +78,7 @@ const captureOnly = search.get('capture') === 'visual'
 const registry = createModelRegistry()
   .register(industrialParkGenerator)
   .register(logisticsCampusGenerator)
+  .register(rooftopHeatmapGenerator)
 const host = ref<HTMLElement>()
 const dialog = ref<HTMLDialogElement>()
 const fileInput = ref<HTMLInputElement>()
@@ -105,6 +114,7 @@ const preset = ref<Preset>('light')
 const appearance = ref<Appearance>({ ...presets.light })
 const stats = ref<RenderStats>()
 const selectedPanel = ref<PanelId>()
+const heatmapEnabled = ref(false)
 const panelColor = ref('#bf8449')
 const dialogMode = ref<'import' | 'export'>('export')
 const output = ref<'json' | 'typescript'>('json')
@@ -129,6 +139,7 @@ const icons = {
   'solar-array': Layers3,
   'industrial-park': Box,
   'logistics-campus': Box,
+  'rooftop-heatmap': Sun,
 }
 const modelIcons: Record<string, (typeof icons)[keyof typeof icons]> = icons
 const modes = [
@@ -162,6 +173,21 @@ const dimensions = computed(() =>
 const modelArray = computed(() =>
   current.value?.config.type === 'solar-array' ? (current.value as SolarArrayModel) : undefined,
 )
+const rooftopModel = computed(() =>
+  current.value?.config.type === 'rooftop-heatmap'
+    ? (current.value as RooftopHeatmapModel)
+    : undefined,
+)
+const pickableArray = computed(() => rooftopModel.value?.array ?? modelArray.value)
+const rooftopReadout = computed(() => {
+  if (!rooftopModel.value || !selectedPanel.value) return ''
+  const watts = rooftopModel.value.powerFor(selectedPanel.value)
+  return (
+    selectedPanel.value +
+    ' · ' +
+    (watts === null ? (isChinese.value ? '缺测' : 'No reading') : watts + ' W')
+  )
+})
 const serialized = computed(() => JSON.stringify(current.value?.config, null, 2) ?? '')
 const useCode = computed(() => {
   const config = current.value?.config
@@ -217,6 +243,7 @@ function setModel(next: Model, fit: boolean) {
   viewer?.setModel(next, fit)
   current.value = next
   selectedPanel.value = undefined
+  heatmapEnabled.value = false
   validation.value = undefined
 }
 function regenerate(fit: boolean) {
@@ -284,9 +311,16 @@ function setMode(next: Mode) {
   viewer?.setMode(next)
 }
 function picked(hits: Intersection[]) {
-  if (!modelArray.value) return
-  const panel = hits.map((hit) => modelArray.value?.panelFromIntersection(hit)).find(Boolean)
+  const array = pickableArray.value
+  if (!array) return
+  const panel = hits.map((hit) => array.panelFromIntersection(hit)).find(Boolean)
   if (panel) selectedPanel.value = panel.id
+}
+function toggleHeatmap() {
+  if (!rooftopModel.value) return
+  heatmapEnabled.value = !heatmapEnabled.value
+  rooftopModel.value.showHeatmap(heatmapEnabled.value)
+  viewer?.invalidate()
 }
 function applyColor(reset = false) {
   if (!modelArray.value || !selectedPanel.value) return
@@ -595,6 +629,37 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <p v-if="validation" class="field-error" role="alert">{{ validation(language) }}</p>
+          <section v-if="rooftopModel" class="parameter-section">
+            <h2>{{ isChinese ? '模拟功率' : 'Simulated power' }}</h2>
+            <button
+              class="button subtle"
+              type="button"
+              :aria-pressed="heatmapEnabled"
+              @click="toggleHeatmap"
+            >
+              {{ isChinese ? '功率热力图' : 'Power heatmap' }}
+            </button>
+            <template v-if="heatmapEnabled">
+              <p>
+                {{ isChinese ? '固定色阶：蓝色至橙色' : 'Fixed scale: blue to orange' }} · 0–{{
+                  rooftopPowerLimit
+                }}
+                W
+              </p>
+              <p>
+                <span :style="{ color: rooftopPowerPalette.missing }" aria-hidden="true">■</span>
+                {{ isChinese ? '灰色表示缺测' : 'Gray means no reading' }}
+              </p>
+            </template>
+            <label class="parameter-field">
+              {{ isChinese ? '选择光伏组件' : 'Select solar module' }}
+              <select v-model="selectedPanel">
+                <option :value="undefined">{{ isChinese ? '请选择' : 'Select a module' }}</option>
+                <option v-for="id in rooftopPanelIds" :key="id" :value="id">{{ id }}</option>
+              </select>
+            </label>
+            <p role="status" data-testid="rooftop-power">{{ rooftopReadout }}</p>
+          </section>
           <section v-if="modelArray" class="parameter-section">
             <h2>{{ t.panelColor }}</h2>
             <label class="parameter-field"

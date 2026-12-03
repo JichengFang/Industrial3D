@@ -6,6 +6,7 @@ Release headings identify local candidate versions. Formal acceptance is recorde
 
 - Added staged release gates, model scoring and manual review, performance and stability benchmarks, and acceptance reports for the v0.1 and v0.2 candidates.
 - Added V8 core coverage and a 1080p release audit with a 1,000-module scenario, 100 resource lifecycle repetitions, and three factory preset checks.
+- Added a flat-roof photovoltaic heatmap to Model Lab using simulated readings and the existing SDK mounting and coloring APIs.
 
 ## 0.2.0
 

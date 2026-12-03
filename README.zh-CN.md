@@ -84,3 +84,7 @@ pnpm test:performance
 项目维护信息见[架构](docs/architecture.md)、[依赖调研](docs/dependency-research.md)、[视觉与性能验证](docs/verification.md)、[贡献指南](CONTRIBUTING.md)及[路线图](docs/roadmap.md)。项目暂用 [MIT 许可证](LICENSE)，首次公开发布前由维护者确认。第三方授权记录见[版权声明](THIRD_PARTY_NOTICES.md)。
 
 本地候选的正式验收状态以[版本准入](docs/release-gates.md)和[实际验收报告](docs/releases/README.md)为准。
+
+### 平屋顶光伏热力图示例
+
+执行 `pnpm dev`，用浏览器打开控制台显示的 Model Lab 地址并加上 `?model=rooftop-heatmap`。开启「功率热力图」，点击屋顶组件或用下拉框查看模拟功率。灰色表示缺测，0 W 是有效读数。示例只使用平屋顶，不接入真实遥测。

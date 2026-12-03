@@ -263,3 +263,12 @@ export const industrialParkGenerator: ModelGenerator = {
 }
 
 export { createLogisticsCampus, logisticsCampusGenerator } from './logistics-campus.js'
+
+export {
+  createRooftopHeatmap,
+  rooftopHeatmapGenerator,
+  rooftopPanelIds,
+  rooftopPowerLimit,
+  rooftopPowerPalette,
+  type RooftopHeatmapModel,
+} from './rooftop-heatmap.js'
