@@ -28,7 +28,7 @@ Pack the core SDK and install the tarball in your application.
 pnpm --filter @industrial3d/core pack
 
 # From your application
-pnpm add /path/to/industrial3d-core-0.2.0.tgz three@0.187.0
+pnpm add /path/to/industrial3d-core-0.2.0-rc.1.tgz three@0.187.0
 pnpm add -D @types/three@0.187.0
 ```
 
@@ -62,6 +62,8 @@ factory.dispose()
 | Industrial solar park | Original example showing roof mounting, roads and landscape                 | [Park](apps/docs/public/models/industrial-park.png)                                                   |
 | Office building       | Curtain-wall bays, lobby canopy and roof equipment                          | [Office](apps/docs/public/models/office.png)                                                          |
 | Loading warehouse     | Numbered dock bays, door seals and optional canopy                          | [Warehouse](apps/docs/public/models/warehouse.png)                                                    |
+| Gatehouse             | Framed service windows, staff door and optional front canopy                | [Gatehouse](apps/docs/public/models/guardhouse.png)                                                   |
+| Steel parking canopy  | Rear columns, cantilever roof and individual bay anchors                    | [Canopy](apps/docs/public/models/parking-canopy.png)                                                  |
 | Site road and fence   | Lane markings, sidewalks, pickets, walls and gate options                   | [Road](apps/docs/public/models/road.png) · [Fence](apps/docs/public/models/fence.png)                 |
 | Landscape tree        | Seeded deciduous and conifer forms                                          | [Tree](apps/docs/public/models/tree.png)                                                              |
 | Logistics campus      | Composition of the five v0.2 model types                                    | [Campus](apps/docs/public/models/logistics-campus.png)                                                |

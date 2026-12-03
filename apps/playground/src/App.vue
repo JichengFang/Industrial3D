@@ -139,6 +139,8 @@ const icons = {
   factory: Building2,
   office: Building2,
   warehouse: Warehouse,
+  guardhouse: Building2,
+  'parking-canopy': Warehouse,
   road: Route,
   fence: Fence,
   tree: TreeDeciduous,

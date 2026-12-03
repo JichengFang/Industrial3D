@@ -1,7 +1,9 @@
 import { ModelRegistry } from './model.js'
 import { factoryParameters, generateFactory } from './models/factory.js'
 import { fenceParameters, generateFence } from './models/fence.js'
+import { generateGuardhouse, guardhouseParameters } from './models/guardhouse.js'
 import { generateOffice, officeParameters } from './models/office.js'
+import { generateParkingCanopy, parkingCanopyParameters } from './models/parking-canopy.js'
 import { generateRoad, roadParameters } from './models/road.js'
 import { generateTree, treeParameters } from './models/tree.js'
 import { generateWarehouse, warehouseParameters } from './models/warehouse.js'
@@ -45,6 +47,10 @@ export { createOffice, officeParameters } from './models/office.js'
 export type { OfficeOptions } from './models/office.js'
 export { createWarehouse, warehouseParameters } from './models/warehouse.js'
 export type { WarehouseOptions } from './models/warehouse.js'
+export { createGuardhouse, guardhouseParameters } from './models/guardhouse.js'
+export type { GuardhouseOptions } from './models/guardhouse.js'
+export { createParkingCanopy, parkingCanopyParameters } from './models/parking-canopy.js'
+export type { ParkingCanopyOptions } from './models/parking-canopy.js'
 export { createRoad, roadParameters } from './models/road.js'
 export type { RoadOptions } from './models/road.js'
 export { createFence, fenceParameters } from './models/fence.js'
@@ -61,6 +67,8 @@ export function createModelRegistry(): ModelRegistry {
     { type: 'factory', parameters: factoryParameters, create: generateFactory },
     { type: 'office', parameters: officeParameters, create: generateOffice },
     { type: 'warehouse', parameters: warehouseParameters, create: generateWarehouse },
+    { type: 'guardhouse', parameters: guardhouseParameters, create: generateGuardhouse },
+    { type: 'parking-canopy', parameters: parkingCanopyParameters, create: generateParkingCanopy },
     { type: 'road', parameters: roadParameters, create: generateRoad },
     { type: 'fence', parameters: fenceParameters, create: generateFence },
     { type: 'tree', parameters: treeParameters, create: generateTree },

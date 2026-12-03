@@ -2,7 +2,13 @@
 
 Release headings identify local candidate versions. Formal acceptance is recorded in the [release reports](docs/releases/README.md).
 
-## Unreleased
+## 0.2.0-rc.1
+
+- Fixed decimal rounding at the minimum clearances for factory doors, warehouse docks, and perimeter gates.
+- Applied the gatehouse roof color to both the roof skin and fascia.
+- Started the v0.2 model catalog milestone after the maintainer confirmed completion of v0.1.
+- Added a procedural gatehouse and a steel parking canopy, including public generators, Model Lab presets, reference renders and release checks.
+- Completed the visual review gallery and fixed configurations for all 10 model types, and added per-model 1080p performance evidence.
 
 - Recorded the v0.1 model review and retest, and documented the local origins and mounting planes.
 - Kept checkout and test cache directories out of ESLint scans.

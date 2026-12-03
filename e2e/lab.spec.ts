@@ -202,3 +202,28 @@ test('flat rooftop example toggles heatmap and distinguishes zero watts from mis
   await expect(page.getByText('Gray means no reading')).toHaveCount(0)
   expect(errors).toEqual([])
 })
+
+test('loads the gatehouse and parking canopy from the library and rebuilds their variants', async ({
+  page,
+}) => {
+  const errors: Error[] = []
+  page.on('pageerror', (error) => errors.push(error))
+  await openEnglishLab(page)
+  const library = page.getByRole('navigation', { name: 'Model library' })
+  const viewport = page.getByTestId('viewport')
+  const stats = page.getByTestId('stats')
+  await library.getByRole('button', { name: 'Gatehouse' }).click()
+  await expect(viewport).toHaveAttribute('data-ready', 'true')
+  await expect(stats).toContainText('5.22 ×')
+  await page.getByLabel('Example configuration').selectOption('compact-gatehouse')
+  await expect(page.getByLabel('Front canopy')).not.toBeChecked()
+  await expect(stats).toContainText('3.62 ×')
+  await library.getByRole('button', { name: 'Steel parking canopy' }).click()
+  await expect(stats).toContainText('11.3 ×')
+  await page.getByLabel('Example configuration').selectOption('visitor-parking')
+  await expect(page.getByLabel('Parking bays')).toHaveValue('2')
+  await expect(stats).toContainText('6.18 ×')
+  await page.getByLabel('Parking bays').fill('3')
+  await expect(stats).toContainText('9.03 ×')
+  expect(errors).toEqual([])
+})

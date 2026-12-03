@@ -25,6 +25,8 @@ export default defineConfig({
           { text: 'Industrial factory', link: '/models/factory' },
           { text: 'Office building', link: '/models/office' },
           { text: 'Loading warehouse', link: '/models/warehouse' },
+          { text: 'Gatehouse', link: '/models/guardhouse' },
+          { text: 'Steel parking canopy', link: '/models/parking-canopy' },
           { text: 'Solar module', link: '/models/solar-panel' },
           { text: 'Solar array', link: '/models/solar-array' },
           { text: 'Site road', link: '/models/road' },

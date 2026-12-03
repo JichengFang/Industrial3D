@@ -1,5 +1,5 @@
 import { ExtrudeGeometry, Group, MathUtils, Mesh, Shape, Vector3 } from 'three'
-import { BoxBatches, type BoxStyle } from '../geometry.js'
+import { BoxBatches, dimensionTolerance, type BoxStyle } from '../geometry.js'
 import { buildModel } from '../model.js'
 import { createIndustrialMaterial } from '../materials.js'
 import { defineParameters, isRecord, ModelConfigError, resolveParameters } from '../parameters.js'
@@ -468,15 +468,16 @@ export function generateFactory(input?: unknown, id?: string): FactoryModel {
   if (p.roofType === 'gable' && p.roofSlope <= 0)
     throw new ModelConfigError('roofSlope', 'Gable roofs require a positive pitch')
   if (p.roofType === 'flat') p.roofSlope = 0
-  if (p.doorWidth > p.length - 1.65)
+  if (p.doorWidth > p.length - 1.65 + dimensionTolerance)
     throw new ModelConfigError(
       'doorWidth',
       'Leave at least 1.65 m for the side jambs and corner trim',
     )
-  if ((!isRecord(input) || !Object.hasOwn(input, 'doorHeight')) && p.doorHeight > p.height - 0.4) {
-    p.doorHeight = Math.floor((p.height - 0.4) * 10) / 10
+  const doorHeightLimit = p.height - 0.4 + dimensionTolerance
+  if ((!isRecord(input) || !Object.hasOwn(input, 'doorHeight')) && p.doorHeight > doorHeightLimit) {
+    p.doorHeight = Math.floor(doorHeightLimit * 10) / 10
   }
-  if (p.doorHeight > p.height - 0.4)
+  if (p.doorHeight > doorHeightLimit)
     throw new ModelConfigError('doorHeight', 'Leave at least 0.4 m above the door')
   const roofDeck =
     p.roofType === 'flat'

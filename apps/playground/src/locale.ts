@@ -2,7 +2,9 @@ import {
   ModelConfigError,
   type factoryParameters,
   type fenceParameters,
+  type guardhouseParameters,
   type officeParameters,
+  type parkingCanopyParameters,
   type roadParameters,
   type treeParameters,
   type warehouseParameters,
@@ -173,6 +175,11 @@ export const modelNamesZh: Record<string, { name: string; description: string }>
     name: '装卸仓库',
     description: '设有内嵌分节门、月台护垫和连续装卸雨棚的物流库房。',
   },
+  guardhouse: { name: '园区岗亭', description: '带转角值守窗和入口雨棚的单层岗亭。' },
+  'parking-canopy': {
+    name: '钢结构停车棚',
+    description: '后排立柱支撑的悬挑车棚，前侧开放，采用立边咬合屋面。',
+  },
   road: { name: '园区道路', description: '带程序化沥青、车道标线、路缘石和可选人行横道的直路。' },
   fence: { name: '围栏与围墙', description: '支持钢栅栏、预制混凝土围墙和可配置的双扇大门。' },
   tree: { name: '景观树', description: '基于种子生成阔叶树或针叶树，树冠采用实例化渲染。' },
@@ -207,6 +214,10 @@ export const exampleNamesZh: Record<string, string> = {
   'branch-office': '小型办公楼',
   'distribution-hall': '配送中心仓库',
   'local-warehouse': '小型仓库',
+  'main-gatehouse': '主入口岗亭',
+  'compact-gatehouse': '紧凑岗亭',
+  'staff-parking': '员工车棚',
+  'visitor-parking': '双车位停车棚',
   'campus-avenue': '园区主路',
   'service-road': '支路',
   'steel-picket': '钢栅栏',
@@ -327,6 +338,25 @@ const roadFields = {
   surfaceColor: ['沥青颜色', '程序化沥青路面的基础颜色。'],
 } satisfies Record<keyof typeof roadParameters, FieldCopy>
 
+const guardhouseFields = {
+  length: ['正面长度', '基座沿 X 轴的长度。'],
+  width: ['进深', '基座沿 Z 轴的宽度。'],
+  height: ['檐口高度', '从地面到屋面板下缘的高度。'],
+  frontCanopy: ['入口雨棚', '向前延长屋面，为值守窗和入口遮雨。'],
+  wallColor: ['墙面颜色', '保温墙板的涂层颜色。'],
+  roofColor: ['屋面颜色', '折边金属屋面和檐口的颜色。'],
+} satisfies Record<keyof typeof guardhouseParameters, FieldCopy>
+
+const parkingCanopyFields = {
+  bays: ['停车位数量', '沿 X 轴排列的停车位数量。'],
+  bayWidth: ['车位宽度', '相邻后排立柱的中心距。'],
+  depth: ['屋面进深', '屋面沿 Z 轴的水平投影尺寸。'],
+  clearance: ['最低净高', '停车区上方屋架下方的最小高度。'],
+  pitch: ['屋面倾角', '相对于水平面的角度，向 +Z 入口方向抬高。'],
+  steelColor: ['钢架颜色', '立柱、悬挑梁和斜撑的表面颜色。'],
+  roofColor: ['屋面颜色', '立边咬合金属屋面的颜色。'],
+} satisfies Record<keyof typeof parkingCanopyParameters, FieldCopy>
+
 const fenceFields = {
   length: ['围栏长度', '两端立柱中心沿 X 轴的距离。'],
   height: ['围栏高度', '从地面至立柱顶部的高度。'],
@@ -349,6 +379,8 @@ const fieldsZh: Record<string, Readonly<Partial<Record<string, FieldCopy>>>> = {
   factory: factoryFields,
   office: officeFields,
   warehouse: warehouseFields,
+  guardhouse: guardhouseFields,
+  'parking-canopy': parkingCanopyFields,
   road: roadFields,
   fence: fenceFields,
   tree: treeFields,

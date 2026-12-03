@@ -1,0 +1,200 @@
+{
+  "campus-office": {
+    "version": 1,
+    "type": "office",
+    "id": "campus-office",
+    "parameters": {
+      "length": 27,
+      "width": 16,
+      "floors": 4,
+      "floorHeight": 3.65,
+      "bayWidth": 3,
+      "wallColor": "#b3a58f",
+      "glassColor": "#466571",
+      "rooftopEquipment": true
+    }
+  },
+  "branch-office": {
+    "version": 1,
+    "type": "office",
+    "id": "branch-office",
+    "parameters": {
+      "length": 18,
+      "width": 12,
+      "floors": 3,
+      "floorHeight": 3.65,
+      "bayWidth": 2.5,
+      "wallColor": "#b3a58f",
+      "glassColor": "#466571",
+      "rooftopEquipment": false
+    }
+  },
+  "distribution-hall": {
+    "version": 1,
+    "type": "warehouse",
+    "id": "distribution-hall",
+    "parameters": {
+      "length": 49,
+      "width": 27,
+      "height": 8.2,
+      "docks": 6,
+      "dockWidth": 3,
+      "canopy": true,
+      "wallColor": "#a7a99b",
+      "roofColor": "#7e8988"
+    }
+  },
+  "local-warehouse": {
+    "version": 1,
+    "type": "warehouse",
+    "id": "local-warehouse",
+    "parameters": {
+      "length": 27,
+      "width": 17,
+      "height": 6.5,
+      "docks": 4,
+      "dockWidth": 3,
+      "canopy": false,
+      "wallColor": "#a7a99b",
+      "roofColor": "#7e8988"
+    }
+  },
+  "campus-avenue": {
+    "version": 1,
+    "type": "road",
+    "id": "campus-avenue",
+    "parameters": {
+      "length": 32,
+      "lanes": 2,
+      "laneWidth": 3.4,
+      "shoulderWidth": 0.85,
+      "sidewalk": true,
+      "sidewalkWidth": 1.55,
+      "crossing": true,
+      "surfaceColor": "#4f5557"
+    }
+  },
+  "service-road": {
+    "version": 1,
+    "type": "road",
+    "id": "service-road",
+    "parameters": {
+      "length": 23,
+      "lanes": 1,
+      "laneWidth": 3.6,
+      "shoulderWidth": 0.45,
+      "sidewalk": false,
+      "sidewalkWidth": 1.55,
+      "crossing": false,
+      "surfaceColor": "#4f5557"
+    }
+  },
+  "steel-picket": {
+    "version": 1,
+    "type": "fence",
+    "id": "steel-picket",
+    "parameters": {
+      "length": 19,
+      "height": 2.15,
+      "postSpacing": 2.5,
+      "style": "picket",
+      "gate": true,
+      "gateWidth": 3.8,
+      "finishColor": "#75827b"
+    }
+  },
+  "precast-wall": {
+    "version": 1,
+    "type": "fence",
+    "id": "precast-wall",
+    "parameters": {
+      "length": 15,
+      "height": 2.6,
+      "postSpacing": 2.5,
+      "style": "solid",
+      "gate": false,
+      "gateWidth": 3.8,
+      "finishColor": "#a39c88"
+    }
+  },
+  "verge-tree": {
+    "version": 1,
+    "type": "tree",
+    "id": "verge-tree",
+    "parameters": {
+      "height": 6.2,
+      "crownWidth": 4.3,
+      "habit": "deciduous",
+      "leafColor": "#72806b",
+      "trunkColor": "#777064",
+      "seed": 17
+    }
+  },
+  "evergreen-screen": {
+    "version": 1,
+    "type": "tree",
+    "id": "evergreen-screen",
+    "parameters": {
+      "height": 7.4,
+      "crownWidth": 3.5,
+      "habit": "conifer",
+      "leafColor": "#697c6e",
+      "trunkColor": "#777064",
+      "seed": 63
+    }
+  },
+  "main-gatehouse": {
+    "version": 1,
+    "type": "guardhouse",
+    "id": "main-gatehouse",
+    "parameters": {
+      "length": 4.8,
+      "width": 3.4,
+      "height": 2.75,
+      "frontCanopy": true,
+      "wallColor": "#aeb6ad",
+      "roofColor": "#546665"
+    }
+  },
+  "compact-gatehouse": {
+    "version": 1,
+    "type": "guardhouse",
+    "id": "compact-gatehouse",
+    "parameters": {
+      "length": 3.2,
+      "width": 2.5,
+      "height": 2.5,
+      "frontCanopy": false,
+      "wallColor": "#c5b79c",
+      "roofColor": "#546665"
+    }
+  },
+  "staff-parking": {
+    "version": 1,
+    "type": "parking-canopy",
+    "id": "staff-parking",
+    "parameters": {
+      "bays": 4,
+      "bayWidth": 2.7,
+      "depth": 5.4,
+      "clearance": 2.25,
+      "pitch": 7,
+      "steelColor": "#5d6963",
+      "roofColor": "#929b96"
+    }
+  },
+  "visitor-parking": {
+    "version": 1,
+    "type": "parking-canopy",
+    "id": "visitor-parking",
+    "parameters": {
+      "bays": 2,
+      "bayWidth": 2.85,
+      "depth": 4.8,
+      "clearance": 2.25,
+      "pitch": 11,
+      "steelColor": "#5d6963",
+      "roofColor": "#7d898b"
+    }
+  }
+}

@@ -28,7 +28,7 @@ pnpm dev
 pnpm --filter @industrial3d/core pack
 
 # 在你的应用目录中运行
-pnpm add /path/to/industrial3d-core-0.2.0.tgz three@0.187.0
+pnpm add /path/to/industrial3d-core-0.2.0-rc.1.tgz three@0.187.0
 pnpm add -D @types/three@0.187.0
 ```
 
@@ -61,6 +61,8 @@ factory.dispose()
 | 工业光伏园区         | 三栋厂房、屋顶阵列、园区道路和程序化植被的组合示例 | [园区](apps/docs/public/models/industrial-park.png)                                                  |
 | 办公楼               | 分跨玻璃幕墙、门厅雨棚和屋顶设备                   | [办公楼](apps/docs/public/models/office.png)                                                         |
 | 装卸仓库             | 多月台、装卸门及雨棚，可按月台 ID 定位             | [仓库](apps/docs/public/models/warehouse.png)                                                        |
+| 园区岗亭             | 值守窗、出入口和可选雨棚                           | [岗亭](apps/docs/public/models/guardhouse.png)                                                       |
+| 钢结构停车棚         | 后排立柱、悬挑屋面和逐车位定位点                   | [车棚](apps/docs/public/models/parking-canopy.png)                                                   |
 | 园区道路、围栏与围墙 | 沥青、标线、人行道、钢栅栏、混凝土墙与大门         | [道路](apps/docs/public/models/road.png) · [围栏](apps/docs/public/models/fence.png)                 |
 | 景观树               | 基于种子的阔叶树和针叶树                           | [树木](apps/docs/public/models/tree.png)                                                             |
 | 物流园区             | 组合 v0.2 的五种新模型                             | [园区](apps/docs/public/models/logistics-campus.png)                                                 |

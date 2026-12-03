@@ -1,6 +1,9 @@
 import { Group, InstancedMesh, Material, Object3D, type Vector3Tuple } from 'three'
 import type { ModelResources } from './resources.js'
 
+/** Absorbs decimal rounding at dimension boundaries in meters. */
+export const dimensionTolerance = 1e-9
+
 type Box = { size: Vector3Tuple; position: Vector3Tuple; rotation?: Vector3Tuple; id?: string }
 
 export interface BoxStyle {

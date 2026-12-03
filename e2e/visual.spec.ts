@@ -1,14 +1,16 @@
 import { expect, test } from '@playwright/test'
 import foundationConfigs from '../docs/releases/v0.1-visual-configs.json' with { type: 'json' }
+import siteConfigs from '../docs/releases/v0.2-visual-configs.json' with { type: 'json' }
 
 type CameraShot = 'detail' | 'overview'
-type FoundationShot = {
+const configs = { ...foundationConfigs, ...siteConfigs }
+type ConfiguredShot = {
   name: string
-  fixture: keyof typeof foundationConfigs
+  fixture: keyof typeof configs
   shot?: CameraShot
 }
 
-const foundationShots: FoundationShot[] = [
+const configuredShots: ConfiguredShot[] = [
   { name: 'factory', fixture: 'gable-workshop' },
   { name: 'factory-detail', fixture: 'gable-workshop', shot: 'detail' },
   { name: 'factory-flat', fixture: 'flat-logistics' },
@@ -19,6 +21,31 @@ const foundationShots: FoundationShot[] = [
   { name: 'solar-array', fixture: 'standard-rooftop' },
   { name: 'solar-array-detail', fixture: 'standard-rooftop', shot: 'detail' },
   { name: 'solar-array-landscape', fixture: 'landscape-rows' },
+  { name: 'office', fixture: 'campus-office' },
+  { name: 'office-detail', fixture: 'campus-office', shot: 'detail' },
+  { name: 'office-overview', fixture: 'campus-office', shot: 'overview' },
+  { name: 'office-branch', fixture: 'branch-office' },
+  { name: 'warehouse', fixture: 'distribution-hall' },
+  { name: 'warehouse-detail', fixture: 'distribution-hall', shot: 'detail' },
+  { name: 'warehouse-overview', fixture: 'distribution-hall', shot: 'overview' },
+  { name: 'warehouse-local', fixture: 'local-warehouse' },
+  { name: 'road', fixture: 'campus-avenue' },
+  { name: 'road-detail', fixture: 'campus-avenue', shot: 'detail' },
+  { name: 'road-overview', fixture: 'campus-avenue', shot: 'overview' },
+  { name: 'road-service', fixture: 'service-road' },
+  { name: 'fence', fixture: 'steel-picket' },
+  { name: 'fence-detail', fixture: 'steel-picket', shot: 'detail' },
+  { name: 'fence-overview', fixture: 'steel-picket', shot: 'overview' },
+  { name: 'fence-wall', fixture: 'precast-wall' },
+  { name: 'tree', fixture: 'verge-tree' },
+  { name: 'tree-overview', fixture: 'verge-tree', shot: 'overview' },
+  { name: 'tree-conifer', fixture: 'evergreen-screen' },
+  { name: 'guardhouse', fixture: 'main-gatehouse' },
+  { name: 'guardhouse-overview', fixture: 'main-gatehouse', shot: 'overview' },
+  { name: 'guardhouse-compact', fixture: 'compact-gatehouse' },
+  { name: 'parking-canopy', fixture: 'staff-parking' },
+  { name: 'parking-canopy-overview', fixture: 'staff-parking', shot: 'overview' },
+  { name: 'parking-canopy-visitor', fixture: 'visitor-parking' },
 ]
 
 type VisualShot = {
@@ -26,22 +53,15 @@ type VisualShot = {
   model: string
   example?: string
   shot?: CameraShot
-  expectedConfig?: (typeof foundationConfigs)[keyof typeof foundationConfigs]
+  expectedConfig?: (typeof configs)[keyof typeof configs]
 }
 
 const shots: VisualShot[] = [
-  ...foundationShots.map(({ name, fixture, shot }) => {
-    const config = foundationConfigs[fixture]
+  ...configuredShots.map(({ name, fixture, shot }) => {
+    const config = configs[fixture]
     return { name, model: config.type, example: config.id, shot, expectedConfig: config }
   }),
   { name: 'industrial-park', model: 'industrial-park' },
-  { name: 'office', model: 'office' },
-  { name: 'warehouse', model: 'warehouse' },
-  { name: 'road', model: 'road' },
-  { name: 'fence', model: 'fence' },
-  { name: 'fence-wall', model: 'fence', example: 'precast-wall' },
-  { name: 'tree', model: 'tree' },
-  { name: 'tree-conifer', model: 'tree', example: 'evergreen-screen' },
   { name: 'logistics-campus', model: 'logistics-campus' },
 ]
 

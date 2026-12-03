@@ -3,7 +3,9 @@ import { computed } from 'vue'
 import {
   factoryParameters,
   fenceParameters,
+  guardhouseParameters,
   officeParameters,
+  parkingCanopyParameters,
   roadParameters,
   treeParameters,
   warehouseParameters,
@@ -16,6 +18,8 @@ const schemas = {
   factory: factoryParameters,
   office: officeParameters,
   warehouse: warehouseParameters,
+  guardhouse: guardhouseParameters,
+  'parking-canopy': parkingCanopyParameters,
   road: roadParameters,
   fence: fenceParameters,
   tree: treeParameters,

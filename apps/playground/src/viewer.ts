@@ -63,7 +63,15 @@ function isSite(type: string) {
   return type === 'industrial-park' || type === 'logistics-campus'
 }
 
-const fitByBounds = new Set(['office', 'warehouse', 'road', 'fence', 'tree'])
+const fitByBounds = new Set([
+  'office',
+  'warehouse',
+  'guardhouse',
+  'parking-canopy',
+  'road',
+  'fence',
+  'tree',
+])
 
 // Fit every corner in camera space instead of estimating from the longest axis.
 // This keeps tall trees and narrow fence runs visible across viewport sizes.
@@ -273,10 +281,33 @@ export function createViewer(
                 1.52,
               )
 
-    if (next === 'detail' && model.config.type === 'factory') {
+    let detailDistance = length * 0.29
+    if (next === 'detail') {
       const p = model.config.parameters
-      center.set(Number(p.length) * 0.08, Number(p.height) * 0.43, Number(p.width) * 0.5)
-      direction.set(0.55, 0.26, 1)
+      switch (model.config.type) {
+        case 'factory':
+          center.set(Number(p.length) * 0.08, Number(p.height) * 0.43, Number(p.width) * 0.5)
+          direction.set(0.55, 0.26, 1)
+          break
+        case 'office':
+          center.set(0, Number(p.floorHeight) * 0.68, Number(p.width) / 2)
+          direction.set(0.38, 0.19, 1)
+          detailDistance = length * 0.43
+          break
+        case 'warehouse':
+          center.set(0, Number(p.height) * 0.29, Number(p.width) / 2)
+          direction.set(0.48, 0.12, 1)
+          break
+        case 'road':
+          center.x = Number(p.length) / 2 - 4.5
+          direction.set(0.66, 0.88, 1)
+          break
+        case 'fence':
+          direction.set(0.44, 0.19, 1)
+          break
+        default:
+          if (!useBoundsFit) center.y -= size.y * 0.14
+      }
     } else if (!useBoundsFit) {
       center.y -= size.y * 0.14
     }
@@ -289,7 +320,7 @@ export function createViewer(
           ? 0.6
           : 0.57
     let distance = (length * fit) / screenFov
-    if (next === 'detail') distance = (length * 0.29) / Math.min(1, camera.aspect)
+    if (next === 'detail') distance = detailDistance / Math.min(1, camera.aspect)
     else if (useBoundsFit) distance = boundsDistance(bounds, center, direction, camera)
     if (next === 'overview') distance *= 1.6
     orbit.target.copy(center)

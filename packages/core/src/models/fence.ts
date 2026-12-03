@@ -1,5 +1,5 @@
 import { Vector3 } from 'three'
-import { BoxBatches } from '../geometry.js'
+import { BoxBatches, dimensionTolerance } from '../geometry.js'
 import { createIndustrialMaterial } from '../materials.js'
 import { buildModel } from '../model.js'
 import { defineParameters, ModelConfigError, resolveParameters } from '../parameters.js'
@@ -86,7 +86,7 @@ export function generateFence(input?: unknown, id?: string) {
   const half = p.length / 2
   const gatePostWidth = 0.16
   const gateEdge = (p.gateWidth + gatePostWidth) / 2
-  if (p.gate && p.length - 2 * gateEdge < 1.5) {
+  if (p.gate && p.length - 2 * gateEdge + dimensionTolerance < 1.5) {
     throw new ModelConfigError(
       'gateWidth',
       'Leave at least 0.75 m of fence on either side of the gate',

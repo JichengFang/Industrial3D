@@ -41,6 +41,21 @@ describe('factory', () => {
     small.dispose()
   })
 
+  it('accepts exact loading door clearances and preserves the rounded default height', () => {
+    const exact = createFactory({ length: 8.1, height: 4.1, doorWidth: 6.45, doorHeight: 3.7 })
+    const automatic = createFactory({ height: 4.1 })
+    try {
+      expect(exact.config.parameters.doorWidth).toBe(6.45)
+      expect(exact.config.parameters.doorHeight).toBe(3.7)
+      expect(automatic.config.parameters.doorHeight).toBe(3.7)
+      expect(() => createFactory({ length: 8.1, doorWidth: 6.46 })).toThrow('doorWidth:')
+      expect(() => createFactory({ height: 4.1, doorHeight: 3.71 })).toThrow('doorHeight:')
+    } finally {
+      exact.dispose()
+      automatic.dispose()
+    }
+  })
+
   it('uses meters, a centered ground plane, and a gable ridge along X', () => {
     const model = createFactory({ length: 50, width: 24, height: 7, roofSlope: 20 }, 'gable')
     const rise = 12 * Math.tan((20 * Math.PI) / 180)

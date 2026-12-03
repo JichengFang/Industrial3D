@@ -1,4 +1,18 @@
-import { createFactory, createSolarArray, createSolarPanel, type Model } from '@industrial3d/core'
+import {
+  buildModel,
+  createFactory,
+  createFence,
+  createGuardhouse,
+  createOffice,
+  createParkingCanopy,
+  createRoad,
+  createSolarArray,
+  createSolarPanel,
+  createTree,
+  createWarehouse,
+  type Model,
+} from '@industrial3d/core'
+import { createLogisticsCampus } from '@industrial3d/examples'
 import {
   BoxGeometry,
   HemisphereLight,
@@ -11,7 +25,7 @@ import {
 } from 'three'
 import { createViewer, presets } from '../src/viewer'
 
-async function measureArray() {
+async function measureModel<T extends Model>(create: () => T) {
   const host = document.querySelector<HTMLElement>('#stage')
   if (!host) throw new Error('Missing audit stage')
   let resolveFirstFrame: () => void = () => {}
@@ -27,7 +41,7 @@ async function measureArray() {
   try {
     viewer.applyAppearance(presets.light)
     const generationStart = performance.now()
-    const model = createSolarArray({ rows: 20, columns: 50 }, 'v01-pressure')
+    const model = create()
     const generationMs = performance.now() - generationStart
     viewer.setModel(model, true)
     await firstFrame
@@ -38,7 +52,7 @@ async function measureArray() {
     if (!canvas || !context) throw new Error('Release audit requires a WebGL 2 canvas')
     return {
       ...result,
-      modules: model.panelCount,
+      model,
       generationMs,
       threeRevision: REVISION,
       width: context.drawingBufferWidth,
@@ -51,7 +65,59 @@ async function measureArray() {
   }
 }
 
-function cycleModels() {
+async function measureArray() {
+  const { model, ...result } = await measureModel(() =>
+    createSolarArray({ rows: 20, columns: 50 }, 'v01-pressure'),
+  )
+  return { ...result, modules: model.panelCount }
+}
+
+const siteScenarios = {
+  factory: () => createFactory(),
+  'solar-panel': () => createSolarPanel(),
+  office: () => createOffice(),
+  warehouse: () => createWarehouse(),
+  road: () => createRoad(),
+  fence: () => createFence(),
+  tree: () => createTree(),
+  guardhouse: () => createGuardhouse(),
+  'parking-canopy': () => createParkingCanopy(),
+  'logistics-campus': () =>
+    buildModel('logistics-campus', 'v02-campus', {}, (root, resources) => {
+      const campus = resources.own(createLogisticsCampus())
+      const gatehouse = resources.own(createGuardhouse({}, 'south-gatehouse'))
+      const canopy = resources.own(
+        createParkingCanopy({ bays: 7, bayWidth: 2.72 }, 'office-parking'),
+      )
+      gatehouse.object3D.position.set(7, 0, 22.3)
+      canopy.object3D.position.set(26.32, 0, -1.45)
+      root.add(campus.object3D, gatehouse.object3D, canopy.object3D)
+      return {}
+    }),
+}
+
+async function measureSite(scenario: keyof typeof siteScenarios) {
+  const { model, ...result } = await measureModel(siteScenarios[scenario])
+  return { ...result, type: model.config.type }
+}
+
+type CycleFactory = (cycle: number) => Model
+const foundationModels: CycleFactory[] = [
+  (cycle) => createFactory({ roofType: cycle % 2 === 0 ? 'gable' : 'flat' }),
+  (cycle) => createSolarPanel({ cellRows: cycle % 2 === 0 ? 12 : 14 }),
+  (cycle) => createSolarArray({ rows: 3, columns: 6, cellRows: cycle % 2 === 0 ? 12 : 15 }),
+]
+const siteModels: CycleFactory[] = [
+  (cycle) => createGuardhouse({ frontCanopy: cycle % 2 === 0 }),
+  (cycle) => createParkingCanopy({ bays: cycle % 2 === 0 ? 1 : 16 }),
+  (cycle) => createFence({ style: cycle % 2 === 0 ? 'solid' : 'picket' }),
+  (cycle) => createOffice({ rooftopEquipment: cycle % 2 === 0 }),
+  (cycle) => createRoad({ sidewalk: cycle % 2 === 0 }),
+  (cycle) => createTree({ habit: cycle % 2 === 0 ? 'conifer' : 'deciduous' }),
+  (cycle) => createWarehouse({ canopy: cycle % 2 === 0 }),
+]
+
+function cycleModels(create: readonly CycleFactory[]) {
   const renderer = new WebGLRenderer({ antialias: false, powerPreference: 'high-performance' })
   renderer.setPixelRatio(1)
   renderer.setSize(640, 360, false)
@@ -68,11 +134,6 @@ function cycleModels() {
     renderer.render(scene, camera)
     gl.finish()
   }
-  const create: ((cycle: number) => Model)[] = [
-    (cycle) => createFactory({ roofType: cycle % 2 === 0 ? 'gable' : 'flat' }),
-    (cycle) => createSolarPanel({ cellRows: cycle % 2 === 0 ? 12 : 14 }),
-    (cycle) => createSolarArray({ rows: 3, columns: 6, cellRows: cycle % 2 === 0 ? 12 : 15 }),
-  ]
   try {
     // Warm the renderer's own PBR tables independently of any SDK model.
     const probeGeometry = new BoxGeometry(1, 1, 1)
@@ -140,8 +201,18 @@ function cycleModels() {
 
 declare global {
   interface Window {
-    industrial3dReleaseAudit: { measureArray: typeof measureArray; cycleModels: typeof cycleModels }
+    industrial3dReleaseAudit: {
+      measureArray: typeof measureArray
+      measureSite: typeof measureSite
+      cycleModels: () => ReturnType<typeof cycleModels>
+      cycleSiteModels: () => ReturnType<typeof cycleModels>
+    }
   }
 }
 
-window.industrial3dReleaseAudit = { measureArray, cycleModels }
+window.industrial3dReleaseAudit = {
+  measureArray,
+  measureSite,
+  cycleModels: () => cycleModels(foundationModels),
+  cycleSiteModels: () => cycleModels(siteModels),
+}

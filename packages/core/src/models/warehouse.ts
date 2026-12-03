@@ -1,5 +1,5 @@
 import { Vector3 } from 'three'
-import { BoxBatches } from '../geometry.js'
+import { BoxBatches, dimensionTolerance } from '../geometry.js'
 import { createIndustrialMaterial } from '../materials.js'
 import { buildModel } from '../model.js'
 import { defineParameters, ModelConfigError, resolveParameters } from '../parameters.js'
@@ -94,7 +94,7 @@ export function createWarehouse(options?: Partial<WarehouseOptions>, id?: string
 export function generateWarehouse(input?: unknown, id?: string) {
   const p = resolveParameters(warehouseParameters, input)
   const pitch = (p.length - 4) / p.docks
-  if (pitch < p.dockWidth + 1.05) {
+  if (pitch + dimensionTolerance < p.dockWidth + 1.05) {
     throw new ModelConfigError(
       'docks',
       'Loading docks require 1.05 m between doors and 2 m at each end',

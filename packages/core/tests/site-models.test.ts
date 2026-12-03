@@ -1,9 +1,11 @@
-import { Group, InstancedMesh, Mesh, MeshStandardMaterial, Vector3 } from 'three'
+import { Box3, Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, Vector3 } from 'three'
 import { describe, expect, it, vi } from 'vitest'
 import {
   createFence,
+  createGuardhouse,
   createModelRegistry,
   createOffice,
+  createParkingCanopy,
   createRoad,
   createTree,
   createWarehouse,
@@ -45,6 +47,17 @@ describe('v0.2 architecture', () => {
     ])
     warehouse.dispose()
   })
+
+  it('accepts exact warehouse spacing and rejects a shorter run', () => {
+    const options = { length: 40.5, docks: 10, dockWidth: 2.6 }
+    const warehouse = createWarehouse(options)
+    try {
+      expect(warehouse.anchors['dock/9'].x).toBeCloseTo(16.425)
+      expect(() => createWarehouse({ ...options, length: 40.49 })).toThrow('docks:')
+    } finally {
+      warehouse.dispose()
+    }
+  })
 })
 
 describe('infrastructure and landscape', () => {
@@ -80,6 +93,17 @@ describe('infrastructure and landscape', () => {
     expect(instances(wall.object3D, 'wall').userData.partIds).toContain('left/bay/0/panel')
     gate.dispose()
     wall.dispose()
+  })
+
+  it('accepts a gate with exactly 0.75 m of fence on either side', () => {
+    const options = { length: 4.01, gateWidth: 2.35 }
+    const fence = createFence(options)
+    try {
+      expect(fence.anchors.gate.toArray()).toEqual([0, 0, 0])
+      expect(() => createFence({ ...options, length: 4 })).toThrow('gateWidth:')
+    } finally {
+      fence.dispose()
+    }
   })
 
   it('generates deterministic foliage and a top anchor for both tree forms', () => {
@@ -122,7 +146,7 @@ describe('infrastructure and landscape', () => {
     expect(disposed).toHaveBeenCalledOnce()
   })
 
-  it.each(['office', 'warehouse', 'road', 'fence', 'tree'])(
+  it.each(['office', 'warehouse', 'road', 'fence', 'tree', 'guardhouse', 'parking-canopy'])(
     'round-trips %s through the v1 registry',
     (type) => {
       const registry = createModelRegistry()
@@ -134,4 +158,123 @@ describe('infrastructure and landscape', () => {
       restored.dispose()
     },
   )
+})
+
+describe('gatehouse and steel parking canopy', () => {
+  it('applies the roof color to the fascia and roof skin', () => {
+    const booth = createGuardhouse({ roofColor: '#a0907c' })
+    try {
+      const roof = instances(booth.object3D, 'roof')
+      expect(roof.userData.partIds).toEqual(['roof/fascia', 'roof/skin'])
+      expect((roof.material as MeshStandardMaterial).color.getHexString()).toBe('a0907c')
+    } finally {
+      booth.dispose()
+    }
+  })
+
+  it('anchors the front openings and includes the canopy overhang in guardhouse bounds', () => {
+    const compact = { length: 3.2, width: 2.5, height: 2.5 }
+    const booth = createGuardhouse(compact)
+    const bare = createGuardhouse({ ...compact, frontCanopy: false })
+    try {
+      expect(booth.bounds.min.y).toBeCloseTo(0)
+      expect(booth.bounds.max.y).toBeCloseTo(2.71)
+      expect(booth.bounds.max.z).toBeCloseTo(2.07)
+      expect(bare.bounds.max.z).toBeCloseTo(1.46)
+      expect(booth.anchors.entrance.x).toBeCloseTo(0.95)
+      expect(booth.anchors.entrance.y).toBe(0.14)
+      expect(booth.anchors.entrance.z).toBe(1.25)
+      expect(booth.anchors.serviceWindow.z).toBeCloseTo(1.25)
+      expect(booth.anchors.serviceWindow.y).toBeCloseTo(1.04)
+      expect(instances(booth.object3D, 'glass').userData.partIds).toEqual(
+        instances(bare.object3D, 'glass').userData.partIds,
+      )
+      expect(instances(booth.object3D, 'glass').userData.partIds).toContain('front/service-glass')
+    } finally {
+      booth.dispose()
+      bare.dispose()
+    }
+  })
+
+  it.each([
+    { bays: 1, bayWidth: 2.4, depth: 4, pitch: 3, clearance: 1.9 },
+    { bays: 16, bayWidth: 4, depth: 7, pitch: 12, clearance: 3.5 },
+  ])('keeps $bays parking bays open and the roof framing above clearance', (options) => {
+    const canopy = createParkingCanopy(options)
+    const { bays, bayWidth, clearance } = options
+    try {
+      expect(canopy.bounds.min.y).toBeCloseTo(0)
+      expect(canopy.bounds.max.x).toBeCloseTo((bays * bayWidth + 0.48) / 2)
+      expect(canopy.anchors['bay/0'].x).toBeCloseTo((-(bays - 1) * bayWidth) / 2)
+      expect(canopy.anchors['bay/0'].y).toBe(0)
+      expect(canopy.anchors['bay/0'].z).toBe(0)
+      expect(canopy.anchors['bay/' + (bays - 1)].x).toBeCloseTo(((bays - 1) * bayWidth) / 2)
+      expect(Object.keys(canopy.anchors)).toHaveLength(bays + 1)
+
+      const steel = instances(canopy.object3D, 'steel')
+      const parts = steel.userData.partIds as string[]
+      expect(steel.count).toBe(3 * (bays + 1))
+      const transform = new Matrix4()
+      const box = new Box3(new Vector3(-0.5, -0.5, -0.5), new Vector3(0.5, 0.5, 0.5))
+      for (const [index, part] of parts.entries()) {
+        steel.getMatrixAt(index, transform)
+        const bounds = box.clone().applyMatrix4(transform)
+        if (part.endsWith('/column')) expect(bounds.max.z).toBeLessThan(0)
+        else expect(bounds.min.y).toBeGreaterThan(clearance)
+      }
+      const roof = instances(canopy.object3D, 'roof')
+      roof.getMatrixAt(0, transform)
+      expect(new Vector3(0, 0, 0.5).applyMatrix4(transform).y).toBeGreaterThan(
+        new Vector3(0, 0, -0.5).applyMatrix4(transform).y,
+      )
+    } finally {
+      canopy.dispose()
+    }
+  })
+
+  it('validates typed and JSON parameters', () => {
+    expect(() => createGuardhouse({ length: 2 })).toThrow('length:')
+    expect(() => createParkingCanopy({ bays: 1.5 })).toThrow('bays:')
+    const registry = createModelRegistry()
+    expect(() =>
+      registry.create(
+        '{"version":1,"type":"guardhouse","id":"gate","parameters":{"frontCanopy":"true"}}',
+      ),
+    ).toThrow('frontCanopy:')
+    expect(() =>
+      registry.create(
+        '{"version":1,"type":"parking-canopy","id":"parking","parameters":{"pitch":13}}',
+      ),
+    ).toThrow('pitch:')
+  })
+
+  it('releases owned meshes and materials while leasing boxes to the remaining model', () => {
+    const booth = createGuardhouse()
+    const canopy = createParkingCanopy()
+    const parent = new Group()
+    parent.add(booth.object3D, canopy.object3D)
+    const wall = instances(booth.object3D, 'wall')
+    const material = wall.material as MeshStandardMaterial
+    const meshDisposed = vi.fn()
+    const materialDisposed = vi.fn()
+    const geometryDisposed = vi.fn()
+    wall.addEventListener('dispose', meshDisposed)
+    material.addEventListener('dispose', materialDisposed)
+    wall.geometry.addEventListener('dispose', geometryDisposed)
+    try {
+      expect(instances(canopy.object3D, 'steel').geometry).toBe(wall.geometry)
+      booth.dispose()
+      booth.dispose()
+      expect(parent.children).toEqual([canopy.object3D])
+      expect(meshDisposed).toHaveBeenCalledOnce()
+      expect(materialDisposed).toHaveBeenCalledOnce()
+      expect(geometryDisposed).not.toHaveBeenCalled()
+      canopy.dispose()
+      expect(parent.children).toHaveLength(0)
+      expect(geometryDisposed).toHaveBeenCalledOnce()
+    } finally {
+      booth.dispose()
+      canopy.dispose()
+    }
+  })
 })
