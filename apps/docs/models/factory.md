@@ -32,4 +32,4 @@ scene.add(factory.object3D)
 }
 ```
 
-Length follows X and width follows Z. Height measures the eave. Gable rise is half the width times the tangent of the pitch. Overhang and trim extend beyond the wall dimensions. Excessive door widths or heights produce a field-qualified error. Window spacing and retained openings adapt to each facade. The flat deck is available through `roofDeck` and `anchors.roofDeck`. Gables provide `anchors.ridge`.
+The local origin is at ground level in the center of the floor, with the loading facade facing +Z. Length follows X and width follows Z. Height measures the eave. Gable rise is half the width times the tangent of the pitch. Overhang and trim extend beyond the wall dimensions. Excessive door widths or heights produce a field-qualified error. Window spacing and retained openings adapt to each facade. The flat deck is available through `roofDeck` and `anchors.roofDeck`. Gables provide `anchors.ridge`.

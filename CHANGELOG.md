@@ -2,6 +2,9 @@
 
 ## 0.1.0-rc.1
 
+- Recorded the v0.1 model review and retest, and documented the local origins and mounting planes.
+- Kept checkout and test cache directories out of ESLint scans.
+
 - Fixed overlapping photovoltaic array support feet for steep, narrow modules and included their mounts in the reported footprint.
 - Added six browser references to the v0.1 visual review, core test coverage, and a hardware release audit for 1,000 modules and 100 model lifecycles.
 

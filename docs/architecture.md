@@ -20,7 +20,7 @@ The SDK uses Three.js as a peer dependency and exports ESM and declarations. Mod
 
 The factory batches cladding, trims, openings and roof elements by material. Facade bands remove spaces for correctly recessed openings. The gable ends use ExtrudeGeometry, and sloped sheets and seams run perpendicular to the ridge. For flat roofs, a clear horizontal mounting deck has its own local anchor and dimensions. Mounting checks the actual array bounds and margin independently along X and Z.
 
-The solar array uses five batches for glass, backsheet, frame, supports and feet. Row/column pitch derives from module projection and edge gaps. Color writes update the glass batch's instance-color attribute. The caller can map a Three.js intersection to a module ID on any of its batches.
+The solar array uses five batches for glass, backsheet, frame, supports and feet. Column pitch uses the module width and column gap. Row pitch accounts for projected module depth, row gap and support clearance. Color writes update the glass batch's instance-color attribute. The caller can map a Three.js intersection to a module ID on any of its batches.
 
 Each model owns its instance buffers and materials. Models lease the shared unit box and parameterized cell textures. The last lease releases the shared object. The caller owns its scene and renderer. A composed example may explicitly own and dispose its child models.
 
