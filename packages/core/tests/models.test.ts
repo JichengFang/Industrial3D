@@ -1,4 +1,13 @@
-import { Box3, Color, Group, InstancedMesh, MeshStandardMaterial, Raycaster, Vector3 } from 'three'
+import {
+  Box3,
+  Color,
+  Group,
+  InstancedMesh,
+  Matrix4,
+  MeshStandardMaterial,
+  Raycaster,
+  Vector3,
+} from 'three'
 import { describe, expect, it, vi } from 'vitest'
 import {
   buildModel,
@@ -109,6 +118,44 @@ describe('solar', () => {
     expect(second.panelFromIntersection(hit)).toBeUndefined()
     array.dispose()
     second.dispose()
+  })
+
+  it('keeps support feet clear when steep, narrow modules require extra row pitch', () => {
+    const options = {
+      rows: 2,
+      columns: 1,
+      rowGap: 0,
+      orientation: 'landscape',
+      tilt: 70,
+      length: 0.5,
+      width: 0.35,
+      thickness: 0.018,
+    } as const
+    const array = createSolarArray(options)
+    try {
+      const feet = array.object3D.getObjectByName('foot')
+      if (!(feet instanceof InstancedMesh)) throw new Error('Missing support feet')
+      feet.geometry.computeBoundingBox()
+      const geometryBounds = feet.geometry.boundingBox!
+      const rows = [new Box3(), new Box3()]
+      const mountedFeet: Box3[] = []
+      const matrix = new Matrix4()
+      for (let index = 0; index < feet.count; index++) {
+        feet.getMatrixAt(index, matrix)
+        const row = feet.userData.partIds[index] === 'r0c0' ? rows[0] : rows[1]
+        const foot = geometryBounds.clone().applyMatrix4(matrix)
+        mountedFeet.push(foot)
+        row.union(foot)
+      }
+      expect(mountedFeet[2].min.z).toBeGreaterThanOrEqual(mountedFeet[0].max.z - 1e-7)
+      expect(rows[1].min.z).toBeGreaterThanOrEqual(rows[0].max.z - 1e-7)
+      expect(getSolarArrayFootprint(options).width).toBeCloseTo(
+        array.bounds.getSize(new Vector3()).z,
+        6,
+      )
+    } finally {
+      array.dispose()
+    }
   })
 
   it('paints single and batched panels, atomically validates IDs and restores defaults', () => {

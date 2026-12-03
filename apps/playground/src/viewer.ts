@@ -102,7 +102,7 @@ export type Appearance = {
   exposure: number
   shadows: boolean
 }
-export type View = 'perspective' | 'front' | 'top' | 'detail'
+export type View = 'perspective' | 'front' | 'top' | 'detail' | 'overview'
 export type Mode = 'orbit' | 'translate' | 'rotate' | 'scale'
 export interface RenderStats {
   calls: number
@@ -291,6 +291,7 @@ export function createViewer(
     let distance = (length * fit) / screenFov
     if (next === 'detail') distance = (length * 0.29) / Math.min(1, camera.aspect)
     else if (useBoundsFit) distance = boundsDistance(bounds, center, direction, camera)
+    if (next === 'overview') distance *= 1.6
     orbit.target.copy(center)
     camera.position.copy(center).addScaledVector(direction, distance)
     const { clientWidth, clientHeight } = host

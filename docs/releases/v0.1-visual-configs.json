@@ -1,0 +1,135 @@
+{
+  "gable-workshop": {
+    "version": 1,
+    "type": "factory",
+    "id": "gable-workshop",
+    "parameters": {
+      "length": 54,
+      "width": 27,
+      "height": 8,
+      "roofType": "gable",
+      "roofSlope": 11,
+      "overhang": 0.65,
+      "wallColor": "#aeb9bb",
+      "roofColor": "#718188",
+      "windows": true,
+      "windowWidth": 3,
+      "windowHeight": 1.2,
+      "windowSpacing": 5.3,
+      "doorWidth": 5,
+      "doorHeight": 4.6
+    }
+  },
+  "flat-logistics": {
+    "version": 1,
+    "type": "factory",
+    "id": "flat-logistics",
+    "parameters": {
+      "length": 64,
+      "width": 32,
+      "height": 9,
+      "roofType": "flat",
+      "roofSlope": 0,
+      "overhang": 0.65,
+      "wallColor": "#c2bfac",
+      "roofColor": "#7f8280",
+      "windows": true,
+      "windowWidth": 3,
+      "windowHeight": 1.2,
+      "windowSpacing": 7.2,
+      "doorWidth": 7,
+      "doorHeight": 4.6
+    }
+  },
+  "utility-shop": {
+    "version": 1,
+    "type": "factory",
+    "id": "utility-shop",
+    "parameters": {
+      "length": 25,
+      "width": 15,
+      "height": 5.5,
+      "roofType": "gable",
+      "roofSlope": 20,
+      "overhang": 0.44,
+      "wallColor": "#829693",
+      "roofColor": "#637174",
+      "windows": true,
+      "windowWidth": 1.75,
+      "windowHeight": 1.2,
+      "windowSpacing": 3.6,
+      "doorWidth": 3.8,
+      "doorHeight": 3.5
+    }
+  },
+  "portrait-module": {
+    "version": 1,
+    "type": "solar-panel",
+    "id": "portrait-module",
+    "parameters": {
+      "length": 2.278,
+      "width": 1.134,
+      "thickness": 0.035,
+      "orientation": "portrait",
+      "cellColumns": 6,
+      "cellRows": 12,
+      "tilt": 16,
+      "stand": true,
+      "clearance": 0.3
+    }
+  },
+  "landscape-module": {
+    "version": 1,
+    "type": "solar-panel",
+    "id": "landscape-module",
+    "parameters": {
+      "length": 2.278,
+      "width": 1.134,
+      "thickness": 0.035,
+      "orientation": "landscape",
+      "cellColumns": 6,
+      "cellRows": 12,
+      "tilt": 27,
+      "stand": true,
+      "clearance": 0.3
+    }
+  },
+  "standard-rooftop": {
+    "version": 1,
+    "type": "solar-array",
+    "id": "standard-rooftop",
+    "parameters": {
+      "rows": 5,
+      "columns": 10,
+      "rowGap": 0.48,
+      "columnGap": 0.06,
+      "length": 2.278,
+      "width": 1.134,
+      "thickness": 0.035,
+      "orientation": "portrait",
+      "cellColumns": 6,
+      "cellRows": 12,
+      "tilt": 16,
+      "mountingHeight": 0.31
+    }
+  },
+  "landscape-rows": {
+    "version": 1,
+    "type": "solar-array",
+    "id": "landscape-rows",
+    "parameters": {
+      "rows": 5,
+      "columns": 8,
+      "rowGap": 0.8,
+      "columnGap": 0.06,
+      "length": 2.278,
+      "width": 1.134,
+      "thickness": 0.035,
+      "orientation": "landscape",
+      "cellColumns": 6,
+      "cellRows": 12,
+      "tilt": 24,
+      "mountingHeight": 0.31
+    }
+  }
+}

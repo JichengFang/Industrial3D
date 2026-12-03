@@ -131,7 +131,8 @@ export const solarArrayParameters = defineParameters({
   rowGap: {
     kind: 'number',
     label: 'Row gap',
-    description: 'Clear gap between projected module footprints along Z.',
+    description:
+      'Minimum clear gap between projected modules along Z. Rows spread further if the supports require it.',
     group: 'Layout',
     default: 0.48,
     min: 0,
@@ -214,13 +215,35 @@ function moduleCenter(layout: Layout, thickness: number, clearance: number) {
   return clearance + (layout.z * layout.sin + thickness * layout.cos) / 2
 }
 
-/** Projected X/Z extents of an array before any caller transform. */
+const footSize = 0.12
+
+function supportLayout(layout: Layout, thickness: number) {
+  const railY = -thickness / 2 - 0.023
+  const railOffset = layout.z * 0.29
+  const footCenter = -railY * layout.sin
+  const halfRailSpan = railOffset * layout.cos
+  const footDepth = Math.min(footSize, 2 * halfRailSpan)
+  // The feet extend further in Z than the rails or posts at the same centers.
+  const footHalfSpan = halfRailSpan + footDepth / 2
+  const panelHalfSpan = layout.projectedZ / 2
+  const minZ = Math.min(-panelHalfSpan, footCenter - footHalfSpan)
+  const maxZ = Math.max(panelHalfSpan, footCenter + footHalfSpan)
+  return { railY, railOffset, footDepth, projectedZ: maxZ - minZ }
+}
+
+function arrayRowPitch(layout: Layout, mountedDepth: number, rowGap: number) {
+  return Math.max(layout.projectedZ + rowGap, mountedDepth)
+}
+
+/** Projected X/Z extents including supports, before any caller transform. */
 export function getSolarArrayFootprint(options?: Partial<SolarArrayOptions>) {
   const p = resolveParameters(solarArrayParameters, options)
   const layout = moduleLayout(p)
+  const support = supportLayout(layout, p.thickness)
+  const pitchZ = arrayRowPitch(layout, support.projectedZ, p.rowGap)
   return {
     length: p.columns * layout.x + (p.columns - 1) * p.columnGap,
-    width: p.rows * layout.projectedZ + (p.rows - 1) * p.rowGap,
+    width: support.projectedZ + (p.rows - 1) * pitchZ,
   }
 }
 
@@ -230,7 +253,7 @@ function addPanel(
   t: number,
   center: Vector3,
   id: string,
-  stand: boolean,
+  support: ReturnType<typeof supportLayout> | undefined,
 ) {
   const { x, z, sin, cos, tilt } = layout
   const frame = Math.min(0.036, x / 13)
@@ -248,15 +271,15 @@ function addPanel(
   for (const sign of [-1, 1]) {
     add('frame', [frame, t, z], (sign * (x - frame)) / 2, 0, 0)
     add('frame', [x - 2 * frame, t, frame], 0, 0, (sign * (z - frame)) / 2)
-    if (!stand) continue
-    const v = sign * z * 0.29
-    const railY = -t / 2 - 0.023
+    if (!support) continue
+    const v = sign * support.railOffset
+    const { railY } = support
     const railHeight = center.y + railY * cos + v * sin
     const railZ = center.z - railY * sin + v * cos
     add('mount', [x * 0.9, 0.047, 0.05], 0, railY, v)
     for (const u of [-x * 0.31, x * 0.31]) {
       batches.add('mount', [0.048, railHeight, 0.048], [center.x + u, railHeight / 2, railZ], id)
-      batches.add('foot', [0.12, 0.036, 0.12], [center.x + u, 0.018, railZ], id)
+      batches.add('foot', [footSize, 0.036, support.footDepth], [center.x + u, 0.018, railZ], id)
     }
   }
 }
@@ -290,7 +313,8 @@ function generate<P extends SolarPanelOptions | SolarArrayOptions>(
   const { rows, columns, stand, clearance, rowGap, columnGap } = mountingSettings(p)
   const centerY = moduleCenter(layout, p.thickness, clearance)
   const pitchX = layout.x + columnGap
-  const pitchZ = layout.projectedZ + rowGap
+  const support = stand ? supportLayout(layout, p.thickness) : undefined
+  const pitchZ = arrayRowPitch(layout, support?.projectedZ ?? layout.projectedZ, rowGap)
   const parts: PanelPart[] = []
   const panelIndex = new Map<string, number>()
   const meshes = new Set<Intersection['object']>()
@@ -319,7 +343,7 @@ function generate<P extends SolarPanelOptions | SolarArrayOptions>(
         const index = parts.length
         parts.push({ id: partId, index, row, column, center })
         panelIndex.set(partId, index)
-        addPanel(batches, layout, p.thickness, center, partId, stand)
+        addPanel(batches, layout, p.thickness, center, partId, support)
       }
     }
     const built = batches.flush()

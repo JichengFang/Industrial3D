@@ -4,6 +4,15 @@ Release headings identify local candidate versions. Formal acceptance is recorde
 
 ## Unreleased
 
+- Recorded the v0.1 model review and retest, and documented the local origins and mounting planes.
+- Kept checkout and test cache directories out of ESLint scans.
+
+- Prepared the local v0.1.0-rc.1 review candidate, with source, browser results, GPU measurements and an independently verified SDK tarball tied to the same candidate.
+
+- Fixed overlapping solar array support feet for steep, narrow modules and made the footprint report include their mounts.
+
+- Completed the v0.1 visual evidence matrix with six new WebGL captures and regression checks for their resolved preset configurations.
+
 - Added staged release gates, model scoring and manual review, performance and stability benchmarks, and acceptance reports for the v0.1 and v0.2 candidates.
 - Added V8 core coverage and a 1080p release audit with a 1,000-module scenario, 100 resource lifecycle repetitions, and three factory preset checks.
 - Added a flat-roof photovoltaic heatmap to Model Lab using simulated readings and the existing SDK mounting and coloring APIs.

@@ -30,4 +30,4 @@ scene.add(moduleModel.object3D)
 }
 ```
 
-Portrait maps the long edge to Z. Landscape maps it to X and rotates the logical cell grid. The stand sits on Y = 0 and raises the low edge by `clearance`. With no stand the lowest corner is at Y = 0. Tilt rises toward +Z.
+The origin lies on the XZ mounting plane directly below the center of the panel. Portrait maps the long edge to Z. Landscape maps it to X and rotates the logical cell grid. The stand sits on Y = 0 and raises the low edge by `clearance`. With no stand the lowest corner is at Y = 0. Tilt rises toward +Z.
