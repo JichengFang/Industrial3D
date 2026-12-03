@@ -1,0 +1,385 @@
+{
+  "candidate": {
+    "version": "0.2.0-rc.1",
+    "commit": "a165ce0a04994fce3109b3deefb9f37c044e7285",
+    "sha256": "0E47A50C20A7A88A3FCDBE8D5F3D66D1FE51490E5B7951D2714078C53FB08C7A"
+  },
+  "browserAndVisual": {
+    "browser": 8,
+    "visual": 37,
+    "startTime": "2026-12-03T09:30:28.845Z",
+    "duration": 59528.061,
+    "expected": 45,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "hardware": {
+    "startTime": "2026-12-03T09:31:29.043Z",
+    "duration": 21367.654,
+    "expected": 14,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "measurements": {
+      "stress-1000": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 7,
+        "triangles": 192002,
+        "geometries": 3,
+        "textures": 5,
+        "milliseconds": 0.30000007152557373,
+        "frames": 120,
+        "fps": 120.12012012012012,
+        "frameTimeMs": {
+          "mean": 8.325,
+          "p95": 8.5,
+          "max": 8.700000047683716
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 15.899999976158142,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "modules": 1000
+      },
+      "lifecycle-100": {
+        "totals": {
+          "factory": 34,
+          "solar-panel": 33,
+          "solar-array": 33
+        },
+        "totalGenerationMs": 90.59999990463257,
+        "rendererBaseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "baseline": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "peak": {
+          "geometries": 2,
+          "textures": 3
+        },
+        "final": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "afterSentinelDisposal": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "width": 640,
+        "height": 360
+      },
+      "factory": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 18,
+        "triangles": 15006,
+        "geometries": 4,
+        "textures": 4,
+        "milliseconds": 0.40000009536743164,
+        "frames": 120,
+        "fps": 120.18027040560841,
+        "frameTimeMs": {
+          "mean": 8.320833333333333,
+          "p95": 8.5,
+          "max": 8.600000023841858
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 4.599999904632568,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "factory"
+      },
+      "solar-panel": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 7,
+        "triangles": 194,
+        "geometries": 3,
+        "textures": 5,
+        "milliseconds": 0.20000004768371582,
+        "frames": 120,
+        "fps": 120.12012012012012,
+        "frameTimeMs": {
+          "mean": 8.325,
+          "p95": 8.5,
+          "max": 8.600000023841858
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 4.899999976158142,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "solar-panel"
+      },
+      "office": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 10,
+        "triangles": 8714,
+        "geometries": 3,
+        "textures": 4,
+        "milliseconds": 0.5,
+        "frames": 120,
+        "fps": 120.12012012012012,
+        "frameTimeMs": {
+          "mean": 8.325,
+          "p95": 8.600000023841858,
+          "max": 8.700000047683716
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 2.9000000953674316,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "office"
+      },
+      "warehouse": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 11,
+        "triangles": 3266,
+        "geometries": 3,
+        "textures": 4,
+        "milliseconds": 0.20000004768371582,
+        "frames": 120,
+        "fps": 120.18027040560841,
+        "frameTimeMs": {
+          "mean": 8.320833333333333,
+          "p95": 8.600000023841858,
+          "max": 8.700000047683716
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 1.899999976158142,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "warehouse"
+      },
+      "road": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 9,
+        "triangles": 760,
+        "geometries": 4,
+        "textures": 5,
+        "milliseconds": 0.10000002384185791,
+        "frames": 120,
+        "fps": 120.12012012012012,
+        "frameTimeMs": {
+          "mean": 8.325,
+          "p95": 8.5,
+          "max": 8.700000047683716
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 1.7000000476837158,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "road"
+      },
+      "fence": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 6,
+        "triangles": 1982,
+        "geometries": 3,
+        "textures": 4,
+        "milliseconds": 0.19999992847442627,
+        "frames": 120,
+        "fps": 120.12012012012012,
+        "frameTimeMs": {
+          "mean": 8.325,
+          "p95": 8.5,
+          "max": 8.699999928474426
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 1.5999999046325684,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "fence"
+      },
+      "tree": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 5,
+        "triangles": 1590,
+        "geometries": 5,
+        "textures": 4,
+        "milliseconds": 0.30000007152557373,
+        "frames": 120,
+        "fps": 120.12012012012012,
+        "frameTimeMs": {
+          "mean": 8.325,
+          "p95": 8.600000023841858,
+          "max": 8.800000071525574
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 1.8000000715255737,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "tree"
+      },
+      "guardhouse": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 8,
+        "triangles": 386,
+        "geometries": 3,
+        "textures": 4,
+        "milliseconds": 0.19999992847442627,
+        "frames": 120,
+        "fps": 120.07204322880003,
+        "frameTimeMs": {
+          "mean": 8.328333333134651,
+          "p95": 8.5,
+          "max": 8.600000023841858
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 1.5,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "guardhouse"
+      },
+      "parking-canopy": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 6,
+        "triangles": 566,
+        "geometries": 3,
+        "textures": 4,
+        "milliseconds": 0.2999999523162842,
+        "frames": 120,
+        "fps": 120.0840588469189,
+        "frameTimeMs": {
+          "mean": 8.327499999602635,
+          "p95": 8.5,
+          "max": 8.700000047683716
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 1.100000023841858,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "parking-canopy"
+      },
+      "logistics-campus": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 94,
+        "triangles": 49070,
+        "geometries": 46,
+        "textures": 5,
+        "milliseconds": 0.7000000476837158,
+        "frames": 120,
+        "fps": 120.16823552687259,
+        "frameTimeMs": {
+          "mean": 8.32166666686535,
+          "p95": 8.700000047683716,
+          "max": 9.199999928474426
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 14.399999976158142,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "logistics-campus"
+      },
+      "site-lifecycle-100": {
+        "totals": {
+          "guardhouse": 15,
+          "parking-canopy": 15,
+          "fence": 14,
+          "office": 14,
+          "road": 14,
+          "tree": 14,
+          "warehouse": 14
+        },
+        "totalGenerationMs": 29.800000309944153,
+        "rendererBaseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "baseline": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "peak": {
+          "geometries": 4,
+          "textures": 3
+        },
+        "final": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "afterSentinelDisposal": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "width": 640,
+        "height": 360
+      }
+    }
+  },
+  "externalWebGL": {
+    "calls": 30,
+    "triangles": 11976,
+    "webgl2": true,
+    "arrayMounted": true,
+    "registered": true,
+    "geometriesAfterDispose": 0
+  }
+}
