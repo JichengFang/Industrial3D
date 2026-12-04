@@ -2,10 +2,17 @@
 
 Release headings identify local candidate versions. Formal acceptance is recorded in the [release reports](docs/releases/README.md).
 
+## 0.3.0-rc.1
+
+- Added `IndustrialScene.captureConfig()` to save edited model transforms and mount offsets as reloadable scene JSON.
+
 ## 0.3.0-alpha.1
 
 - Added a versioned scene JSON format and SDK loading, transforms, configuration round trips and scene-owned model disposal.
+- Added scene JSON mounts for named anchors and flat-roof solar arrays, with reference, cycle and roof clearance validation.
 - Added an equipment service yard to Model Lab that loads from a portable scene file.
+- Added a rooftop workshop preset with a mounted solar array and trees anchored to the access road.
+- Added a local scene-to-PNG batch command and a pressure campus with 20 factories, 5,000 rooftop modules, 200 trees and four roads.
 - Removed the overlapping roadbed top face to keep the asphalt stable at distant scene camera positions.
 
 ## 0.2.0-rc.1

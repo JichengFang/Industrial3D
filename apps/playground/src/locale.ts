@@ -231,6 +231,7 @@ export const exampleNamesZh: Record<string, string> = {
   'landscaped-campus': '带绿化的物流园区',
   'open-campus': '开放式物流园区',
   'yard-from-json': '维护园区',
+  'rooftop-workshop': '屋顶光伏车间',
 }
 
 export const groupsZh: Record<string, string> = {
@@ -392,6 +393,9 @@ const fieldsZh: Record<string, Readonly<Partial<Record<string, FieldCopy>>>> = {
   'logistics-campus': {
     perimeter: ['周界围栏', '显示南侧和西侧带门的周界围栏。'],
     landscaping: ['园区绿化', '在路边布置阔叶树和针叶树。'],
+  },
+  'service-yard': {
+    rooftopWorkshop: ['屋顶光伏车间', '加载带屋顶光伏阵列及道路锚点绿化的车间场景。'],
   },
   'solar-panel': panelFields,
   'solar-array': arrayFields,

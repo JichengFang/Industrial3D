@@ -29,8 +29,11 @@ export type { ModelGenerator } from './model.js'
 export { createScene, parseSceneConfig } from './scene.js'
 export type {
   IndustrialScene,
+  SceneAnchorMount,
   SceneConfig,
   SceneModelConfig,
+  SceneMount,
+  SceneRoofMount,
   SceneTransform,
   SceneVector,
 } from './scene.js'

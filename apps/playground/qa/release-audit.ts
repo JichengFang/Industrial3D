@@ -3,16 +3,18 @@ import {
   createFactory,
   createFence,
   createGuardhouse,
+  createModelRegistry,
   createOffice,
   createParkingCanopy,
   createRoad,
+  createScene,
   createSolarArray,
   createSolarPanel,
   createTree,
   createWarehouse,
   type Model,
 } from '@industrial3d/core'
-import { createLogisticsCampus } from '@industrial3d/examples'
+import { createLogisticsCampus, createServiceYard } from '@industrial3d/examples'
 import {
   BoxGeometry,
   HemisphereLight,
@@ -24,6 +26,8 @@ import {
   WebGLRenderer,
 } from 'three'
 import { createViewer, presets } from '../src/viewer'
+import pressureCampus from '../../../examples/scenes/pressure-campus.json' with { type: 'json' }
+import { scenePreview } from './scene-preview'
 
 async function measureModel<T extends Model>(create: () => T) {
   const host = document.querySelector<HTMLElement>('#stage')
@@ -101,6 +105,53 @@ async function measureSite(scenario: keyof typeof siteScenarios) {
   return { ...result, type: model.config.type }
 }
 
+const createMountedWorkshop = () => createServiceYard({ rooftopWorkshop: true }, 'v03-workshop')
+
+async function measureMountedWorkshop() {
+  const { model, ...result } = await measureModel(createMountedWorkshop)
+  return { ...result, preset: model.config.id }
+}
+
+const pressureJson = JSON.stringify(pressureCampus)
+const createPressureCampus = () => createScene(pressureJson, createModelRegistry())
+
+async function measurePressureCampus() {
+  const counts = { buildings: 0, arrays: 0, modules: 0, trees: 0, roads: 0 }
+  let bounds: number[] = []
+  const { model, ...result } = await measureModel(() => {
+    const scene = createPressureCampus()
+    try {
+      for (const { model: config } of scene.config.models) {
+        switch (config.type) {
+          case 'factory':
+            counts.buildings++
+            break
+          case 'solar-array': {
+            const array = scene.getModel(config.id)
+            if (!array || !('panelCount' in array) || typeof array.panelCount !== 'number')
+              throw new Error('Missing panel count for ' + config.id)
+            counts.arrays++
+            counts.modules += array.panelCount
+            break
+          }
+          case 'tree':
+            counts.trees++
+            break
+          case 'road':
+            counts.roads++
+            break
+        }
+      }
+      bounds = [...scene.bounds.min, ...scene.bounds.max]
+      return scenePreview(scene)
+    } catch (error) {
+      scene.dispose()
+      throw error
+    }
+  })
+  return { ...result, preset: model.config.id, ...counts, bounds }
+}
+
 type CycleFactory = (cycle: number) => Model
 const foundationModels: CycleFactory[] = [
   (cycle) => createFactory({ roofType: cycle % 2 === 0 ? 'gable' : 'flat' }),
@@ -117,13 +168,13 @@ const siteModels: CycleFactory[] = [
   (cycle) => createWarehouse({ canopy: cycle % 2 === 0 }),
 ]
 
-function cycleModels(create: readonly CycleFactory[]) {
+function cycleModels(create: readonly CycleFactory[], cycles = 100, cameraScale = 1) {
   const renderer = new WebGLRenderer({ antialias: false, powerPreference: 'high-performance' })
   renderer.setPixelRatio(1)
   renderer.setSize(640, 360, false)
   const scene = new Scene()
-  const camera = new PerspectiveCamera(44, 640 / 360, 0.1, 250)
-  camera.position.set(31, 22, 39)
+  const camera = new PerspectiveCamera(44, 640 / 360, 0.1, 250 * cameraScale)
+  camera.position.set(31, 22, 39).multiplyScalar(cameraScale)
   camera.lookAt(0, 2, 0)
   scene.add(new HemisphereLight(0xf6fbff, 0x9d9690, 2.0))
   const sentinel = createSolarPanel({}, 'shared-resource-sentinel')
@@ -156,7 +207,7 @@ function cycleModels(create: readonly CycleFactory[]) {
     const peak = { ...baseline }
     const totals: Record<string, number> = {}
     let totalGenerationMs = 0
-    for (let cycle = 0; cycle < 100; cycle++) {
+    for (let cycle = 0; cycle < cycles; cycle++) {
       const start = performance.now()
       const model = create[cycle % create.length](cycle)
       totalGenerationMs += performance.now() - start
@@ -204,8 +255,12 @@ declare global {
     industrial3dReleaseAudit: {
       measureArray: typeof measureArray
       measureSite: typeof measureSite
+      measureMountedWorkshop: typeof measureMountedWorkshop
+      measurePressureCampus: typeof measurePressureCampus
       cycleModels: () => ReturnType<typeof cycleModels>
       cycleSiteModels: () => ReturnType<typeof cycleModels>
+      cycleMountedWorkshop: () => ReturnType<typeof cycleModels>
+      cyclePressureCampus: () => ReturnType<typeof cycleModels>
     }
   }
 }
@@ -213,6 +268,10 @@ declare global {
 window.industrial3dReleaseAudit = {
   measureArray,
   measureSite,
+  measureMountedWorkshop,
+  measurePressureCampus,
   cycleModels: () => cycleModels(foundationModels),
   cycleSiteModels: () => cycleModels(siteModels),
+  cycleMountedWorkshop: () => cycleModels([createMountedWorkshop]),
+  cyclePressureCampus: () => cycleModels([() => scenePreview(createPressureCampus())], 10, 8),
 }

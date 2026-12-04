@@ -2,7 +2,7 @@
   "name": "industrial3d",
   "private": true,
   "type": "module",
-  "version": "0.3.0-alpha.1",
+  "version": "0.3.0-rc.1",
   "packageManager": "pnpm@11.3.0",
   "engines": {
     "node": "^22.13.0 || ^24.0.0",
@@ -22,7 +22,8 @@
     "capture:visual": "playwright test --project=visual --update-snapshots",
     "test:performance": "playwright test --project=performance",
     "test:coverage": "vitest run --coverage",
-    "test:release-audit": "playwright test --project=release-audit"
+    "test:release-audit": "playwright test --project=release-audit",
+    "render:scenes": "node scripts/render-scenes.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

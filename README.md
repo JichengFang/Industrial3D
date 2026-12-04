@@ -70,7 +70,11 @@ factory.dispose()
 
 Generators return `object3D`, `config`, model-local `bounds` and `anchors`, and `dispose()`. Public dimensions are in meters and angles in degrees. See the [coordinate and lifecycle guide](apps/docs/guide/conventions.md) and [custom generator example](examples/src/custom-model.ts).
 
-Use [Scene JSON](apps/docs/guide/scenes.md) to load multiple registered models with scene-local transforms. Model Lab includes the [equipment service yard file](examples/scenes/service-yard.json) as a working example.
+Use [Scene JSON](apps/docs/guide/scenes.md) to compose registered models, align named anchors and mount solar arrays on flat factory roofs. Try the [rooftop workshop scene](examples/scenes/rooftop-workshop.json) in Model Lab.
+
+Save the current model transforms and mount offsets with `JSON.stringify(scene.captureConfig())`, then reload the result with `createScene`.
+
+Run `pnpm render:scenes .cache/scene-renders examples/scenes/pressure-campus.json` to render the 20-building pressure example to PNG. Pass multiple scene files to render them in one batch. [Batch rendering guide](apps/docs/guide/scenes.md#batch-rendering)
 
 ## Development
 

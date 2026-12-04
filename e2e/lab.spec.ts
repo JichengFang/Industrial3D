@@ -15,6 +15,13 @@ test('renders the JSON service yard in Model Lab', async ({ page }) => {
   await expect(page.getByTestId('stats')).toContainText(/\d+ draw calls/)
   await page.getByRole('button', { name: 'View usage code' }).click()
   await expect(page.getByRole('dialog')).toContainText('createServiceYard(')
+  await page.getByRole('button', { name: 'Close' }).click()
+  const stats = page.getByTestId('stats')
+  const originalStats = await stats.textContent()
+  await page.locator('#examples').selectOption('rooftop-workshop')
+  await expect(page.getByRole('checkbox', { name: 'Rooftop workshop' })).toBeChecked()
+  await expect(stats).not.toHaveText(originalStats ?? '')
+  await expect(page.getByTestId('viewport')).toHaveAttribute('data-ready', 'true')
   expect(errors).toEqual([])
 })
 

@@ -31,7 +31,7 @@ export default defineConfig({
     reuseExistingServer: !env.CI,
   },
   projects: [
-    { name: 'browser', testMatch: 'lab.spec.ts' },
+    { name: 'browser', testMatch: ['lab.spec.ts', 'scene-render.spec.ts'] },
     {
       name: 'visual',
       testMatch: 'visual.spec.ts',

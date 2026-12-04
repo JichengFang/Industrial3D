@@ -1,0 +1,86 @@
+{
+  "candidate": {
+    "version": "0.3.0-alpha.1",
+    "baseCommit": "8a051e3",
+    "sha256": "DC6E98EF4AEE30163B66BFAB2BCFCAE35B1F6449F25C1E90DA42436CFE3FBD01"
+  },
+  "scene": {
+    "path": "examples/scenes/pressure-campus.json",
+    "sha256": "5C93C8197F78E2E3A9BDDAE7610490A2E8A8BE7DD6234CB06F14B477F5FDB272",
+    "models": 244
+  },
+  "hardware": {
+    "startTime": "2026-12-04T01:15:04.868Z",
+    "duration": 4820.396,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "driverVersion": "32.0.16.1088",
+    "measurements": {
+      "pressure-campus.json": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 960,
+        "triangles": 1477214,
+        "geometries": 561,
+        "textures": 6,
+        "milliseconds": 8.400000095367432,
+        "frames": 120,
+        "fps": 119.34361014420686,
+        "frameTimeMs": {
+          "mean": 8.379166666666666,
+          "p95": 10,
+          "max": 11.399999976158142
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 109.29999995231628,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "preset": "pressure-campus",
+        "buildings": 20,
+        "arrays": 20,
+        "modules": 5000,
+        "trees": 200,
+        "roads": 4,
+        "bounds": [
+          -116.5, -0.2010000025033951, -86.64999961853027, 116.5, 9.545058454945684,
+          99.80000007152557
+        ]
+      },
+      "pressure-campus-lifecycle-10.json": {
+        "totals": {
+          "scene-json": 10
+        },
+        "totalGenerationMs": 534.3999999761581,
+        "rendererBaseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "baseline": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "peak": {
+          "geometries": 559,
+          "textures": 3
+        },
+        "final": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "afterSentinelDisposal": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "width": 640,
+        "height": 360
+      }
+    }
+  }
+}

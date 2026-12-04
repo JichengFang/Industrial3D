@@ -141,3 +141,89 @@ test('v0.2 returns WebGL resources to baseline after 100 site model lifecycles',
   expect(evidence.final).toEqual(evidence.baseline)
   expect(evidence.afterSentinelDisposal).toEqual(evidence.rendererBaseline)
 })
+
+test('v0.3 renders the mounted rooftop workshop at 1080p', async ({ page, browser }, testInfo) => {
+  test.setTimeout(180_000)
+  await page.goto('/qa/release-audit.html')
+  await page.waitForFunction(() => Boolean(window.industrial3dReleaseAudit))
+  const result = await page.evaluate(() => window.industrial3dReleaseAudit.measureMountedWorkshop())
+  await attachEvidence(testInfo, 'rooftop-workshop', {
+    browser: browser.version(),
+    os: release(),
+    cpu: cpus()[0]?.model.trim(),
+    ramGiB: Number((totalmem() / 1024 ** 3).toFixed(2)),
+    ...result,
+  })
+  expect(result).toMatchObject({
+    preset: 'v03-workshop',
+    width: 1920,
+    height: 1080,
+    dpr: 1,
+    antialias: true,
+  })
+  expect(result.calls).toBeGreaterThan(0)
+  if (hardware) {
+    expect(result.renderer).not.toMatch(/swiftshader|llvmpipe|basic render|software/i)
+    expect(result.fps).toBeGreaterThanOrEqual(30)
+  }
+})
+
+test('v0.3 returns WebGL resources to baseline after 100 mounted workshop lifecycles', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(180_000)
+  await page.goto('/qa/release-audit.html')
+  await page.waitForFunction(() => Boolean(window.industrial3dReleaseAudit))
+  const result = await page.evaluate(() => window.industrial3dReleaseAudit.cycleMountedWorkshop())
+  await attachEvidence(testInfo, 'rooftop-workshop-lifecycle-100', result)
+  expect(result.totals).toEqual({ 'service-yard': 100 })
+  expect(result.final).toEqual(result.baseline)
+  expect(result.afterSentinelDisposal).toEqual(result.rendererBaseline)
+})
+
+test('v0.3 renders 20 buildings, 5000 rooftop modules and 200 trees at 1080p', async ({
+  page,
+  browser,
+}, testInfo) => {
+  test.setTimeout(180_000)
+  await page.goto('/qa/release-audit.html')
+  await page.waitForFunction(() => Boolean(window.industrial3dReleaseAudit))
+  const result = await page.evaluate(() => window.industrial3dReleaseAudit.measurePressureCampus())
+  await attachEvidence(testInfo, 'pressure-campus', {
+    browser: browser.version(),
+    os: release(),
+    cpu: cpus()[0]?.model.trim(),
+    ramGiB: Number((totalmem() / 1024 ** 3).toFixed(2)),
+    ...result,
+  })
+  expect(result).toMatchObject({
+    preset: 'pressure-campus',
+    width: 1920,
+    height: 1080,
+    dpr: 1,
+    antialias: true,
+    buildings: 20,
+    arrays: 20,
+    modules: 5000,
+    trees: 200,
+    roads: 4,
+  })
+  expect(result.calls).toBeGreaterThan(0)
+  if (hardware) {
+    expect(result.renderer).not.toMatch(/swiftshader|llvmpipe|basic render|software/i)
+    expect(result.fps).toBeGreaterThanOrEqual(30)
+  }
+})
+
+test('v0.3 returns WebGL resources to baseline after 10 pressure campus lifecycles', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(180_000)
+  await page.goto('/qa/release-audit.html')
+  await page.waitForFunction(() => Boolean(window.industrial3dReleaseAudit))
+  const result = await page.evaluate(() => window.industrial3dReleaseAudit.cyclePressureCampus())
+  await attachEvidence(testInfo, 'pressure-campus-lifecycle-10', result)
+  expect(result.totals).toEqual({ 'scene-json': 10 })
+  expect(result.final).toEqual(result.baseline)
+  expect(result.afterSentinelDisposal).toEqual(result.rendererBaseline)
+})

@@ -1,6 +1,6 @@
 {
   "name": "@industrial3d/core",
-  "version": "0.3.0-alpha.1",
+  "version": "0.3.0-rc.1",
   "description": "Procedural industrial models for Three.js",
   "license": "MIT",
   "type": "module",

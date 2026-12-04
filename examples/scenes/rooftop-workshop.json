@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "rooftop-workshop",
+  "models": [
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "workshop-array",
+        "parameters": { "rows": 5, "columns": 14, "tilt": 12 }
+      },
+      "transform": { "position": [1.5, 0, -0.7] },
+      "mount": { "type": "solar-roof", "parentId": "workshop", "margin": 0.6 }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "workshop",
+        "parameters": { "length": 33, "width": 18, "height": 6.5, "roofType": "flat" }
+      },
+      "transform": { "position": [-2, 0, -1] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "road",
+        "id": "workshop-road",
+        "parameters": { "length": 52, "lanes": 1, "crossing": false }
+      },
+      "transform": { "position": [0, 0, 14] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "parking-canopy",
+        "id": "visitor-canopy",
+        "parameters": { "bays": 3 }
+      },
+      "transform": { "position": [22, 0, 4.6], "rotation": [0, -12, 0] }
+    },
+    {
+      "model": { "version": 1, "type": "tree", "id": "west-verge", "parameters": { "seed": 28 } },
+      "transform": { "position": [3, 0, -5] },
+      "mount": { "type": "anchor", "parentId": "workshop-road", "targetAnchor": "start" }
+    },
+    {
+      "model": { "version": 1, "type": "tree", "id": "east-verge", "parameters": { "seed": 43 } },
+      "transform": { "position": [-4, 0, 5] },
+      "mount": { "type": "anchor", "parentId": "workshop-road", "targetAnchor": "end" }
+    }
+  ]
+}

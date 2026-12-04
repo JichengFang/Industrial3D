@@ -1,0 +1,78 @@
+{
+  "candidate": {
+    "version": "0.3.0-alpha.1",
+    "baseCommit": "8a051e3",
+    "sha256": "DC6E98EF4AEE30163B66BFAB2BCFCAE35B1F6449F25C1E90DA42436CFE3FBD01"
+  },
+  "scene": {
+    "path": "examples/scenes/rooftop-workshop.json",
+    "sha256": "3B68917475938A712027DEBFD6B887C503FA3856893F1B5B16D1FBED1E14CEE2",
+    "models": 6,
+    "modules": 70
+  },
+  "hardware": {
+    "startTime": "2026-12-04T00:45:48.133Z",
+    "duration": 4733.656,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "driverVersion": "32.0.16.1088",
+    "measurements": {
+      "rooftop-workshop.json": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 37,
+        "triangles": 26686,
+        "geometries": 11,
+        "textures": 6,
+        "milliseconds": 0.8000000715255737,
+        "frames": 120,
+        "fps": 120.0600300150075,
+        "frameTimeMs": {
+          "mean": 8.329166666666667,
+          "p95": 8.600000023841858,
+          "max": 8.800000071525574
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 13.899999976158142,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "preset": "v03-workshop"
+      },
+      "rooftop-workshop-lifecycle-100.json": {
+        "totals": {
+          "service-yard": 100
+        },
+        "totalGenerationMs": 167.50000023841858,
+        "rendererBaseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "baseline": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "peak": {
+          "geometries": 9,
+          "textures": 3
+        },
+        "final": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "afterSentinelDisposal": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "width": 640,
+        "height": 360
+      }
+    }
+  }
+}

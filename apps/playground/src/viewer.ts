@@ -72,6 +72,7 @@ const fitByBounds = new Set([
   'fence',
   'tree',
   'service-yard',
+  'scene-json',
 ])
 
 // Fit every corner in camera space instead of estimating from the longest axis.
@@ -274,7 +275,7 @@ export function createViewer(
             ? new Vector3(1, 1.52, 1.24)
             : new Vector3(
                 1.45,
-                isSite(model.config.type)
+                isSite(model.config.type) || model.config.type === 'scene-json'
                   ? 1.48
                   : model.config.type === 'solar-array'
                     ? 1.45

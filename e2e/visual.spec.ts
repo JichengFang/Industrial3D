@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import foundationConfigs from '../docs/releases/v0.1-visual-configs.json' with { type: 'json' }
 import siteConfigs from '../docs/releases/v0.2-visual-configs.json' with { type: 'json' }
+import pressureCampus from '../examples/scenes/pressure-campus.json' with { type: 'json' }
 
 type CameraShot = 'detail' | 'overview'
 const configs = { ...foundationConfigs, ...siteConfigs }
@@ -64,6 +65,7 @@ const shots: VisualShot[] = [
   { name: 'industrial-park', model: 'industrial-park' },
   { name: 'logistics-campus', model: 'logistics-campus' },
   { name: 'service-yard', model: 'service-yard', example: 'yard-from-json' },
+  { name: 'rooftop-workshop', model: 'service-yard', example: 'rooftop-workshop' },
 ]
 
 for (const { name, model, example, shot, expectedConfig } of shots) {
@@ -87,3 +89,15 @@ for (const { name, model, example, shot, expectedConfig } of shots) {
     await expect(page).toHaveScreenshot(name + '.png', { maxDiffPixelRatio: 0.012 })
   })
 }
+
+test('pressure campus renders its reference view', async ({ page }) => {
+  await page.goto('/qa/scene-render.html')
+  await page.waitForFunction(() => Boolean(window.industrial3dSceneRender))
+  await page.evaluate(
+    (source) => window.industrial3dSceneRender(source),
+    JSON.stringify(pressureCampus),
+  )
+  await expect(page.locator('#stage canvas')).toHaveScreenshot('pressure-campus.png', {
+    maxDiffPixelRatio: 0.012,
+  })
+})

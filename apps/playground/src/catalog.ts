@@ -279,6 +279,9 @@ export const catalog: readonly Entry[] = [
     category: 'Examples',
     description: 'Maintenance hall, access road and site facilities loaded from a scene JSON file.',
     schema: serviceYardGenerator.parameters,
-    examples: [{ label: 'Service yard', id: 'yard-from-json', parameters: {} }],
+    examples: [
+      { label: 'Service yard', id: 'yard-from-json', parameters: {} },
+      { label: 'Rooftop workshop', id: 'rooftop-workshop', parameters: { rooftopWorkshop: true } },
+    ],
   },
 ]

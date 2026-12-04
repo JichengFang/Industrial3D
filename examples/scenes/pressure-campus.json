@@ -1,0 +1,3922 @@
+{
+  "version": 1,
+  "id": "pressure-campus",
+  "models": [
+    {
+      "model": {
+        "version": 1,
+        "type": "road",
+        "id": "avenue-1",
+        "parameters": {
+          "length": 233,
+          "crossing": false
+        }
+      },
+      "transform": {
+        "position": [0, 0, -47]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-01",
+        "parameters": {
+          "length": 39,
+          "width": 31,
+          "height": 7.2,
+          "roofType": "flat",
+          "wallColor": "#bbc4c1"
+        }
+      },
+      "transform": {
+        "position": [-92, 0, -70.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-01-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-01"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-01-tree-1",
+        "parameters": {
+          "seed": 10,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-109.6, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-01-tree-2",
+        "parameters": {
+          "seed": 11,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-106.4, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-01-tree-3",
+        "parameters": {
+          "seed": 12,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-103.2, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-01-tree-4",
+        "parameters": {
+          "seed": 13,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-100, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-01-tree-5",
+        "parameters": {
+          "seed": 14,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-96.8, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-01-tree-6",
+        "parameters": {
+          "seed": 15,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-87.2, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-01-tree-7",
+        "parameters": {
+          "seed": 16,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-84, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-01-tree-8",
+        "parameters": {
+          "seed": 17,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-80.8, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-01-tree-9",
+        "parameters": {
+          "seed": 18,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-77.6, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-01-tree-10",
+        "parameters": {
+          "seed": 19,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-74.4, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-02",
+        "parameters": {
+          "length": 40,
+          "width": 31,
+          "height": 7.8,
+          "roofType": "flat",
+          "wallColor": "#b3bec1"
+        }
+      },
+      "transform": {
+        "position": [-46, 0, -70.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-02-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-02"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-02-tree-1",
+        "parameters": {
+          "seed": 20,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-63.6, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-02-tree-2",
+        "parameters": {
+          "seed": 21,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-60.4, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-02-tree-3",
+        "parameters": {
+          "seed": 22,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-57.2, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-02-tree-4",
+        "parameters": {
+          "seed": 23,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-54, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-02-tree-5",
+        "parameters": {
+          "seed": 24,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-50.8, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-02-tree-6",
+        "parameters": {
+          "seed": 25,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-41.2, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-02-tree-7",
+        "parameters": {
+          "seed": 26,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-38, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-02-tree-8",
+        "parameters": {
+          "seed": 27,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-34.8, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-02-tree-9",
+        "parameters": {
+          "seed": 28,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-31.6, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-02-tree-10",
+        "parameters": {
+          "seed": 29,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-28.4, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-03",
+        "parameters": {
+          "length": 39,
+          "width": 31,
+          "height": 8.4,
+          "roofType": "flat",
+          "wallColor": "#c7c2b6"
+        }
+      },
+      "transform": {
+        "position": [0, 0, -70.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-03-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-03"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-03-tree-1",
+        "parameters": {
+          "seed": 30,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-17.6, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-03-tree-2",
+        "parameters": {
+          "seed": 31,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-14.4, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-03-tree-3",
+        "parameters": {
+          "seed": 32,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-11.2, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-03-tree-4",
+        "parameters": {
+          "seed": 33,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-8, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-03-tree-5",
+        "parameters": {
+          "seed": 34,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-4.8, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-03-tree-6",
+        "parameters": {
+          "seed": 35,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [4.8, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-03-tree-7",
+        "parameters": {
+          "seed": 36,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [8, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-03-tree-8",
+        "parameters": {
+          "seed": 37,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [11.2, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-03-tree-9",
+        "parameters": {
+          "seed": 38,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [14.4, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-03-tree-10",
+        "parameters": {
+          "seed": 39,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [17.6, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-04",
+        "parameters": {
+          "length": 40,
+          "width": 31,
+          "height": 7.2,
+          "roofType": "flat",
+          "wallColor": "#bbc4c1"
+        }
+      },
+      "transform": {
+        "position": [46, 0, -70.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-04-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-04"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-04-tree-1",
+        "parameters": {
+          "seed": 40,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [28.4, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-04-tree-2",
+        "parameters": {
+          "seed": 41,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [31.6, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-04-tree-3",
+        "parameters": {
+          "seed": 42,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [34.8, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-04-tree-4",
+        "parameters": {
+          "seed": 43,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [38, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-04-tree-5",
+        "parameters": {
+          "seed": 44,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [41.2, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-04-tree-6",
+        "parameters": {
+          "seed": 45,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [50.8, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-04-tree-7",
+        "parameters": {
+          "seed": 46,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [54, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-04-tree-8",
+        "parameters": {
+          "seed": 47,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [57.2, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-04-tree-9",
+        "parameters": {
+          "seed": 48,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [60.4, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-04-tree-10",
+        "parameters": {
+          "seed": 49,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [63.6, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-05",
+        "parameters": {
+          "length": 39,
+          "width": 31,
+          "height": 7.8,
+          "roofType": "flat",
+          "wallColor": "#b3bec1"
+        }
+      },
+      "transform": {
+        "position": [92, 0, -70.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-05-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-05"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-05-tree-1",
+        "parameters": {
+          "seed": 50,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [74.4, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-05-tree-2",
+        "parameters": {
+          "seed": 51,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [77.6, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-05-tree-3",
+        "parameters": {
+          "seed": 52,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [80.8, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-05-tree-4",
+        "parameters": {
+          "seed": 53,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [84, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-05-tree-5",
+        "parameters": {
+          "seed": 54,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [87.2, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-05-tree-6",
+        "parameters": {
+          "seed": 55,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [96.8, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-05-tree-7",
+        "parameters": {
+          "seed": 56,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [100, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-05-tree-8",
+        "parameters": {
+          "seed": 57,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [103.2, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-05-tree-9",
+        "parameters": {
+          "seed": 58,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [106.4, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-05-tree-10",
+        "parameters": {
+          "seed": 59,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [109.6, 0, -52.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "road",
+        "id": "avenue-2",
+        "parameters": {
+          "length": 233,
+          "crossing": false
+        }
+      },
+      "transform": {
+        "position": [0, 0, 0]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-06",
+        "parameters": {
+          "length": 39,
+          "width": 31,
+          "height": 7.8,
+          "roofType": "flat",
+          "wallColor": "#b3bec1"
+        }
+      },
+      "transform": {
+        "position": [-92, 0, -23.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-06-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-06"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-06-tree-1",
+        "parameters": {
+          "seed": 60,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-109.6, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-06-tree-2",
+        "parameters": {
+          "seed": 61,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-106.4, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-06-tree-3",
+        "parameters": {
+          "seed": 62,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-103.2, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-06-tree-4",
+        "parameters": {
+          "seed": 63,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-100, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-06-tree-5",
+        "parameters": {
+          "seed": 64,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-96.8, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-06-tree-6",
+        "parameters": {
+          "seed": 65,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-87.2, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-06-tree-7",
+        "parameters": {
+          "seed": 66,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-84, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-06-tree-8",
+        "parameters": {
+          "seed": 67,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-80.8, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-06-tree-9",
+        "parameters": {
+          "seed": 68,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-77.6, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-06-tree-10",
+        "parameters": {
+          "seed": 69,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-74.4, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-07",
+        "parameters": {
+          "length": 40,
+          "width": 31,
+          "height": 8.4,
+          "roofType": "flat",
+          "wallColor": "#c7c2b6"
+        }
+      },
+      "transform": {
+        "position": [-46, 0, -23.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-07-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-07"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-07-tree-1",
+        "parameters": {
+          "seed": 70,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-63.6, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-07-tree-2",
+        "parameters": {
+          "seed": 71,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-60.4, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-07-tree-3",
+        "parameters": {
+          "seed": 72,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-57.2, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-07-tree-4",
+        "parameters": {
+          "seed": 73,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-54, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-07-tree-5",
+        "parameters": {
+          "seed": 74,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-50.8, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-07-tree-6",
+        "parameters": {
+          "seed": 75,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-41.2, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-07-tree-7",
+        "parameters": {
+          "seed": 76,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-38, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-07-tree-8",
+        "parameters": {
+          "seed": 77,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-34.8, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-07-tree-9",
+        "parameters": {
+          "seed": 78,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-31.6, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-07-tree-10",
+        "parameters": {
+          "seed": 79,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-28.4, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-08",
+        "parameters": {
+          "length": 39,
+          "width": 31,
+          "height": 7.2,
+          "roofType": "flat",
+          "wallColor": "#bbc4c1"
+        }
+      },
+      "transform": {
+        "position": [0, 0, -23.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-08-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-08"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-08-tree-1",
+        "parameters": {
+          "seed": 80,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-17.6, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-08-tree-2",
+        "parameters": {
+          "seed": 81,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-14.4, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-08-tree-3",
+        "parameters": {
+          "seed": 82,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-11.2, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-08-tree-4",
+        "parameters": {
+          "seed": 83,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-8, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-08-tree-5",
+        "parameters": {
+          "seed": 84,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-4.8, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-08-tree-6",
+        "parameters": {
+          "seed": 85,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [4.8, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-08-tree-7",
+        "parameters": {
+          "seed": 86,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [8, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-08-tree-8",
+        "parameters": {
+          "seed": 87,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [11.2, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-08-tree-9",
+        "parameters": {
+          "seed": 88,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [14.4, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-08-tree-10",
+        "parameters": {
+          "seed": 89,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [17.6, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-09",
+        "parameters": {
+          "length": 40,
+          "width": 31,
+          "height": 7.8,
+          "roofType": "flat",
+          "wallColor": "#b3bec1"
+        }
+      },
+      "transform": {
+        "position": [46, 0, -23.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-09-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-09"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-09-tree-1",
+        "parameters": {
+          "seed": 90,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [28.4, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-09-tree-2",
+        "parameters": {
+          "seed": 91,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [31.6, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-09-tree-3",
+        "parameters": {
+          "seed": 92,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [34.8, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-09-tree-4",
+        "parameters": {
+          "seed": 93,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [38, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-09-tree-5",
+        "parameters": {
+          "seed": 94,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [41.2, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-09-tree-6",
+        "parameters": {
+          "seed": 95,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [50.8, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-09-tree-7",
+        "parameters": {
+          "seed": 96,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [54, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-09-tree-8",
+        "parameters": {
+          "seed": 97,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [57.2, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-09-tree-9",
+        "parameters": {
+          "seed": 98,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [60.4, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-09-tree-10",
+        "parameters": {
+          "seed": 99,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [63.6, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-10",
+        "parameters": {
+          "length": 39,
+          "width": 31,
+          "height": 8.4,
+          "roofType": "flat",
+          "wallColor": "#c7c2b6"
+        }
+      },
+      "transform": {
+        "position": [92, 0, -23.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-10-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-10"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-10-tree-1",
+        "parameters": {
+          "seed": 100,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [74.4, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-10-tree-2",
+        "parameters": {
+          "seed": 101,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [77.6, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-10-tree-3",
+        "parameters": {
+          "seed": 102,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [80.8, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-10-tree-4",
+        "parameters": {
+          "seed": 103,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [84, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-10-tree-5",
+        "parameters": {
+          "seed": 104,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [87.2, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-10-tree-6",
+        "parameters": {
+          "seed": 105,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [96.8, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-10-tree-7",
+        "parameters": {
+          "seed": 106,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [100, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-10-tree-8",
+        "parameters": {
+          "seed": 107,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [103.2, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-10-tree-9",
+        "parameters": {
+          "seed": 108,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [106.4, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-10-tree-10",
+        "parameters": {
+          "seed": 109,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [109.6, 0, -5.1]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "road",
+        "id": "avenue-3",
+        "parameters": {
+          "length": 233,
+          "crossing": false
+        }
+      },
+      "transform": {
+        "position": [0, 0, 47]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-11",
+        "parameters": {
+          "length": 39,
+          "width": 31,
+          "height": 8.4,
+          "roofType": "flat",
+          "wallColor": "#c7c2b6"
+        }
+      },
+      "transform": {
+        "position": [-92, 0, 23.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-11-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-11"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-11-tree-1",
+        "parameters": {
+          "seed": 110,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-109.6, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-11-tree-2",
+        "parameters": {
+          "seed": 111,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-106.4, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-11-tree-3",
+        "parameters": {
+          "seed": 112,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-103.2, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-11-tree-4",
+        "parameters": {
+          "seed": 113,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-100, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-11-tree-5",
+        "parameters": {
+          "seed": 114,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-96.8, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-11-tree-6",
+        "parameters": {
+          "seed": 115,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-87.2, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-11-tree-7",
+        "parameters": {
+          "seed": 116,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-84, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-11-tree-8",
+        "parameters": {
+          "seed": 117,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-80.8, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-11-tree-9",
+        "parameters": {
+          "seed": 118,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-77.6, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-11-tree-10",
+        "parameters": {
+          "seed": 119,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-74.4, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-12",
+        "parameters": {
+          "length": 40,
+          "width": 31,
+          "height": 7.2,
+          "roofType": "flat",
+          "wallColor": "#bbc4c1"
+        }
+      },
+      "transform": {
+        "position": [-46, 0, 23.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-12-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-12"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-12-tree-1",
+        "parameters": {
+          "seed": 120,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-63.6, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-12-tree-2",
+        "parameters": {
+          "seed": 121,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-60.4, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-12-tree-3",
+        "parameters": {
+          "seed": 122,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-57.2, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-12-tree-4",
+        "parameters": {
+          "seed": 123,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-54, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-12-tree-5",
+        "parameters": {
+          "seed": 124,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-50.8, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-12-tree-6",
+        "parameters": {
+          "seed": 125,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-41.2, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-12-tree-7",
+        "parameters": {
+          "seed": 126,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-38, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-12-tree-8",
+        "parameters": {
+          "seed": 127,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-34.8, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-12-tree-9",
+        "parameters": {
+          "seed": 128,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-31.6, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-12-tree-10",
+        "parameters": {
+          "seed": 129,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-28.4, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-13",
+        "parameters": {
+          "length": 39,
+          "width": 31,
+          "height": 7.8,
+          "roofType": "flat",
+          "wallColor": "#b3bec1"
+        }
+      },
+      "transform": {
+        "position": [0, 0, 23.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-13-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-13"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-13-tree-1",
+        "parameters": {
+          "seed": 130,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-17.6, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-13-tree-2",
+        "parameters": {
+          "seed": 131,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-14.4, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-13-tree-3",
+        "parameters": {
+          "seed": 132,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-11.2, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-13-tree-4",
+        "parameters": {
+          "seed": 133,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-8, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-13-tree-5",
+        "parameters": {
+          "seed": 134,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-4.8, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-13-tree-6",
+        "parameters": {
+          "seed": 135,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [4.8, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-13-tree-7",
+        "parameters": {
+          "seed": 136,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [8, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-13-tree-8",
+        "parameters": {
+          "seed": 137,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [11.2, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-13-tree-9",
+        "parameters": {
+          "seed": 138,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [14.4, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-13-tree-10",
+        "parameters": {
+          "seed": 139,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [17.6, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-14",
+        "parameters": {
+          "length": 40,
+          "width": 31,
+          "height": 8.4,
+          "roofType": "flat",
+          "wallColor": "#c7c2b6"
+        }
+      },
+      "transform": {
+        "position": [46, 0, 23.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-14-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-14"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-14-tree-1",
+        "parameters": {
+          "seed": 140,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [28.4, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-14-tree-2",
+        "parameters": {
+          "seed": 141,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [31.6, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-14-tree-3",
+        "parameters": {
+          "seed": 142,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [34.8, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-14-tree-4",
+        "parameters": {
+          "seed": 143,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [38, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-14-tree-5",
+        "parameters": {
+          "seed": 144,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [41.2, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-14-tree-6",
+        "parameters": {
+          "seed": 145,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [50.8, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-14-tree-7",
+        "parameters": {
+          "seed": 146,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [54, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-14-tree-8",
+        "parameters": {
+          "seed": 147,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [57.2, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-14-tree-9",
+        "parameters": {
+          "seed": 148,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [60.4, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-14-tree-10",
+        "parameters": {
+          "seed": 149,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [63.6, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-15",
+        "parameters": {
+          "length": 39,
+          "width": 31,
+          "height": 7.2,
+          "roofType": "flat",
+          "wallColor": "#bbc4c1"
+        }
+      },
+      "transform": {
+        "position": [92, 0, 23.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-15-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-15"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-15-tree-1",
+        "parameters": {
+          "seed": 150,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [74.4, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-15-tree-2",
+        "parameters": {
+          "seed": 151,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [77.6, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-15-tree-3",
+        "parameters": {
+          "seed": 152,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [80.8, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-15-tree-4",
+        "parameters": {
+          "seed": 153,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [84, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-15-tree-5",
+        "parameters": {
+          "seed": 154,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [87.2, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-15-tree-6",
+        "parameters": {
+          "seed": 155,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [96.8, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-15-tree-7",
+        "parameters": {
+          "seed": 156,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [100, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-15-tree-8",
+        "parameters": {
+          "seed": 157,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [103.2, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-15-tree-9",
+        "parameters": {
+          "seed": 158,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [106.4, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-15-tree-10",
+        "parameters": {
+          "seed": 159,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [109.6, 0, 41.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "road",
+        "id": "avenue-4",
+        "parameters": {
+          "length": 233,
+          "crossing": false
+        }
+      },
+      "transform": {
+        "position": [0, 0, 94]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-16",
+        "parameters": {
+          "length": 39,
+          "width": 31,
+          "height": 7.2,
+          "roofType": "flat",
+          "wallColor": "#bbc4c1"
+        }
+      },
+      "transform": {
+        "position": [-92, 0, 70.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-16-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-16"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-16-tree-1",
+        "parameters": {
+          "seed": 160,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-109.6, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-16-tree-2",
+        "parameters": {
+          "seed": 161,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-106.4, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-16-tree-3",
+        "parameters": {
+          "seed": 162,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-103.2, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-16-tree-4",
+        "parameters": {
+          "seed": 163,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-100, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-16-tree-5",
+        "parameters": {
+          "seed": 164,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-96.8, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-16-tree-6",
+        "parameters": {
+          "seed": 165,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-87.2, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-16-tree-7",
+        "parameters": {
+          "seed": 166,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-84, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-16-tree-8",
+        "parameters": {
+          "seed": 167,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-80.8, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-16-tree-9",
+        "parameters": {
+          "seed": 168,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-77.6, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-16-tree-10",
+        "parameters": {
+          "seed": 169,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-74.4, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-17",
+        "parameters": {
+          "length": 40,
+          "width": 31,
+          "height": 7.8,
+          "roofType": "flat",
+          "wallColor": "#b3bec1"
+        }
+      },
+      "transform": {
+        "position": [-46, 0, 70.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-17-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-17"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-17-tree-1",
+        "parameters": {
+          "seed": 170,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-63.6, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-17-tree-2",
+        "parameters": {
+          "seed": 171,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-60.4, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-17-tree-3",
+        "parameters": {
+          "seed": 172,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-57.2, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-17-tree-4",
+        "parameters": {
+          "seed": 173,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-54, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-17-tree-5",
+        "parameters": {
+          "seed": 174,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-50.8, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-17-tree-6",
+        "parameters": {
+          "seed": 175,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-41.2, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-17-tree-7",
+        "parameters": {
+          "seed": 176,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-38, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-17-tree-8",
+        "parameters": {
+          "seed": 177,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-34.8, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-17-tree-9",
+        "parameters": {
+          "seed": 178,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-31.6, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-17-tree-10",
+        "parameters": {
+          "seed": 179,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-28.4, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-18",
+        "parameters": {
+          "length": 39,
+          "width": 31,
+          "height": 8.4,
+          "roofType": "flat",
+          "wallColor": "#c7c2b6"
+        }
+      },
+      "transform": {
+        "position": [0, 0, 70.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-18-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-18"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-18-tree-1",
+        "parameters": {
+          "seed": 180,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-17.6, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-18-tree-2",
+        "parameters": {
+          "seed": 181,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [-14.4, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-18-tree-3",
+        "parameters": {
+          "seed": 182,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-11.2, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-18-tree-4",
+        "parameters": {
+          "seed": 183,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-8, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-18-tree-5",
+        "parameters": {
+          "seed": 184,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [-4.8, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-18-tree-6",
+        "parameters": {
+          "seed": 185,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [4.8, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-18-tree-7",
+        "parameters": {
+          "seed": 186,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [8, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-18-tree-8",
+        "parameters": {
+          "seed": 187,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [11.2, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-18-tree-9",
+        "parameters": {
+          "seed": 188,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [14.4, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-18-tree-10",
+        "parameters": {
+          "seed": 189,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [17.6, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-19",
+        "parameters": {
+          "length": 40,
+          "width": 31,
+          "height": 7.2,
+          "roofType": "flat",
+          "wallColor": "#bbc4c1"
+        }
+      },
+      "transform": {
+        "position": [46, 0, 70.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-19-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-19"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-19-tree-1",
+        "parameters": {
+          "seed": 190,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [28.4, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-19-tree-2",
+        "parameters": {
+          "seed": 191,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [31.6, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-19-tree-3",
+        "parameters": {
+          "seed": 192,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [34.8, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-19-tree-4",
+        "parameters": {
+          "seed": 193,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [38, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-19-tree-5",
+        "parameters": {
+          "seed": 194,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [41.2, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-19-tree-6",
+        "parameters": {
+          "seed": 195,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [50.8, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-19-tree-7",
+        "parameters": {
+          "seed": 196,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [54, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-19-tree-8",
+        "parameters": {
+          "seed": 197,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [57.2, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-19-tree-9",
+        "parameters": {
+          "seed": 198,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [60.4, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-19-tree-10",
+        "parameters": {
+          "seed": 199,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [63.6, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "hall-20",
+        "parameters": {
+          "length": 39,
+          "width": 31,
+          "height": 7.8,
+          "roofType": "flat",
+          "wallColor": "#b3bec1"
+        }
+      },
+      "transform": {
+        "position": [92, 0, 70.5]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "hall-20-array",
+        "parameters": {
+          "rows": 10,
+          "columns": 25,
+          "tilt": 14
+        }
+      },
+      "mount": {
+        "type": "solar-roof",
+        "parentId": "hall-20"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-20-tree-1",
+        "parameters": {
+          "seed": 200,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [74.4, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-20-tree-2",
+        "parameters": {
+          "seed": 201,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [77.6, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-20-tree-3",
+        "parameters": {
+          "seed": 202,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [80.8, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-20-tree-4",
+        "parameters": {
+          "seed": 203,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [84, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-20-tree-5",
+        "parameters": {
+          "seed": 204,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [87.2, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-20-tree-6",
+        "parameters": {
+          "seed": 205,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [96.8, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-20-tree-7",
+        "parameters": {
+          "seed": 206,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [100, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-20-tree-8",
+        "parameters": {
+          "seed": 207,
+          "height": 4.3,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [103.2, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-20-tree-9",
+        "parameters": {
+          "seed": 208,
+          "height": 4.8,
+          "crownWidth": 2.8,
+          "habit": "deciduous"
+        }
+      },
+      "transform": {
+        "position": [106.4, 0, 88.9]
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "hall-20-tree-10",
+        "parameters": {
+          "seed": 209,
+          "height": 5.2,
+          "crownWidth": 2.8,
+          "habit": "conifer"
+        }
+      },
+      "transform": {
+        "position": [109.6, 0, 88.9]
+      }
+    }
+  ]
+}

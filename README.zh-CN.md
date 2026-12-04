@@ -69,7 +69,11 @@ factory.dispose()
 
 每个模型提供 `object3D`、`config`、局部 `bounds`、`anchors` 和 `dispose()`。公开参数的长度以米计，角度以度计。平屋顶挂载时检查可用矩形范围和预留边距。更多用法见[坐标与生命周期](apps/docs/guide/conventions.md)和[自定义模型示例](examples/src/custom-model.ts)。
 
-可使用[场景 JSON](apps/docs/guide/scenes.md)一次加载多个已注册模型及其局部变换。Model Lab 中的设备维护园区读取[原始场景文件](examples/scenes/service-yard.json)。
+可使用[场景 JSON](apps/docs/guide/scenes.md)组合已注册的模型、对齐命名锚点，并在厂房平屋顶挂载光伏阵列。可在 Model Lab 查看[屋顶光伏车间示例](examples/scenes/rooftop-workshop.json)。
+
+使用 `JSON.stringify(scene.captureConfig())` 保存模型当前的变换及挂载偏移，再用 `createScene` 复载。
+
+运行 `pnpm render:scenes .cache/scene-renders examples/scenes/pressure-campus.json` 可将 20 栋建筑的压力场景渲染为 PNG。一次传入多个场景文件即可批量渲染。[批量渲染指南](apps/docs/guide/scenes.md#batch-rendering)
 
 ## 本地开发
 
