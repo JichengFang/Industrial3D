@@ -17,6 +17,7 @@ import {
   industrialParkGenerator,
   logisticsCampusGenerator,
   rooftopHeatmapGenerator,
+  serviceYardGenerator,
 } from '@industrial3d/examples'
 
 interface Example {
@@ -269,5 +270,15 @@ export const catalog: readonly Entry[] = [
         parameters: { perimeter: false, landscaping: false },
       },
     ],
+  },
+  {
+    type: 'service-yard',
+    generator: 'createServiceYard',
+    exampleSource: './service-yard.js',
+    name: 'Equipment service yard',
+    category: 'Examples',
+    description: 'Maintenance hall, access road and site facilities loaded from a scene JSON file.',
+    schema: serviceYardGenerator.parameters,
+    examples: [{ label: 'Service yard', id: 'yard-from-json', parameters: {} }],
   },
 ]

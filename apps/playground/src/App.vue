@@ -44,6 +44,7 @@ import {
   rooftopPanelIds,
   rooftopPowerLimit,
   rooftopPowerPalette,
+  serviceYardGenerator,
   type RooftopHeatmapModel,
 } from '@industrial3d/examples'
 import { version } from '../../../packages/core/package.json'
@@ -79,6 +80,7 @@ const registry = createModelRegistry()
   .register(industrialParkGenerator)
   .register(logisticsCampusGenerator)
   .register(rooftopHeatmapGenerator)
+  .register(serviceYardGenerator)
 const host = ref<HTMLElement>()
 const dialog = ref<HTMLDialogElement>()
 const fileInput = ref<HTMLInputElement>()
@@ -148,6 +150,7 @@ const icons = {
   'solar-array': Layers3,
   'industrial-park': Box,
   'logistics-campus': Box,
+  'service-yard': Box,
   'rooftop-heatmap': Sun,
 }
 const modelIcons: Record<string, (typeof icons)[keyof typeof icons]> = icons

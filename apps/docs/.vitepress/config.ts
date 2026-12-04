@@ -17,6 +17,7 @@ export default defineConfig({
           { text: 'Quick start', link: '/guide/' },
           { text: 'Coordinates and lifecycle', link: '/guide/conventions' },
           { text: 'Custom models', link: '/guide/custom-models' },
+          { text: 'Scene JSON', link: '/guide/scenes' },
         ],
       },
       {

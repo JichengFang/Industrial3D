@@ -1,4 +1,4 @@
-import { Mesh, PlaneGeometry, Vector3 } from 'three'
+import { BoxGeometry, Mesh, PlaneGeometry, Vector3 } from 'three'
 import { BoxBatches } from '../geometry.js'
 import { createAsphaltMaterial, createIndustrialMaterial } from '../materials.js'
 import { buildModel } from '../model.js'
@@ -99,10 +99,6 @@ export function generateRoad(input?: unknown, id?: string) {
   const crossX = half - 4.5
   return buildModel('road', id, p, (root, resources) => {
     const batches = new BoxBatches(root, resources, {
-      roadbed: {
-        material: resources.own(createIndustrialMaterial('asphalt', p.surfaceColor)),
-        castShadow: false,
-      },
       sidewalk: {
         material: resources.own(createIndustrialMaterial('concrete', '#a7a59c')),
         castShadow: false,
@@ -121,7 +117,22 @@ export function generateRoad(input?: unknown, id?: string) {
         castShadow: false,
       },
     })
-    batches.add('roadbed', [p.length, 0.2, width], [0, -0.101, 0], 'roadbed')
+    // The textured pavement closes the roadbed. A second top face flickers in wide scenes.
+    const bedGeometry = resources.own(new BoxGeometry(p.length, 0.201, width))
+    const { normal } = bedGeometry.attributes
+    bedGeometry.setIndex(
+      Array.from(bedGeometry.getIndex()!.array).filter((index) => normal.getY(index) <= 0),
+    )
+    bedGeometry.clearGroups()
+    const bed = new Mesh(
+      bedGeometry,
+      resources.own(createIndustrialMaterial('asphalt', p.surfaceColor)),
+    )
+    bed.name = 'roadbed'
+    bed.userData.partId = 'roadbed'
+    bed.position.y = -0.1005
+    bed.receiveShadow = true
+    root.add(bed)
 
     const geometry = resources.own(new PlaneGeometry(p.length, width))
     geometry.rotateX(-Math.PI / 2)

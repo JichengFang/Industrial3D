@@ -7,7 +7,7 @@ The SDK returns native Three.js groups, local bounds, semantic anchors and versi
 pnpm install --frozen-lockfile
 pnpm --filter @industrial3d/core pack
 # In a consuming project, point to the resulting tarball
-pnpm add /path/to/industrial3d-core-0.2.0-rc.1.tgz three@0.187.0
+pnpm add /path/to/industrial3d-core-0.3.0-alpha.1.tgz three@0.187.0
 pnpm add -D @types/three@0.187.0
 ```
 
@@ -26,3 +26,5 @@ factory.dispose()
 ```
 
 Run `pnpm dev` in this repository to open the Model Lab. Run `pnpm dev:docs` to serve this documentation in development.
+
+See [Scene JSON](scenes.md) to save and load a composition of multiple models.

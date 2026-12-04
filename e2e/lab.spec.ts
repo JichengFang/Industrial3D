@@ -6,6 +6,18 @@ async function openEnglishLab(page: Page, path = '/') {
   await page.getByRole('combobox', { name: '界面语言' }).selectOption('en')
 }
 
+test('renders the JSON service yard in Model Lab', async ({ page }) => {
+  const errors: Error[] = []
+  page.on('pageerror', (error) => errors.push(error))
+  await openEnglishLab(page, '/?model=service-yard')
+  await expect(page.getByRole('heading', { name: 'Equipment service yard' })).toBeVisible()
+  await expect(page.getByTestId('viewport')).toHaveAttribute('data-ready', 'true')
+  await expect(page.getByTestId('stats')).toContainText(/\d+ draw calls/)
+  await page.getByRole('button', { name: 'View usage code' }).click()
+  await expect(page.getByRole('dialog')).toContainText('createServiceYard(')
+  expect(errors).toEqual([])
+})
+
 test('live factory parameters, presets, camera controls and type-safe usage snippet', async ({
   page,
 }) => {

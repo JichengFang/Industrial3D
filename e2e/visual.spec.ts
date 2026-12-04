@@ -63,6 +63,7 @@ const shots: VisualShot[] = [
   }),
   { name: 'industrial-park', model: 'industrial-park' },
   { name: 'logistics-campus', model: 'logistics-campus' },
+  { name: 'service-yard', model: 'service-yard', example: 'yard-from-json' },
 ]
 
 for (const { name, model, example, shot, expectedConfig } of shots) {

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "equipment-service-yard",
+  "models": [
+    {
+      "model": {
+        "version": 1,
+        "type": "road",
+        "id": "access-road",
+        "parameters": { "length": 38 }
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "maintenance-hall",
+        "parameters": { "length": 19, "width": 12, "height": 5.8, "roofType": "flat" }
+      },
+      "transform": { "position": [-8, 0, -14] }
+    },
+    {
+      "model": { "version": 1, "type": "guardhouse", "id": "entry-booth", "parameters": {} },
+      "transform": { "position": [12, 0, 9.6], "rotation": [0, 90, 0] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "parking-canopy",
+        "id": "staff-shelter",
+        "parameters": { "bays": 4 }
+      },
+      "transform": { "position": [8, 0, -10.2] }
+    },
+    {
+      "model": { "version": 1, "type": "tree", "id": "verge-east", "parameters": { "seed": 23 } },
+      "transform": { "position": [17, 0, -9] }
+    },
+    {
+      "model": { "version": 1, "type": "tree", "id": "verge-west", "parameters": { "seed": 65 } },
+      "transform": { "position": [-19, 0, 9], "scale": [0.82, 0.82, 0.82] }
+    }
+  ]
+}

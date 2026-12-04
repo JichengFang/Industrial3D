@@ -28,7 +28,7 @@ pnpm dev
 pnpm --filter @industrial3d/core pack
 
 # 在你的应用目录中运行
-pnpm add /path/to/industrial3d-core-0.2.0-rc.1.tgz three@0.187.0
+pnpm add /path/to/industrial3d-core-0.3.0-alpha.1.tgz three@0.187.0
 pnpm add -D @types/three@0.187.0
 ```
 
@@ -68,6 +68,8 @@ factory.dispose()
 | 物流园区             | 组合 v0.2 的五种新模型                             | [园区](apps/docs/public/models/logistics-campus.png)                                                 |
 
 每个模型提供 `object3D`、`config`、局部 `bounds`、`anchors` 和 `dispose()`。公开参数的长度以米计，角度以度计。平屋顶挂载时检查可用矩形范围和预留边距。更多用法见[坐标与生命周期](apps/docs/guide/conventions.md)和[自定义模型示例](examples/src/custom-model.ts)。
+
+可使用[场景 JSON](apps/docs/guide/scenes.md)一次加载多个已注册模型及其局部变换。Model Lab 中的设备维护园区读取[原始场景文件](examples/scenes/service-yard.json)。
 
 ## 本地开发
 

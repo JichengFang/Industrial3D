@@ -28,7 +28,7 @@ Pack the core SDK and install the tarball in your application.
 pnpm --filter @industrial3d/core pack
 
 # From your application
-pnpm add /path/to/industrial3d-core-0.2.0-rc.1.tgz three@0.187.0
+pnpm add /path/to/industrial3d-core-0.3.0-alpha.1.tgz three@0.187.0
 pnpm add -D @types/three@0.187.0
 ```
 
@@ -69,6 +69,8 @@ factory.dispose()
 | Logistics campus      | Composition of the five v0.2 model types                                    | [Campus](apps/docs/public/models/logistics-campus.png)                                                |
 
 Generators return `object3D`, `config`, model-local `bounds` and `anchors`, and `dispose()`. Public dimensions are in meters and angles in degrees. See the [coordinate and lifecycle guide](apps/docs/guide/conventions.md) and [custom generator example](examples/src/custom-model.ts).
+
+Use [Scene JSON](apps/docs/guide/scenes.md) to load multiple registered models with scene-local transforms. Model Lab includes the [equipment service yard file](examples/scenes/service-yard.json) as a working example.
 
 ## Development
 

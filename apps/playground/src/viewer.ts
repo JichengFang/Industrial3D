@@ -71,6 +71,7 @@ const fitByBounds = new Set([
   'road',
   'fence',
   'tree',
+  'service-yard',
 ])
 
 // Fit every corner in camera space instead of estimating from the longest axis.

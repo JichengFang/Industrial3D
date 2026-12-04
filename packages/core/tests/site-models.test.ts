@@ -80,6 +80,22 @@ describe('infrastructure and landscape', () => {
     service.dispose()
   })
 
+  it('uses the pavement as the only upward-facing surface within the roadbed', () => {
+    const road = createRoad({ sidewalk: false })
+    try {
+      const bed = road.object3D.getObjectByName('roadbed')
+      expect(bed).toBeInstanceOf(Mesh)
+      if (!(bed instanceof Mesh)) throw new Error('Missing roadbed')
+      const { normal } = bed.geometry.attributes
+      const indices = Array.from(bed.geometry.getIndex()!.array)
+      expect(indices).toHaveLength(30)
+      expect(indices.every((index) => normal.getY(index) <= 0)).toBe(true)
+      expect(road.bounds.min.y).toBeCloseTo(-0.201)
+    } finally {
+      road.dispose()
+    }
+  })
+
   it('places gate anchors and checks that the gate fits the fence run', () => {
     expect(() => createFence({ length: 4, gateWidth: 3 })).toThrow('gateWidth:')
     const gate = createFence({ length: 17, gateWidth: 4 })

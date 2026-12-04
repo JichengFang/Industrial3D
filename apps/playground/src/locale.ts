@@ -187,6 +187,10 @@ export const modelNamesZh: Record<string, { name: string; description: string }>
     name: '物流园区',
     description: '组合装卸仓库、办公楼、标线道路和周界绿化的虚构物流场景。',
   },
+  'service-yard': {
+    name: '设备维护园区',
+    description: '由场景 JSON 载入的维修厂房、道路及园区设施。',
+  },
   'solar-panel': {
     name: '光伏组件',
     description: '带边框和可调支架的光伏组件，采用程序化电池片纹理。',
@@ -226,6 +230,7 @@ export const exampleNamesZh: Record<string, string> = {
   'evergreen-screen': '常绿针叶树',
   'landscaped-campus': '带绿化的物流园区',
   'open-campus': '开放式物流园区',
+  'yard-from-json': '维护园区',
 }
 
 export const groupsZh: Record<string, string> = {

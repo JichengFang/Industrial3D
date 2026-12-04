@@ -2,6 +2,12 @@
 
 Release headings identify local candidate versions. Formal acceptance is recorded in the [release reports](docs/releases/README.md).
 
+## 0.3.0-alpha.1
+
+- Added a versioned scene JSON format and SDK loading, transforms, configuration round trips and scene-owned model disposal.
+- Added an equipment service yard to Model Lab that loads from a portable scene file.
+- Removed the overlapping roadbed top face to keep the asphalt stable at distant scene camera positions.
+
 ## 0.2.0-rc.1
 
 - Fixed decimal rounding at the minimum clearances for factory doors, warehouse docks, and perimeter gates.

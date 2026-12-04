@@ -26,6 +26,14 @@ export type {
 export { defineParameters, ModelConfigError, resolveParameters } from './parameters.js'
 export { ModelRegistry, buildModel, parseModelConfig } from './model.js'
 export type { ModelGenerator } from './model.js'
+export { createScene, parseSceneConfig } from './scene.js'
+export type {
+  IndustrialScene,
+  SceneConfig,
+  SceneModelConfig,
+  SceneTransform,
+  SceneVector,
+} from './scene.js'
 export { ModelResources } from './resources.js'
 export { createFactory, factoryParameters } from './models/factory.js'
 export type { FactoryModel, FactoryOptions, RoofDeck } from './models/factory.js'
