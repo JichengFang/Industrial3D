@@ -58,6 +58,12 @@ factory.dispose()
 | 工业厂房             | 平屋顶、双坡屋顶、彩钢板、窗框、装卸门及屋面收边   | [整体](apps/docs/public/models/factory.png) · [立面近景](apps/docs/public/models/factory-detail.png) |
 | 光伏组件             | 铝合金边框、程序化电池片、横竖布置、倾角和选装支架 | [组件近景](apps/docs/public/models/solar-panel.png)                                                  |
 | 光伏阵列             | 规则实例化布置、稳定组件 ID、拾取及着色            | [阵列](apps/docs/public/models/solar-array.png)                                                      |
+| 光伏组串逆变器       | 壁挂安装面、散热片和可配置的底部接线端子           | [逆变器](apps/docs/public/models/solar-inverter.png)                                                 |
+| 光伏直流汇流箱       | 铰接箱门、背板安装轨和可配置的电缆格兰             | [汇流箱](apps/docs/public/models/solar-combiner.png)                                                 |
+| 箱式变电站           | 三分舱检修结构、变压器舱百叶和混凝土基座           | [箱式变电站](apps/docs/public/models/compact-substation.png)                                         |
+| 储能电池舱           | 电池架检修门、角件和端部冷却模块                   | [储能电池舱](apps/docs/public/models/battery-container.png)                                          |
+| 储能变流器           | 多柜位、操作面板和分设的进排风百叶                 | [储能变流器](apps/docs/public/models/storage-converter.png)                                          |
+| 直流充电桩           | 操作屏和单枪或双枪盘挂电缆                         | [充电桩](apps/docs/public/models/dc-charger.png)                                                     |
 | 工业光伏园区         | 三栋厂房、屋顶阵列、园区道路和程序化植被的组合示例 | [园区](apps/docs/public/models/industrial-park.png)                                                  |
 | 办公楼               | 分跨玻璃幕墙、门厅雨棚和屋顶设备                   | [办公楼](apps/docs/public/models/office.png)                                                         |
 | 装卸仓库             | 多月台、装卸门及雨棚，可按月台 ID 定位             | [仓库](apps/docs/public/models/warehouse.png)                                                        |
@@ -72,6 +78,10 @@ factory.dispose()
 可使用[场景 JSON](apps/docs/guide/scenes.md)组合已注册的模型、对齐命名锚点，并在厂房平屋顶挂载光伏阵列。可在 Model Lab 查看[屋顶光伏车间示例](examples/scenes/rooftop-workshop.json)。
 
 使用 `JSON.stringify(scene.captureConfig())` 保存模型当前的变换及挂载偏移，再用 `createScene` 复载。
+
+[屋顶光伏安装示例](examples/scenes/rooftop-pv-installation.json)通过公共 SDK 将组串逆变器挂在厂房立面，并在屋顶挂载 40 块光伏组件。
+
+[能源场站示例](apps/docs/guide/energy-stations.md)提供光伏电站、储能电站和充电站的独立场景 JSON，三个文件均可由内置注册表加载。
 
 运行 `pnpm render:scenes .cache/scene-renders examples/scenes/pressure-campus.json` 可将 20 栋建筑的压力场景渲染为 PNG。一次传入多个场景文件即可批量渲染。[批量渲染指南](apps/docs/guide/scenes.md#batch-rendering)
 

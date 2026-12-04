@@ -1,4 +1,7 @@
 import {
+  batteryContainerParameters,
+  compactSubstationParameters,
+  dcChargerParameters,
   factoryParameters,
   fenceParameters,
   guardhouseParameters,
@@ -8,11 +11,15 @@ import {
   treeParameters,
   warehouseParameters,
   solarArrayParameters,
+  solarCombinerParameters,
+  solarInverterParameters,
   solarPanelParameters,
+  storageConverterParameters,
   type ParameterSchema,
   type ParameterValues,
 } from '@industrial3d/core'
 import {
+  energyStationGenerator,
   factoryExamples,
   industrialParkGenerator,
   logisticsCampusGenerator,
@@ -162,6 +169,115 @@ export const catalog: readonly Entry[] = [
     ],
   },
   {
+    type: 'solar-inverter',
+    generator: 'createSolarInverter',
+    name: 'Solar string inverter',
+    category: 'Energy',
+    description: 'Wall-mounted inverter with a finned heat sink and underside connectors.',
+    schema: solarInverterParameters,
+    examples: [
+      { label: 'Six-input inverter', id: 'six-input-inverter', parameters: {} },
+      {
+        label: 'Compact inverter',
+        id: 'compact-inverter',
+        parameters: { width: 0.55, height: 0.42, depth: 0.18, dcInputs: 2, coverColor: '#a9b7b1' },
+      },
+    ],
+  },
+  {
+    type: 'solar-combiner',
+    generator: 'createSolarCombiner',
+    name: 'Solar DC combiner box',
+    category: 'Energy',
+    description: 'Wall-mounted cabinet with a hinged access door and underside cable glands.',
+    schema: solarCombinerParameters,
+    examples: [
+      { label: 'Six-inlet combiner', id: 'six-inlet-combiner', parameters: {} },
+      {
+        label: 'Wide twelve-inlet combiner',
+        id: 'wide-combiner',
+        parameters: {
+          width: 0.81,
+          height: 0.8,
+          depth: 0.29,
+          stringInputs: 12,
+          doorColor: '#c6c1ae',
+        },
+      },
+    ],
+  },
+  {
+    type: 'compact-substation',
+    generator: 'createCompactSubstation',
+    name: 'Compact substation',
+    category: 'Energy',
+    description: 'Pad-mounted housing with switchgear, transformer and distribution compartments.',
+    schema: compactSubstationParameters,
+    examples: [
+      { label: 'Three-compartment substation', id: 'three-compartment-substation', parameters: {} },
+      {
+        label: 'Wide substation',
+        id: 'wide-substation',
+        parameters: { length: 6.2, depth: 2.8, height: 2.7, housingColor: '#aebbb0' },
+      },
+    ],
+  },
+  {
+    type: 'battery-container',
+    generator: 'createBatteryContainer',
+    name: 'Battery storage container',
+    category: 'Energy',
+    description: 'Skid-mounted enclosure with rack access doors and an end cooling module.',
+    schema: batteryContainerParameters,
+    examples: [
+      { label: 'Four-door storage container', id: 'four-door-container', parameters: {} },
+      {
+        label: 'Six-door storage container',
+        id: 'six-door-container',
+        parameters: { length: 8.1, depth: 2.65, height: 3.1, rackDoors: 6, doorColor: '#b4c0c2' },
+      },
+    ],
+  },
+  {
+    type: 'storage-converter',
+    generator: 'createStorageConverter',
+    name: 'Storage power converter',
+    category: 'Energy',
+    description: 'Multi-bay converter cabinet with separate controls and louvered airflow paths.',
+    schema: storageConverterParameters,
+    examples: [
+      { label: 'Three-bay converter', id: 'three-bay-converter', parameters: {} },
+      {
+        label: 'Two-bay converter',
+        id: 'two-bay-converter',
+        parameters: { bays: 2, bayWidth: 0.75, depth: 0.85, height: 1.9, doorColor: '#bebdaf' },
+      },
+    ],
+  },
+  {
+    type: 'dc-charger',
+    generator: 'createDcCharger',
+    name: 'DC fast charger',
+    category: 'Energy',
+    description:
+      'Ground-mounted charging cabinet with a display, holstered connectors and cable loops.',
+    schema: dcChargerParameters,
+    examples: [
+      { label: 'Dual-connector charger', id: 'dual-charger', parameters: {} },
+      {
+        label: 'Compact single-connector charger',
+        id: 'single-charger',
+        parameters: {
+          width: 0.48,
+          height: 1.68,
+          depth: 0.36,
+          connectors: 'single',
+          accentColor: '#72846a',
+        },
+      },
+    ],
+  },
+  {
     type: 'road',
     generator: 'createRoad',
     name: 'Site road',
@@ -282,6 +398,25 @@ export const catalog: readonly Entry[] = [
     examples: [
       { label: 'Service yard', id: 'yard-from-json', parameters: {} },
       { label: 'Rooftop workshop', id: 'rooftop-workshop', parameters: { rooftopWorkshop: true } },
+    ],
+  },
+  {
+    type: 'energy-station',
+    generator: 'createEnergyStation',
+    exampleSource: './energy-station.js',
+    name: 'Energy stations',
+    category: 'Examples',
+    description:
+      'Three portable scene files for photovoltaic generation, battery storage and EV charging.',
+    schema: energyStationGenerator.parameters,
+    examples: [
+      {
+        label: 'Photovoltaic station',
+        id: 'photovoltaic-station',
+        parameters: { site: 'photovoltaic' },
+      },
+      { label: 'Storage station', id: 'storage-station', parameters: { site: 'storage' } },
+      { label: 'Charging station', id: 'charging-station', parameters: { site: 'charging' } },
     ],
   },
 ]

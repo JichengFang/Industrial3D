@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "id": "photovoltaic-station",
+  "models": [
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "operations-building",
+        "parameters": {
+          "length": 16,
+          "width": 12,
+          "height": 4.4,
+          "roofType": "flat",
+          "windows": false,
+          "doorWidth": 3.5,
+          "doorHeight": 3.1
+        }
+      },
+      "transform": { "position": [-12, 0, -5] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "roof-array",
+        "parameters": { "rows": 4, "columns": 10, "tilt": 16 }
+      },
+      "mount": { "type": "solar-roof", "parentId": "operations-building", "margin": 0.45 }
+    },
+    {
+      "model": { "version": 1, "type": "solar-inverter", "id": "roof-inverter", "parameters": {} },
+      "transform": { "position": [3.75, 1.5, 0.0315] },
+      "mount": {
+        "type": "anchor",
+        "parentId": "operations-building",
+        "targetAnchor": "frontDoor",
+        "sourceAnchor": "mounting"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-combiner",
+        "id": "roof-combiner",
+        "parameters": { "stringInputs": 4 }
+      },
+      "transform": { "position": [5.45, 1.5, 0.0315] },
+      "mount": {
+        "type": "anchor",
+        "parentId": "operations-building",
+        "targetAnchor": "frontDoor",
+        "sourceAnchor": "mounting"
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "north-ground-array",
+        "parameters": {
+          "rows": 4,
+          "columns": 14,
+          "tilt": 22,
+          "mountingHeight": 0.48,
+          "rowGap": 0.7
+        }
+      },
+      "transform": { "position": [8, 0, -11.2] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "south-ground-array",
+        "parameters": {
+          "rows": 4,
+          "columns": 14,
+          "tilt": 22,
+          "mountingHeight": 0.48,
+          "rowGap": 0.7
+        }
+      },
+      "transform": { "position": [8, 0, 1.0] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "compact-substation",
+        "id": "grid-substation",
+        "parameters": {}
+      },
+      "transform": { "position": [15.8, 0, 8.0] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "road",
+        "id": "maintenance-road",
+        "parameters": {
+          "length": 47,
+          "lanes": 2,
+          "laneWidth": 3.1,
+          "shoulderWidth": 0.18,
+          "sidewalk": false,
+          "crossing": false
+        }
+      },
+      "transform": { "position": [0, 0, 13] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "fence",
+        "id": "north-boundary",
+        "parameters": { "length": 43, "height": 1.8, "gate": false }
+      },
+      "transform": { "position": [0, 0, -18.4] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "fence",
+        "id": "east-boundary",
+        "parameters": { "length": 27, "height": 1.8, "gate": false }
+      },
+      "transform": { "position": [21.5, 0, -4.9], "rotation": [0, 90, 0] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "guardhouse",
+        "id": "entry-office",
+        "parameters": { "length": 3.4, "width": 2.6, "frontCanopy": false }
+      },
+      "transform": { "position": [-17, 0, 6.7] }
+    }
+  ]
+}

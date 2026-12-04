@@ -25,6 +25,26 @@ test('renders the JSON service yard in Model Lab', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
+test('switches between the three portable energy stations in Model Lab', async ({ page }) => {
+  const errors: Error[] = []
+  page.on('pageerror', (error) => errors.push(error))
+  await openEnglishLab(page, '/?model=energy-station')
+  await expect(page.getByRole('heading', { name: 'Energy stations' })).toBeVisible()
+  const stats = page.getByTestId('stats')
+  await expect(stats).toContainText(/\d+ draw calls/)
+  for (const [example, type] of [
+    ['storage-station', 'storage'],
+    ['charging-station', 'charging'],
+  ]) {
+    const previous = await stats.textContent()
+    await page.getByLabel('Example configuration').selectOption(example)
+    await expect(page.getByLabel('Station type')).toHaveValue(type)
+    await expect(stats).not.toHaveText(previous ?? '')
+    await expect(page.getByTestId('viewport')).toHaveAttribute('data-ready', 'true')
+  }
+  expect(errors).toEqual([])
+})
+
 test('live factory parameters, presets, camera controls and type-safe usage snippet', async ({
   page,
 }) => {

@@ -1,0 +1,26 @@
+{
+  "six-input-inverter": {
+    "version": 1,
+    "type": "solar-inverter",
+    "id": "six-input-inverter",
+    "parameters": {
+      "width": 0.76,
+      "height": 0.58,
+      "depth": 0.24,
+      "dcInputs": 6,
+      "coverColor": "#d6d9cf"
+    }
+  },
+  "compact-inverter": {
+    "version": 1,
+    "type": "solar-inverter",
+    "id": "compact-inverter",
+    "parameters": {
+      "width": 0.55,
+      "height": 0.42,
+      "depth": 0.18,
+      "dcInputs": 2,
+      "coverColor": "#a9b7b1"
+    }
+  }
+}

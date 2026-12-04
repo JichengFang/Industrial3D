@@ -227,3 +227,115 @@ test('v0.3 returns WebGL resources to baseline after 10 pressure campus lifecycl
   expect(result.final).toEqual(result.baseline)
   expect(result.afterSentinelDisposal).toEqual(result.rendererBaseline)
 })
+
+test('v0.4 renders the solar string inverter at 1080p', async ({ page, browser }, testInfo) => {
+  test.setTimeout(180_000)
+  await page.goto('/qa/release-audit.html')
+  await page.waitForFunction(() => Boolean(window.industrial3dReleaseAudit))
+  const result = await page.evaluate(() =>
+    window.industrial3dReleaseAudit.measureSite('solar-inverter'),
+  )
+  await attachEvidence(testInfo, 'solar-inverter', {
+    browser: browser.version(),
+    os: release(),
+    cpu: cpus()[0]?.model.trim(),
+    ramGiB: Number((totalmem() / 1024 ** 3).toFixed(2)),
+    ...result,
+  })
+  expect(result).toMatchObject({
+    type: 'solar-inverter',
+    width: 1920,
+    height: 1080,
+    dpr: 1,
+    antialias: true,
+  })
+  expect(result.calls).toBeGreaterThan(0)
+  if (hardware) {
+    expect(result.renderer).not.toMatch(/swiftshader|llvmpipe|basic render|software/i)
+    expect(result.fps).toBeGreaterThanOrEqual(30)
+  }
+})
+
+test('v0.4 returns WebGL resources to baseline after 100 inverter lifecycles', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(180_000)
+  await page.goto('/qa/release-audit.html')
+  await page.waitForFunction(() => Boolean(window.industrial3dReleaseAudit))
+  const result = await page.evaluate(() => window.industrial3dReleaseAudit.cycleSolarInverters())
+  await attachEvidence(testInfo, 'solar-inverter-lifecycle-100', result)
+  expect(result.totals).toEqual({ 'solar-inverter': 100 })
+  expect(result.final).toEqual(result.baseline)
+  expect(result.afterSentinelDisposal).toEqual(result.rendererBaseline)
+})
+
+for (const scenario of [
+  'solar-combiner',
+  'compact-substation',
+  'battery-container',
+  'storage-converter',
+  'dc-charger',
+  'photovoltaic-station',
+  'storage-station',
+  'charging-station',
+] as const) {
+  test('v0.4 renders ' + scenario + ' at 1080p', async ({ page, browser }, testInfo) => {
+    test.setTimeout(180_000)
+    await page.goto('/qa/release-audit.html')
+    await page.waitForFunction(() => Boolean(window.industrial3dReleaseAudit))
+    const result = await page.evaluate(async (name) => {
+      const audit = window.industrial3dReleaseAudit
+      switch (name) {
+        case 'photovoltaic-station':
+        case 'storage-station':
+        case 'charging-station':
+          return audit.measureEnergyStation(name)
+        default:
+          return audit.measureSite(name)
+      }
+    }, scenario)
+    await attachEvidence(testInfo, scenario, {
+      browser: browser.version(),
+      os: release(),
+      cpu: cpus()[0]?.model.trim(),
+      ramGiB: Number((totalmem() / 1024 ** 3).toFixed(2)),
+      ...result,
+    })
+    expect(result).toMatchObject({ width: 1920, height: 1080, dpr: 1, antialias: true })
+    expect('station' in result ? result.station : result.type).toBe(scenario)
+    expect(result.calls).toBeGreaterThan(0)
+    if (hardware) {
+      expect(result.renderer).not.toMatch(/swiftshader|llvmpipe|basic render|software/i)
+      expect(result.fps).toBeGreaterThanOrEqual(30)
+    }
+  })
+}
+
+for (const [method, totals] of [
+  [
+    'cycleEnergyEquipment',
+    {
+      'solar-combiner': 20,
+      'compact-substation': 20,
+      'battery-container': 20,
+      'storage-converter': 20,
+      'dc-charger': 20,
+    },
+  ],
+  ['cycleEnergyStations', { 'scene-json': 12 }],
+] as const) {
+  const label = method === 'cycleEnergyEquipment' ? 'energy-equipment' : 'energy-stations'
+  test(
+    'v0.4 releases GPU resources after repeated ' + label + ' renders',
+    async ({ page }, testInfo) => {
+      test.setTimeout(180_000)
+      await page.goto('/qa/release-audit.html')
+      await page.waitForFunction(() => Boolean(window.industrial3dReleaseAudit))
+      const result = await page.evaluate((name) => window.industrial3dReleaseAudit[name](), method)
+      await attachEvidence(testInfo, label + '-lifecycle', result)
+      expect(result.totals).toEqual(totals)
+      expect(result.final).toEqual(result.baseline)
+      expect(result.afterSentinelDisposal).toEqual(result.rendererBaseline)
+    },
+  )
+}

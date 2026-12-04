@@ -2,6 +2,20 @@
 
 Release headings identify local candidate versions. Formal acceptance is recorded in the [release reports](docs/releases/README.md).
 
+## 0.4.0-rc.1
+
+- Prepared a local candidate with six model assessments and an independent browser check of all three energy station examples.
+
+## 0.4.0-alpha.2
+
+- Added a solar DC combiner box, compact substation, battery storage container, storage power converter and DC fast charger.
+- Added portable photovoltaic, storage and charging station scene files and Model Lab presets for all three.
+
+## 0.4.0-alpha.1
+
+- Added a procedural solar string inverter with rear mounting rails, a heat sink and configurable DC input pairs.
+- Added a rooftop PV installation scene that mounts the inverter and a 40-module array using the public scene API.
+
 ## 0.3.0-rc.1
 
 - Added `IndustrialScene.captureConfig()` to save edited model transforms and mount offsets as reloadable scene JSON.

@@ -25,6 +25,7 @@ import {
   Warehouse,
   Route,
   X,
+  Zap,
 } from '@lucide/vue'
 import {
   createModelRegistry,
@@ -38,6 +39,7 @@ import {
   type SolarArrayModel,
 } from '@industrial3d/core'
 import {
+  energyStationGenerator,
   industrialParkGenerator,
   logisticsCampusGenerator,
   rooftopHeatmapGenerator,
@@ -81,6 +83,7 @@ const registry = createModelRegistry()
   .register(logisticsCampusGenerator)
   .register(rooftopHeatmapGenerator)
   .register(serviceYardGenerator)
+  .register(energyStationGenerator)
 const host = ref<HTMLElement>()
 const dialog = ref<HTMLDialogElement>()
 const fileInput = ref<HTMLInputElement>()
@@ -148,6 +151,13 @@ const icons = {
   tree: TreeDeciduous,
   'solar-panel': Sun,
   'solar-array': Layers3,
+  'solar-inverter': Zap,
+  'solar-combiner': Zap,
+  'compact-substation': Building2,
+  'battery-container': Box,
+  'storage-converter': Zap,
+  'dc-charger': Zap,
+  'energy-station': Box,
   'industrial-park': Box,
   'logistics-campus': Box,
   'service-yard': Box,

@@ -1,0 +1,390 @@
+{
+  "candidate": {
+    "version": "0.4.0-alpha.2",
+    "baseCommit": "3df0708",
+    "sha256": "F2D1F227889643FEB1573A728CCFD7714607948FECFF0964593FD5B49090A3BF"
+  },
+  "browser": 11,
+  "visual": 68,
+  "stations": [
+    {
+      "path": "examples/scenes/photovoltaic-station.json",
+      "sha256": "921929C089C9F2B3F532CC2AA1937EA1866BDC9FEFB9DA63D0655162DC7BF530",
+      "referencePngSha256": "762EA790F09DD4D6CCB6A3E8AE2D4D68282BD1E019052533C583BB8ED36D5245",
+      "models": 11
+    },
+    {
+      "path": "examples/scenes/storage-station.json",
+      "sha256": "7E1EEF67228453E34B067BD2B92F5CA5E6F58B33B7166B066BBFF01E05B9965B",
+      "referencePngSha256": "192F7C6F799F1F1C470F8CA06C35FB609B7AD89C74F46EC35FCF8538CD7AF136",
+      "models": 10
+    },
+    {
+      "path": "examples/scenes/charging-station.json",
+      "sha256": "EE1DEEBF03B71BFA0DF16E8DC35A4BCA0CDC9EA052F9597652226673A89FCEC1",
+      "referencePngSha256": "7C165ED54428EABD00CD3E69C078B1C7B21E48DF5AE25AA34471D03A3DF1AA9E",
+      "models": 14
+    }
+  ],
+  "hardware": {
+    "startTime": "2026-12-04T06:01:32.958Z",
+    "duration": 45942,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "driverVersion": "32.0.16.1088",
+    "measurements": {
+      "solar-inverter.json": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 9,
+        "triangles": 958,
+        "geometries": 5,
+        "textures": 4,
+        "milliseconds": 0.10000002384185791,
+        "frames": 120,
+        "fps": 120.16823552687259,
+        "frameTimeMs": {
+          "mean": 8.32166666686535,
+          "p95": 8.5,
+          "max": 8.700000047683716
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 2.5,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "solar-inverter"
+      },
+      "solar-inverter-lifecycle-100.json": {
+        "totals": {
+          "solar-inverter": 100
+        },
+        "totalGenerationMs": 26.6999990940094,
+        "rendererBaseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "baseline": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "peak": {
+          "geometries": 3,
+          "textures": 2
+        },
+        "final": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "afterSentinelDisposal": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "width": 640,
+        "height": 360
+      },
+      "solar-combiner.json": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 8,
+        "triangles": 338,
+        "geometries": 4,
+        "textures": 4,
+        "milliseconds": 0.2999999523162842,
+        "frames": 120,
+        "fps": 120.09607685575799,
+        "frameTimeMs": {
+          "mean": 8.32666666706403,
+          "p95": 8.599999904632568,
+          "max": 9.100000023841858
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 1.2999999523162842,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "solar-combiner"
+      },
+      "compact-substation.json": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 9,
+        "triangles": 794,
+        "geometries": 3,
+        "textures": 4,
+        "milliseconds": 0.3999999761581421,
+        "frames": 120,
+        "fps": 120.18027040560841,
+        "frameTimeMs": {
+          "mean": 8.320833333333333,
+          "p95": 8.5,
+          "max": 8.899999976158142
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 1.4000000953674316,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "compact-substation"
+      },
+      "battery-container.json": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 8,
+        "triangles": 1214,
+        "geometries": 3,
+        "textures": 4,
+        "milliseconds": 0.10000002384185791,
+        "frames": 120,
+        "fps": 120.18027040560841,
+        "frameTimeMs": {
+          "mean": 8.320833333333333,
+          "p95": 8.5,
+          "max": 8.700000047683716
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 1.5,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "battery-container"
+      },
+      "storage-converter.json": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 8,
+        "triangles": 626,
+        "geometries": 3,
+        "textures": 4,
+        "milliseconds": 0.3999999761581421,
+        "frames": 120,
+        "fps": 120.0600300150075,
+        "frameTimeMs": {
+          "mean": 8.329166666666667,
+          "p95": 8.5,
+          "max": 8.700000047683716
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 1.1999999284744263,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "storage-converter"
+      },
+      "dc-charger.json": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 10,
+        "triangles": 1150,
+        "geometries": 5,
+        "textures": 4,
+        "milliseconds": 0.30000007152557373,
+        "frames": 120,
+        "fps": 120.15620305824622,
+        "frameTimeMs": {
+          "mean": 8.322500000397364,
+          "p95": 8.600000023841858,
+          "max": 9
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 2.600000023841858,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "dc-charger"
+      },
+      "photovoltaic-station.json": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 67,
+        "triangles": 40822,
+        "geometries": 8,
+        "textures": 6,
+        "milliseconds": 0.5,
+        "frames": 120,
+        "fps": 120.15620307258861,
+        "frameTimeMs": {
+          "mean": 8.322499999403954,
+          "p95": 8.699999928474426,
+          "max": 8.899999976158142
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 14.100000023841858,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "station": "photovoltaic-station",
+        "counts": {
+          "factory": 1,
+          "solar-array": 3,
+          "solar-inverter": 1,
+          "solar-combiner": 1,
+          "compact-substation": 1,
+          "road": 1,
+          "fence": 2,
+          "guardhouse": 1
+        },
+        "modules": 152
+      },
+      "storage-station.json": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 52,
+        "triangles": 11822,
+        "geometries": 5,
+        "textures": 5,
+        "milliseconds": 0.7000000476837158,
+        "frames": 120,
+        "fps": 120.09607685575799,
+        "frameTimeMs": {
+          "mean": 8.32666666706403,
+          "p95": 8.700000047683716,
+          "max": 9.699999928474426
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 5.700000047683716,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "station": "storage-station",
+        "counts": {
+          "battery-container": 2,
+          "storage-converter": 2,
+          "compact-substation": 1,
+          "fence": 4,
+          "road": 1
+        },
+        "modules": 0
+      },
+      "charging-station.json": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 78,
+        "triangles": 12370,
+        "geometries": 24,
+        "textures": 5,
+        "milliseconds": 0.7999999523162842,
+        "frames": 120,
+        "fps": 120.12012012012012,
+        "frameTimeMs": {
+          "mean": 8.325,
+          "p95": 8.799999952316284,
+          "max": 9.099999904632568
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 10.800000071525574,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "station": "charging-station",
+        "counts": {
+          "parking-canopy": 1,
+          "dc-charger": 6,
+          "road": 3,
+          "compact-substation": 1,
+          "fence": 1,
+          "tree": 2
+        },
+        "modules": 0
+      },
+      "energy-equipment-lifecycle.json": {
+        "totals": {
+          "solar-combiner": 20,
+          "compact-substation": 20,
+          "battery-container": 20,
+          "storage-converter": 20,
+          "dc-charger": 20
+        },
+        "totalGenerationMs": 20.99999976158142,
+        "rendererBaseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "baseline": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "peak": {
+          "geometries": 3,
+          "textures": 2
+        },
+        "final": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "afterSentinelDisposal": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "width": 640,
+        "height": 360
+      },
+      "energy-stations-lifecycle.json": {
+        "totals": {
+          "scene-json": 12
+        },
+        "totalGenerationMs": 41.89999973773956,
+        "rendererBaseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "baseline": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "peak": {
+          "geometries": 22,
+          "textures": 3
+        },
+        "final": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "afterSentinelDisposal": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "width": 640,
+        "height": 360
+      }
+    }
+  }
+}

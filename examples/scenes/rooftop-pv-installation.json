@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "rooftop-pv-installation",
+  "models": [
+    {
+      "model": {
+        "version": 1,
+        "type": "factory",
+        "id": "pv-building",
+        "parameters": {
+          "length": 16,
+          "width": 12,
+          "height": 4.4,
+          "roofType": "flat",
+          "windows": false,
+          "doorWidth": 3.5,
+          "doorHeight": 3.1
+        }
+      }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "solar-array",
+        "id": "pv-roof-array",
+        "parameters": { "rows": 4, "columns": 10, "tilt": 16 }
+      },
+      "mount": { "type": "solar-roof", "parentId": "pv-building", "margin": 0.45 }
+    },
+    {
+      "model": { "version": 1, "type": "solar-inverter", "id": "pv-inverter", "parameters": {} },
+      "transform": { "position": [3.75, 1.5, 0.0315] },
+      "mount": {
+        "type": "anchor",
+        "parentId": "pv-building",
+        "targetAnchor": "frontDoor",
+        "sourceAnchor": "mounting"
+      }
+    }
+  ]
+}

@@ -264,6 +264,7 @@ export const industrialParkGenerator: ModelGenerator = {
 
 export { createLogisticsCampus, logisticsCampusGenerator } from './logistics-campus.js'
 export { createServiceYard, serviceYardGenerator } from './service-yard.js'
+export { createEnergyStation, energyStationGenerator } from './energy-station.js'
 
 export {
   createRooftopHeatmap,

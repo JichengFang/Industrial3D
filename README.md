@@ -59,6 +59,12 @@ factory.dispose()
 | Industrial factory    | Flat and gable roofs, facade bays, windows, loading door and standing seams | [Overall](apps/docs/public/models/factory.png) · [Detail](apps/docs/public/models/factory-detail.png) |
 | Solar module          | Aluminum frame, procedural cell layout, tilt and optional stand             | [Module](apps/docs/public/models/solar-panel.png)                                                     |
 | Solar array           | Instanced rows and columns, stable IDs, picking and runtime tinting         | [Array](apps/docs/public/models/solar-array.png)                                                      |
+| Solar string inverter | Wall mount, heat sink and configurable underside connectors                 | [Inverter](apps/docs/public/models/solar-inverter.png)                                                |
+| Solar DC combiner box | Hinged cabinet, rear mounting rails and configurable cable glands           | [Combiner](apps/docs/public/models/solar-combiner.png)                                                |
+| Compact substation    | Three service compartments and louvered transformer doors                   | [Substation](apps/docs/public/models/compact-substation.png)                                          |
+| Battery container     | Rack access doors, corner fittings and an end cooling module                | [Battery container](apps/docs/public/models/battery-container.png)                                    |
+| Storage converter     | Multi-bay cabinets with a display and separate intake and exhaust grilles   | [Converter](apps/docs/public/models/storage-converter.png)                                            |
+| DC fast charger       | Display and single or dual holstered cables                                 | [Charger](apps/docs/public/models/dc-charger.png)                                                     |
 | Industrial solar park | Original example showing roof mounting, roads and landscape                 | [Park](apps/docs/public/models/industrial-park.png)                                                   |
 | Office building       | Curtain-wall bays, lobby canopy and roof equipment                          | [Office](apps/docs/public/models/office.png)                                                          |
 | Loading warehouse     | Numbered dock bays, door seals and optional canopy                          | [Warehouse](apps/docs/public/models/warehouse.png)                                                    |
@@ -73,6 +79,10 @@ Generators return `object3D`, `config`, model-local `bounds` and `anchors`, and 
 Use [Scene JSON](apps/docs/guide/scenes.md) to compose registered models, align named anchors and mount solar arrays on flat factory roofs. Try the [rooftop workshop scene](examples/scenes/rooftop-workshop.json) in Model Lab.
 
 Save the current model transforms and mount offsets with `JSON.stringify(scene.captureConfig())`, then reload the result with `createScene`.
+
+The [rooftop PV installation](examples/scenes/rooftop-pv-installation.json) mounts a string inverter to the factory facade and a 40-module array to the roof.
+
+The [energy station examples](apps/docs/guide/energy-stations.md) contain standalone scene JSON for photovoltaic generation, battery storage and EV charging. All three use the built-in registry.
 
 Run `pnpm render:scenes .cache/scene-renders examples/scenes/pressure-campus.json` to render the 20-building pressure example to PNG. Pass multiple scene files to render them in one batch. [Batch rendering guide](apps/docs/guide/scenes.md#batch-rendering)
 

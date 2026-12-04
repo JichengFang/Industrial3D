@@ -1,10 +1,19 @@
 import { ModelRegistry } from './model.js'
+import { batteryContainerParameters, generateBatteryContainer } from './models/battery-container.js'
+import {
+  compactSubstationParameters,
+  generateCompactSubstation,
+} from './models/compact-substation.js'
+import { dcChargerParameters, generateDcCharger } from './models/dc-charger.js'
 import { factoryParameters, generateFactory } from './models/factory.js'
 import { fenceParameters, generateFence } from './models/fence.js'
 import { generateGuardhouse, guardhouseParameters } from './models/guardhouse.js'
 import { generateOffice, officeParameters } from './models/office.js'
 import { generateParkingCanopy, parkingCanopyParameters } from './models/parking-canopy.js'
 import { generateRoad, roadParameters } from './models/road.js'
+import { generateSolarCombiner, solarCombinerParameters } from './models/solar-combiner.js'
+import { generateSolarInverter, solarInverterParameters } from './models/solar-inverter.js'
+import { generateStorageConverter, storageConverterParameters } from './models/storage-converter.js'
 import { generateTree, treeParameters } from './models/tree.js'
 import { generateWarehouse, warehouseParameters } from './models/warehouse.js'
 import {
@@ -54,6 +63,21 @@ export type {
   SolarArrayOptions,
   SolarPanelOptions,
 } from './models/solar.js'
+export { createSolarInverter, solarInverterParameters } from './models/solar-inverter.js'
+export type { SolarInverterOptions } from './models/solar-inverter.js'
+export { createSolarCombiner, solarCombinerParameters } from './models/solar-combiner.js'
+export type { SolarCombinerOptions } from './models/solar-combiner.js'
+export {
+  createCompactSubstation,
+  compactSubstationParameters,
+} from './models/compact-substation.js'
+export type { CompactSubstationOptions } from './models/compact-substation.js'
+export { createBatteryContainer, batteryContainerParameters } from './models/battery-container.js'
+export type { BatteryContainerOptions } from './models/battery-container.js'
+export { createStorageConverter, storageConverterParameters } from './models/storage-converter.js'
+export type { StorageConverterOptions } from './models/storage-converter.js'
+export { createDcCharger, dcChargerParameters } from './models/dc-charger.js'
+export type { DcChargerOptions } from './models/dc-charger.js'
 export { createOffice, officeParameters } from './models/office.js'
 export type { OfficeOptions } from './models/office.js'
 export { createWarehouse, warehouseParameters } from './models/warehouse.js'
@@ -85,5 +109,23 @@ export function createModelRegistry(): ModelRegistry {
     { type: 'tree', parameters: treeParameters, create: generateTree },
     { type: 'solar-panel', parameters: solarPanelParameters, create: generateSolarPanel },
     { type: 'solar-array', parameters: solarArrayParameters, create: generateSolarArray },
+    { type: 'solar-inverter', parameters: solarInverterParameters, create: generateSolarInverter },
+    { type: 'solar-combiner', parameters: solarCombinerParameters, create: generateSolarCombiner },
+    {
+      type: 'compact-substation',
+      parameters: compactSubstationParameters,
+      create: generateCompactSubstation,
+    },
+    {
+      type: 'battery-container',
+      parameters: batteryContainerParameters,
+      create: generateBatteryContainer,
+    },
+    {
+      type: 'storage-converter',
+      parameters: storageConverterParameters,
+      create: generateStorageConverter,
+    },
+    { type: 'dc-charger', parameters: dcChargerParameters, create: generateDcCharger },
   ])
 }

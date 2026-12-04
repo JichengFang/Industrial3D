@@ -68,6 +68,13 @@ const fitByBounds = new Set([
   'warehouse',
   'guardhouse',
   'parking-canopy',
+  'solar-inverter',
+  'solar-combiner',
+  'compact-substation',
+  'battery-container',
+  'storage-converter',
+  'dc-charger',
+  'energy-station',
   'road',
   'fence',
   'tree',
@@ -275,7 +282,8 @@ export function createViewer(
             ? new Vector3(1, 1.52, 1.24)
             : new Vector3(
                 1.45,
-                isSite(model.config.type) || model.config.type === 'scene-json'
+                isSite(model.config.type) ||
+                  ['scene-json', 'energy-station'].includes(model.config.type)
                   ? 1.48
                   : model.config.type === 'solar-array'
                     ? 1.45
@@ -306,6 +314,26 @@ export function createViewer(
           break
         case 'fence':
           direction.set(0.44, 0.19, 1)
+          break
+        case 'solar-inverter':
+          center.y -= size.y * 0.06
+          direction.set(0.58, 0.09, -1)
+          detailDistance = length * 1.88
+          break
+        case 'solar-combiner':
+          center.y -= size.y * 0.06
+          direction.set(0.6, 0.1, 1)
+          detailDistance = length * 2.02
+          break
+        case 'compact-substation':
+        case 'storage-converter':
+        case 'dc-charger':
+          direction.set(0.42, 0.23, 1)
+          detailDistance = boundsDistance(bounds, center, direction.normalize(), camera) * 0.83
+          break
+        case 'battery-container':
+          direction.set(1.25, 0.37, 1)
+          detailDistance = boundsDistance(bounds, center, direction.normalize(), camera) * 0.83
           break
         default:
           if (!useBoundsFit) center.y -= size.y * 0.14

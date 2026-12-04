@@ -1,5 +1,8 @@
 import {
   buildModel,
+  createBatteryContainer,
+  createCompactSubstation,
+  createDcCharger,
   createFactory,
   createFence,
   createGuardhouse,
@@ -9,7 +12,10 @@ import {
   createRoad,
   createScene,
   createSolarArray,
+  createSolarCombiner,
+  createSolarInverter,
   createSolarPanel,
+  createStorageConverter,
   createTree,
   createWarehouse,
   type Model,
@@ -27,6 +33,9 @@ import {
 } from 'three'
 import { createViewer, presets } from '../src/viewer'
 import pressureCampus from '../../../examples/scenes/pressure-campus.json' with { type: 'json' }
+import photovoltaicStation from '../../../examples/scenes/photovoltaic-station.json' with { type: 'json' }
+import storageStation from '../../../examples/scenes/storage-station.json' with { type: 'json' }
+import chargingStation from '../../../examples/scenes/charging-station.json' with { type: 'json' }
 import { scenePreview } from './scene-preview'
 
 async function measureModel<T extends Model>(create: () => T) {
@@ -79,6 +88,12 @@ async function measureArray() {
 const siteScenarios = {
   factory: () => createFactory(),
   'solar-panel': () => createSolarPanel(),
+  'solar-inverter': () => createSolarInverter(),
+  'solar-combiner': () => createSolarCombiner(),
+  'compact-substation': () => createCompactSubstation(),
+  'battery-container': () => createBatteryContainer(),
+  'storage-converter': () => createStorageConverter(),
+  'dc-charger': () => createDcCharger(),
   office: () => createOffice(),
   warehouse: () => createWarehouse(),
   road: () => createRoad(),
@@ -103,6 +118,27 @@ const siteScenarios = {
 async function measureSite(scenario: keyof typeof siteScenarios) {
   const { model, ...result } = await measureModel(siteScenarios[scenario])
   return { ...result, type: model.config.type }
+}
+
+const energyStations = {
+  'photovoltaic-station': photovoltaicStation,
+  'storage-station': storageStation,
+  'charging-station': chargingStation,
+}
+
+async function measureEnergyStation(station: keyof typeof energyStations) {
+  const counts: Record<string, number> = {}
+  let modules = 0
+  const { model, ...result } = await measureModel(() => {
+    const scene = createScene(energyStations[station], createModelRegistry())
+    for (const { model: config } of scene.config.models) {
+      counts[config.type] = (counts[config.type] ?? 0) + 1
+      const device = scene.getModel(config.id)
+      if (device && 'panelCount' in device) modules += Number(device.panelCount)
+    }
+    return scenePreview(scene)
+  })
+  return { ...result, station: model.config.id, counts, modules }
 }
 
 const createMountedWorkshop = () => createServiceYard({ rooftopWorkshop: true }, 'v03-workshop')
@@ -261,6 +297,10 @@ declare global {
       cycleSiteModels: () => ReturnType<typeof cycleModels>
       cycleMountedWorkshop: () => ReturnType<typeof cycleModels>
       cyclePressureCampus: () => ReturnType<typeof cycleModels>
+      cycleSolarInverters: () => ReturnType<typeof cycleModels>
+      measureEnergyStation: typeof measureEnergyStation
+      cycleEnergyEquipment: () => ReturnType<typeof cycleModels>
+      cycleEnergyStations: () => ReturnType<typeof cycleModels>
     }
   }
 }
@@ -274,4 +314,22 @@ window.industrial3dReleaseAudit = {
   cycleSiteModels: () => cycleModels(siteModels),
   cycleMountedWorkshop: () => cycleModels([createMountedWorkshop]),
   cyclePressureCampus: () => cycleModels([() => scenePreview(createPressureCampus())], 10, 8),
+  cycleSolarInverters: () =>
+    cycleModels([(cycle) => createSolarInverter({ dcInputs: 2 + (cycle % 7) })]),
+  measureEnergyStation,
+  cycleEnergyEquipment: () =>
+    cycleModels([
+      () => createSolarCombiner(),
+      () => createCompactSubstation(),
+      () => createBatteryContainer(),
+      () => createStorageConverter(),
+      (cycle) => createDcCharger({ connectors: cycle % 2 === 0 ? 'single' : 'dual' }),
+    ]),
+  cycleEnergyStations: () =>
+    cycleModels(
+      Object.values(energyStations).map(
+        (source) => () => scenePreview(createScene(source, createModelRegistry())),
+      ),
+      12,
+    ),
 }

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import {
+  batteryContainerParameters,
+  compactSubstationParameters,
+  dcChargerParameters,
   factoryParameters,
   fenceParameters,
   guardhouseParameters,
@@ -10,7 +13,10 @@ import {
   treeParameters,
   warehouseParameters,
   solarArrayParameters,
+  solarCombinerParameters,
+  solarInverterParameters,
   solarPanelParameters,
+  storageConverterParameters,
   type Parameter,
 } from '../../../packages/core/src/index'
 
@@ -25,6 +31,12 @@ const schemas = {
   tree: treeParameters,
   'solar-panel': solarPanelParameters,
   'solar-array': solarArrayParameters,
+  'solar-inverter': solarInverterParameters,
+  'solar-combiner': solarCombinerParameters,
+  'compact-substation': compactSubstationParameters,
+  'battery-container': batteryContainerParameters,
+  'storage-converter': storageConverterParameters,
+  'dc-charger': dcChargerParameters,
 }
 const props = defineProps<{ model: keyof typeof schemas }>()
 const parameters = computed(() => Object.entries(schemas[props.model]))

@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "id": "charging-station",
+  "models": [
+    {
+      "model": {
+        "version": 1,
+        "type": "parking-canopy",
+        "id": "covered-bays",
+        "parameters": {
+          "bays": 3,
+          "bayWidth": 3.1,
+          "depth": 4.8,
+          "clearance": 2.55,
+          "roofColor": "#647d7a"
+        }
+      },
+      "transform": { "position": [-4.6, 0, -1.8] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "dc-charger",
+        "id": "covered-west",
+        "parameters": { "connectors": "single" }
+      },
+      "transform": { "position": [0, 0, -1.5] },
+      "mount": { "type": "anchor", "parentId": "covered-bays", "targetAnchor": "bay/0" }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "dc-charger",
+        "id": "covered-center",
+        "parameters": { "connectors": "single" }
+      },
+      "transform": { "position": [0, 0, -1.5] },
+      "mount": { "type": "anchor", "parentId": "covered-bays", "targetAnchor": "bay/1" }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "dc-charger",
+        "id": "covered-east",
+        "parameters": { "connectors": "single" }
+      },
+      "transform": { "position": [0, 0, -1.5] },
+      "mount": { "type": "anchor", "parentId": "covered-bays", "targetAnchor": "bay/2" }
+    },
+    {
+      "model": { "version": 1, "type": "dc-charger", "id": "open-west", "parameters": {} },
+      "transform": { "position": [2.7, 0, -3.3] }
+    },
+    {
+      "model": { "version": 1, "type": "dc-charger", "id": "open-center", "parameters": {} },
+      "transform": { "position": [5.8, 0, -3.3] }
+    },
+    {
+      "model": { "version": 1, "type": "dc-charger", "id": "open-east", "parameters": {} },
+      "transform": { "position": [8.9, 0, -3.3] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "road",
+        "id": "covered-bay-apron",
+        "parameters": {
+          "length": 12,
+          "lanes": 3,
+          "laneWidth": 3.1,
+          "shoulderWidth": 0,
+          "sidewalk": false,
+          "crossing": false,
+          "surfaceColor": "#5b6261"
+        }
+      },
+      "transform": { "position": [-4.6, 0, -0.51], "rotation": [0, 90, 0], "scale": [0.56, 1, 1] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "road",
+        "id": "open-bay-apron",
+        "parameters": {
+          "length": 12,
+          "lanes": 3,
+          "laneWidth": 3.1,
+          "shoulderWidth": 0,
+          "sidewalk": false,
+          "crossing": false,
+          "surfaceColor": "#5b6261"
+        }
+      },
+      "transform": { "position": [5.8, 0, -0.51], "rotation": [0, 90, 0], "scale": [0.56, 1, 1] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "compact-substation",
+        "id": "charging-substation",
+        "parameters": { "length": 3.8, "height": 2.2, "depth": 1.85 }
+      },
+      "transform": { "position": [9.2, 0, -6.8] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "fence",
+        "id": "charging-rear-boundary",
+        "parameters": { "length": 23, "height": 1.6, "gate": false }
+      },
+      "transform": { "position": [0.3, 0, -8.6] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "road",
+        "id": "charging-access-lanes",
+        "parameters": {
+          "length": 24,
+          "lanes": 2,
+          "laneWidth": 3.15,
+          "shoulderWidth": 0.25,
+          "sidewalk": false,
+          "crossing": false
+        }
+      },
+      "transform": { "position": [0, 0, 6.25] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "charging-verge-west",
+        "parameters": { "height": 3.2, "crownWidth": 2.0, "seed": 7 }
+      },
+      "transform": { "position": [-9.3, 0, -6.4] }
+    },
+    {
+      "model": {
+        "version": 1,
+        "type": "tree",
+        "id": "charging-verge-center",
+        "parameters": { "height": 3.5, "crownWidth": 2.1, "seed": 18 }
+      },
+      "transform": { "position": [-0.6, 0, -6.4] }
+    }
+  ]
+}

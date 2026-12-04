@@ -1,0 +1,120 @@
+{
+  "six-inlet-combiner": {
+    "version": 1,
+    "type": "solar-combiner",
+    "id": "six-inlet-combiner",
+    "parameters": {
+      "width": 0.56,
+      "height": 0.71,
+      "depth": 0.24,
+      "stringInputs": 6,
+      "doorColor": "#b3bbb0"
+    }
+  },
+  "wide-combiner": {
+    "version": 1,
+    "type": "solar-combiner",
+    "id": "wide-combiner",
+    "parameters": {
+      "width": 0.81,
+      "height": 0.8,
+      "depth": 0.29,
+      "stringInputs": 12,
+      "doorColor": "#c6c1ae"
+    }
+  },
+  "three-compartment-substation": {
+    "version": 1,
+    "type": "compact-substation",
+    "id": "three-compartment-substation",
+    "parameters": {
+      "length": 4.8,
+      "depth": 2.45,
+      "height": 2.5,
+      "housingColor": "#b6b6a8"
+    }
+  },
+  "wide-substation": {
+    "version": 1,
+    "type": "compact-substation",
+    "id": "wide-substation",
+    "parameters": {
+      "length": 6.2,
+      "depth": 2.8,
+      "height": 2.7,
+      "housingColor": "#aebbb0"
+    }
+  },
+  "four-door-container": {
+    "version": 1,
+    "type": "battery-container",
+    "id": "four-door-container",
+    "parameters": {
+      "length": 6.06,
+      "depth": 2.44,
+      "height": 2.89,
+      "rackDoors": 4,
+      "doorColor": "#c1c9bd"
+    }
+  },
+  "six-door-container": {
+    "version": 1,
+    "type": "battery-container",
+    "id": "six-door-container",
+    "parameters": {
+      "length": 8.1,
+      "depth": 2.65,
+      "height": 3.1,
+      "rackDoors": 6,
+      "doorColor": "#b4c0c2"
+    }
+  },
+  "three-bay-converter": {
+    "version": 1,
+    "type": "storage-converter",
+    "id": "three-bay-converter",
+    "parameters": {
+      "bays": 3,
+      "bayWidth": 0.66,
+      "depth": 0.94,
+      "height": 2.12,
+      "doorColor": "#a6b3b2"
+    }
+  },
+  "two-bay-converter": {
+    "version": 1,
+    "type": "storage-converter",
+    "id": "two-bay-converter",
+    "parameters": {
+      "bays": 2,
+      "bayWidth": 0.75,
+      "depth": 0.85,
+      "height": 1.9,
+      "doorColor": "#bebdaf"
+    }
+  },
+  "dual-charger": {
+    "version": 1,
+    "type": "dc-charger",
+    "id": "dual-charger",
+    "parameters": {
+      "width": 0.65,
+      "depth": 0.43,
+      "height": 1.95,
+      "connectors": "dual",
+      "accentColor": "#648681"
+    }
+  },
+  "single-charger": {
+    "version": 1,
+    "type": "dc-charger",
+    "id": "single-charger",
+    "parameters": {
+      "width": 0.48,
+      "depth": 0.36,
+      "height": 1.68,
+      "connectors": "single",
+      "accentColor": "#72846a"
+    }
+  }
+}

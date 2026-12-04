@@ -4,6 +4,7 @@
 import serviceYardUrl from '../../../examples/scenes/service-yard.json?url'
 import rooftopWorkshopUrl from '../../../examples/scenes/rooftop-workshop.json?url'
 import pressureCampusUrl from '../../../examples/scenes/pressure-campus.json?url'
+import pvInstallationUrl from '../../../examples/scenes/rooftop-pv-installation.json?url'
 </script>
 
 A scene file uses envelope version `1` and carries an ordered list of named models. Each entry embeds a versioned model configuration and can include a transform and a mount. The scene origin is `[0, 0, 0]`, with +Y up and the XZ plane at grade.
@@ -63,6 +64,14 @@ The Equipment service yard in Model Lab loads six models from <a :href="serviceY
 The Rooftop workshop preset loads a <a :href="rooftopWorkshopUrl" download="rooftop-workshop.json">standalone scene JSON file</a> with a 70-module array mounted to the workshop and two trees positioned relative to the road endpoints.
 
 ![Rooftop workshop with solar modules on the flat deck and trees beside the road](/models/rooftop-workshop.png)
+
+## Rooftop PV installation
+
+The <a :href="pvInstallationUrl" download="rooftop-pv-installation.json">roof installation scene</a> places 40 modules on a factory roof and a [string inverter](../models/solar-inverter.md) on the wall beside the loading door. Its `anchor` mount aligns the inverter's rear `mounting` point to the facade using a parent-local offset. Load the JSON through `createScene` in the example above or batch render it using the command below.
+
+![Roof installation with a wall-mounted string inverter beside the factory door](/models/rooftop-pv-installation.png)
+
+The [energy station examples](energy-stations.md) extend this layout into a photovoltaic station and provide separate storage and charging stations.
 
 ## Batch rendering
 

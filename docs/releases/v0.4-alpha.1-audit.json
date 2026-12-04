@@ -1,0 +1,74 @@
+{
+  "candidate": {
+    "version": "0.4.0-alpha.1",
+    "baseCommit": "3df0708",
+    "sha256": "79F4B158E10ADF962D89453D3AABFFC81B3BCDACED6523574395CDD13231D95E"
+  },
+  "browser": 10,
+  "visual": 45,
+  "hardware": {
+    "startTime": "2026-12-04T05:42:39.814Z",
+    "duration": 30929.057,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "driverVersion": "32.0.16.1088",
+    "measurements": {
+      "solar-inverter.json": {
+        "browser": "149.0.7827.55",
+        "os": "10.0.26300",
+        "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+        "ramGiB": 31.15,
+        "calls": 9,
+        "triangles": 958,
+        "geometries": 5,
+        "textures": 4,
+        "milliseconds": 0.20000004768371582,
+        "frames": 120,
+        "fps": 120.10809728469262,
+        "frameTimeMs": {
+          "mean": 8.325833333532016,
+          "p95": 8.5,
+          "max": 8.700000047683716
+        },
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "generationMs": 2.399999976158142,
+        "threeRevision": "187",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1,
+        "antialias": true,
+        "type": "solar-inverter"
+      },
+      "solar-inverter-lifecycle-100.json": {
+        "totals": {
+          "solar-inverter": 100
+        },
+        "totalGenerationMs": 28.999999284744263,
+        "rendererBaseline": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "baseline": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "peak": {
+          "geometries": 3,
+          "textures": 2
+        },
+        "final": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "afterSentinelDisposal": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "width": 640,
+        "height": 360
+      }
+    }
+  }
+}

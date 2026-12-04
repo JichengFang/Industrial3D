@@ -9,6 +9,7 @@ import {
   type treeParameters,
   type warehouseParameters,
   type solarArrayParameters,
+  type solarInverterParameters,
   type solarPanelParameters,
   type Parameter,
   type ParameterSchema,
@@ -196,6 +197,28 @@ export const modelNamesZh: Record<string, { name: string; description: string }>
     description: '带边框和可调支架的光伏组件，采用程序化电池片纹理。',
   },
   'solar-array': { name: '光伏阵列', description: '采用实例化渲染的规则阵列，可对单块组件着色。' },
+  'solar-inverter': {
+    name: '光伏组串逆变器',
+    description: '带背部散热片和底部接线端子的壁挂逆变器。',
+  },
+  'solar-combiner': { name: '光伏直流汇流箱', description: '带检修门和底部电缆格兰的壁挂箱体。' },
+  'compact-substation': {
+    name: '箱式变电站',
+    description: '混凝土基座上的三分舱箱体，变压器舱使用百叶通风。',
+  },
+  'battery-container': {
+    name: '储能电池舱',
+    description: '底架支撑的储能舱，带电池架检修门和端部冷却模块。',
+  },
+  'storage-converter': {
+    name: '储能变流器',
+    description: '具有操作面板和百叶风道的多柜位变流器。',
+  },
+  'dc-charger': { name: '直流充电桩', description: '带显示屏、充电枪座和盘挂电缆的落地式充电桩。' },
+  'energy-station': {
+    name: '能源场站示例',
+    description: '从独立 JSON 加载光伏电站、储能电站和充电站。',
+  },
   'industrial-park': {
     name: '工业光伏园区',
     description: '包含三座厂房、屋顶光伏阵列与园区道路的虚构场景。',
@@ -212,6 +235,21 @@ export const exampleNamesZh: Record<string, string> = {
   'standard-rooftop': '标准屋顶阵列',
   'landscape-rows': '横向组件阵列',
   'large-array': '万块组件阵列',
+  'six-input-inverter': '六路输入逆变器',
+  'compact-inverter': '紧凑型逆变器',
+  'six-inlet-combiner': '六路汇流箱',
+  'wide-combiner': '加宽十二路汇流箱',
+  'three-compartment-substation': '三分舱箱式变电站',
+  'wide-substation': '加宽箱式变电站',
+  'four-door-container': '四门储能舱',
+  'six-door-container': '六门储能舱',
+  'three-bay-converter': '三柜位变流器',
+  'two-bay-converter': '双柜位变流器',
+  'dual-charger': '双枪充电桩',
+  'single-charger': '紧凑型单枪充电桩',
+  'photovoltaic-station': '光伏电站',
+  'storage-station': '储能电站',
+  'charging-station': '充电站',
   'commissioned-site': '带屋顶光伏的园区',
   'bare-site': '未安装光伏的园区',
   'campus-office': '园区办公楼',
@@ -236,6 +274,7 @@ export const exampleNamesZh: Record<string, string> = {
 
 export const groupsZh: Record<string, string> = {
   Architecture: '建筑',
+  Connectors: '接线端子',
   Energy: '能源',
   Examples: '场景示例',
   Dimensions: '尺寸',
@@ -256,6 +295,11 @@ export const groupsZh: Record<string, string> = {
 }
 
 export const optionsZh: Record<string, string> = {
+  single: '单枪',
+  dual: '双枪',
+  photovoltaic: '光伏电站',
+  storage: '储能电站',
+  charging: '充电站',
   flat: '平屋顶',
   gable: '双坡屋顶',
   portrait: '竖向',
@@ -381,6 +425,15 @@ const treeFields = {
   trunkColor: ['树皮颜色', '树干表面的基础颜色。'],
   seed: ['随机种子', '用于生成可复现的树冠位置与色差。'],
 } satisfies Record<keyof typeof treeParameters, FieldCopy>
+
+const inverterFields = {
+  width: ['机身宽度', '外壳沿 X 轴的总宽度。'],
+  height: ['机身高度', '外壳沿 Y 轴的高度，底部接线端子另计。'],
+  depth: ['机身深度', '外壳沿 Z 轴的深度，安装组件和正面细节另计。'],
+  dcInputs: ['直流输入对数', '底部可见的直流端子对数。'],
+  coverColor: ['盖板颜色', '上半部盖板的粉末涂层颜色。'],
+} satisfies Record<keyof typeof solarInverterParameters, FieldCopy>
+
 const fieldsZh: Record<string, Readonly<Partial<Record<string, FieldCopy>>>> = {
   factory: factoryFields,
   office: officeFields,
@@ -399,6 +452,44 @@ const fieldsZh: Record<string, Readonly<Partial<Record<string, FieldCopy>>>> = {
   },
   'solar-panel': panelFields,
   'solar-array': arrayFields,
+  'solar-inverter': inverterFields,
+  'solar-combiner': {
+    width: ['箱体宽度', '箱体沿 X 轴的宽度。'],
+    height: ['箱体高度', '箱体沿 Y 轴的高度，电缆格兰另计。'],
+    depth: ['箱体深度', '箱体沿 Z 轴的深度，支架及把手另计。'],
+    stringInputs: ['输入格兰数', '底部的输入电缆格兰数量。'],
+    doorColor: ['门板颜色', '检修门表面的颜色。'],
+  },
+  'compact-substation': {
+    length: ['箱体长度', '箱体沿 X 轴的长度。'],
+    depth: ['箱体深度', '箱体沿 Z 轴的深度。'],
+    height: ['檐口高度', '从地面到顶盖底面的高度。'],
+    housingColor: ['箱体颜色', '外墙板和检修门的颜色。'],
+  },
+  'battery-container': {
+    length: ['舱体长度', '舱体沿 X 轴的长度。'],
+    depth: ['舱体深度', '舱体沿 Z 轴的深度。'],
+    height: ['舱体高度', '从底架安装面到顶部框架的高度。'],
+    rackDoors: ['检修门数量', '+Z 一侧的电池架检修门数量。'],
+    doorColor: ['门板颜色', '电池架检修门的颜色。'],
+  },
+  'storage-converter': {
+    bays: ['柜位数量', '沿 X 轴排列的柜位数量。'],
+    bayWidth: ['单柜宽度', '单个柜位沿 X 轴的宽度。'],
+    depth: ['柜体深度', '柜体沿 Z 轴的深度。'],
+    height: ['柜体高度', '从底座安装面到顶盖的高度。'],
+    doorColor: ['柜门颜色', '检修柜门的颜色。'],
+  },
+  'dc-charger': {
+    width: ['柜体宽度', '柜体沿 X 轴的宽度，充电枪座和电缆另计。'],
+    depth: ['柜体深度', '柜体沿 Z 轴的深度。'],
+    height: ['充电桩高度', '从安装板底面到柜体顶部的高度。'],
+    connectors: ['充电枪数量', '单枪位设在右侧，双枪位各设一侧。'],
+    accentColor: ['装饰件颜色', '顶盖和前面板装饰条的颜色。'],
+  },
+  'energy-station': {
+    site: ['场站类型', '选择光伏发电、储能或充电场景。'],
+  },
   'industrial-park': {
     trees: ['绿化树木', '显示园区周边的程序化树木。'],
     rooftopSolar: ['屋顶光伏', '在两座平屋顶厂房上安装实例化光伏阵列。'],
